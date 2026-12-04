@@ -1152,6 +1152,20 @@ struct SketcherWorkspaceStatus
     bool                                  DimensionsEnabled = true;                          // [-]   - Persistent CAD dimension lines overlay
     bool                                  ProjectBrowserOpen = false;                        // [-]   - In-app SolidArc Project Browser overlay open
     std::shared_ptr<SketcherProjectBrowserSession> ProjectBrowser = {};                      // [-]   - In-app PC filesystem & CAD preview browser state
+    // 💡 Modular Component Inspector authoring fields (controls, boolean gates, colour channels, .solidarc export):
+    std::array<char, 256>                 ModularSavePathText        = { 'C', 'o', 'n', 't', 'e', 'n', 't', '/', 'S', 'o', 'l', 'i', 'd', 'A', 'r', 'c', '/', 'M', 'o', 'd', 'u', 'l', 'a', 'r', 'C', 'o', 'm', 'p', 'o', 'n', 'e', 'n', 't', 's', '/', 'C', 'u', 's', 't', 'o', 'm', 'C', 'o', 'm', 'p', 'o', 'n', 'e', 'n', 't', '.', 's', 'o', 'l', 'i', 'd', 'a', 'r', 'c', 0 };
+    std::array<char, 64>                  ModularControlKeyText      = { 'R', 'a', 'i', 'l', 'H', 'e', 'i', 'g', 'h', 't', 0 };
+    std::array<char, 64>                  ModularControlLabelText    = { 'R', 'a', 'i', 'l', ' ', 'H', 'e', 'i', 'g', 'h', 't', 0 };
+    std::array<char, 64>                  ModularControlGroupText    = { 'R', 'a', 'i', 'l', 'i', 'n', 'g', 0 };
+    int                                   ModularControlKindIndex    = 0;
+    int                                   ModularControlGateIndex    = 0;
+    double                                ModularControlInitNumeric  = 0.96;
+    double                                ModularControlLowNumeric   = 0.10;
+    double                                ModularControlHighNumeric  = 2.00;
+    std::array<char, 64>                  ModularColourKeyText       = { 'A', 'c', 'c', 'e', 'n', 't', 'C', 'o', 'l', 'o', 'u', 'r', 0 };
+    std::array<char, 64>                  ModularColourLabelText     = { 'A', 'c', 'c', 'e', 'n', 't', ' ', 'F', 'i', 'n', 'i', 's', 'h', 0 };
+    std::array<float, 3>                  ModularColourInitRgb       = { 0.85f, 0.42f, 0.14f };
+    int                                   ModularPresetIndex         = 0;
 };
 
 //------------------------------------------------------------------------------------------------------------------------

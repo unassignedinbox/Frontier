@@ -348,23 +348,30 @@ void BuildLobby1CycloramaLevel(IStudioLobbySceneBuilderContext& Ctx, const Lobby
         }
     }
 
-    // 5. Studio Props & Crew Folder
-    const InstanceToken PropsFolder = Ctx.CreateFolderEntry("Studio Props & Crew", "Tether workstation, Pelican flight cases, cable runs & mats", {});
+    // 5. Studio Props & Crew Folder (SolidArc B-rep CAD .solidarc prop containers)
+    const InstanceToken PropsFolder = Ctx.CreateFolderEntry("Studio Props & Crew", "SolidArc tether workstation, Pelican flight cases, cutter flag & cable runs", {});
     if (Policy.EnableCrewProps)
     {
         (void)Ctx.AppendSurfaceEntity(
             "prop-workstation", "Tether Workstation & Desk",
-            "Procedural studio.workstation · hairpin desk, laptop & flight cases",
-            BuildWorkstationSurface({ 1.48f, 0.72f, 0.78f, true, true, true }, Palette, { 1.0f, 0.0f, 0.0f, 0.0f }),
+            "SolidArc B-rep CAD TetheringWorkstation.solidarc · hairpin desk, laptop & flight cases",
+            ConstructSolidArcPropSurface("TetheringWorkstation.solidarc", Palette),
             ConvertHtmlPositionToWorldZUp(5.9f, 0.0f, 6.45f), Palette.Resolve(StudioMaterialCode::DarkMetal), PropsFolder, true,
             ConvertHtmlBakeRotationToWorldEulerDegrees({ 1.0f, -28.0f, 0.0f, 0.0f }));
 
         (void)Ctx.AppendSurfaceEntity(
             "prop-grip-cases", "Grip Cases & Floor Mats",
-            "Procedural studio.workstation · stage-left Pelican cases & cables",
-            BuildWorkstationSurface({ 1.0f, 0.55f, 0.65f, false, true, true }, Palette, { 1.0f, 0.0f, 0.0f, 0.0f }),
+            "SolidArc B-rep CAD FlightCaseCluster.solidarc · stage-left Pelican cases & coiled cable",
+            ConstructSolidArcPropSurface("FlightCaseCluster.solidarc", Palette),
             ConvertHtmlPositionToWorldZUp(-6.4f, 0.0f, 6.25f), Palette.Resolve(StudioMaterialCode::PelicanCase), PropsFolder, true,
             ConvertHtmlBakeRotationToWorldEulerDegrees({ 1.0f, 24.0f, 0.0f, 0.0f }));
+
+        (void)Ctx.AppendSurfaceEntity(
+            "prop-cutter-flag", "Studio Cutter Flag Frame",
+            "SolidArc B-rep CAD StudioCutterFlag.solidarc · black Duvetyne cutter flag on C-stand",
+            ConstructSolidArcPropSurface("StudioCutterFlag.solidarc", Palette),
+            ConvertHtmlPositionToWorldZUp(-5.6f, 0.0f, -2.1f), Palette.Resolve(StudioMaterialCode::BlackFlag), PropsFolder, true,
+            ConvertHtmlBakeRotationToWorldEulerDegrees({ 1.0f, 38.0f, 0.0f, 0.0f }));
     }
 
     // 6. World Atmosphere (Darkroom indoor stage)

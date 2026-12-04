@@ -425,4 +425,16 @@ void EvaluateDynamicEmissiveOrbState(
     float                          PitchPivotZ      = 0.0f,
     const StudioMeshBakeTransform& Transform        = {});
 
+// Decodes an authored SolidArc B-rep prop container from Content/SolidArc/Props/ into a multi-material StudioBuiltMesh
+[[nodiscard]] StudioBuiltMesh ConstructSolidArcPropSurface(
+    std::string_view               ContainerFilename,
+    const StudioMaterialPalette&   Palette,
+    const StudioMeshBakeTransform& Transform        = {});
+
+// Decodes an authored SolidArc modular component container from Content/SolidArc/ModularComponents/ into a multi-material StudioBuiltMesh
+[[nodiscard]] StudioBuiltMesh ConstructSolidArcModularSurface(
+    std::string_view               ContainerFilename,
+    const StudioMaterialPalette&   Palette,
+    const StudioMeshBakeTransform& Transform        = {});
+
 } // namespace AutoSpace

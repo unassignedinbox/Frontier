@@ -75,8 +75,8 @@ void BuildLobby3RacingGarageLevel(IStudioLobbySceneBuilderContext& Ctx, const Lo
 
     const InstanceToken LiftTok = Ctx.AppendSurfaceEntity(
         "l3-car-lift", "Hydraulic 4-Post Car Lift",
-        "Procedural studio.car_lift · 4-post lift supporting elevated track coupe at Z = 2.12m",
-        BuildCarLiftSurface({ 2.12f, 3.85f }, Palette, { 1.0f, 0.0f, 0.0f, 0.0f }),
+        "SolidArc B-rep CAD HydraulicCarLift.solidarc · 4-post lift supporting elevated track coupe at Z = 2.12m",
+        ConstructSolidArcPropSurface("HydraulicCarLift.solidarc", Palette),
         ConvertHtmlPositionToWorldZUp(-5.55f, 0.0f, -1.55f), Palette.Resolve(StudioMaterialCode::SafetyYellow), ArchFolder, true,
         ConvertHtmlBakeRotationToWorldEulerDegrees({ 1.0f, 90.0f, 0.0f, 0.0f }));
 
@@ -93,36 +93,45 @@ void BuildLobby3RacingGarageLevel(IStudioLobbySceneBuilderContext& Ctx, const Lo
         BuildTiledFloorSurface({ 44.0f, 24.8f, 2.2f, false }, Palette), ConvertHtmlPositionToWorldZUp(0.0f, 0.0f, 6.2f),
         Palette.Resolve(StudioMaterialCode::ConcreteGarage), ArchFolder, false);
 
-    // 3. Mechanics Equipment & Engine ParticleSpace Dust
-    const InstanceToken PropsFolder = Ctx.CreateFolderEntry("Mechanics Equipment & Dust", "Toolboxes, workbench, air compressor, tire rack, cables & dust FX", {});
+    // 3. Mechanics Equipment & Engine ParticleSpace Dust (SolidArc B-rep CAD .solidarc prop & modular containers)
+    const InstanceToken PropsFolder = Ctx.CreateFolderEntry("Mechanics Equipment & Dust", "SolidArc toolboxes, workbench, air compressor, tire rack, modular staircase & dust FX", {});
     if (Policy.EnableCrewProps)
     {
-        (void)Ctx.AppendSurfaceEntity("l3-tool-chest", "Double-Bank Cherry-Red Tool Chest", "10-drawer rolling tool chest + impact gun",
-            BuildGaragePropsSurface({ "tool-chest" }, Palette, { 1.0f, 0.0f, 0.0f, 0.0f }),
+        (void)Ctx.AppendSurfaceEntity("l3-tool-chest", "Double-Bank Cherry-Red Tool Chest", "SolidArc B-rep CAD RollingToolChest.solidarc · 10-drawer rolling tool chest + impact gun",
+            ConstructSolidArcPropSurface("RollingToolChest.solidarc", Palette),
             ConvertHtmlPositionToWorldZUp(7.10f, 0.0f, -2.40f), Palette.Resolve(StudioMaterialCode::CherryRedTool), PropsFolder, true,
             ConvertHtmlBakeRotationToWorldEulerDegrees({ 1.0f, -85.0f, 0.0f, 0.0f }));
-        (void)Ctx.AppendSurfaceEntity("l3-tool-cart", "Rolling Cherry-Red Tool Cart", "Service trolley with toolboxes & slicks",
-            BuildGaragePropsSurface({ "tool-cart" }, Palette, { 1.0f, 0.0f, 0.0f, 0.0f }),
+        (void)Ctx.AppendSurfaceEntity("l3-tool-cart", "Rolling Cherry-Red Tool Cart", "SolidArc B-rep CAD ServiceToolCart.solidarc · service trolley with toolboxes & slicks",
+            ConstructSolidArcPropSurface("ServiceToolCart.solidarc", Palette),
             ConvertHtmlPositionToWorldZUp(5.35f, 0.0f, 2.20f), Palette.Resolve(StudioMaterialCode::CherryRedTool), PropsFolder, true,
             ConvertHtmlBakeRotationToWorldEulerDegrees({ 1.0f, -32.0f, 0.0f, 0.0f }));
-        (void)Ctx.AppendSurfaceEntity("l3-workbench", "Mechanic's Workbench & Pegboard", "Butcher-block bench, vise, wrenches & drums",
-            BuildGaragePropsSurface({ "workbench" }, Palette, { 1.0f, 0.0f, 0.0f, 0.0f }),
+        (void)Ctx.AppendSurfaceEntity("l3-workbench", "Mechanic's Workbench & Pegboard", "SolidArc B-rep CAD MechanicsWorkbench.solidarc · butcher-block bench, vise, wrenches & drums",
+            ConstructSolidArcPropSurface("MechanicsWorkbench.solidarc", Palette),
             ConvertHtmlPositionToWorldZUp(9.75f, 0.0f, -0.35f), Palette.Resolve(StudioMaterialCode::TimberBench), PropsFolder, true,
             ConvertHtmlBakeRotationToWorldEulerDegrees({ 1.0f, -90.0f, 0.0f, 0.0f }));
-        (void)Ctx.AppendSurfaceEntity("l3-air-compressor", "Air Compressor & Welding Cart", "80-gallon vertical compressor & gas bottles",
-            BuildGaragePropsSurface({ "air-compressor" }, Palette, { 1.0f, 0.0f, 0.0f, 0.0f }),
+        (void)Ctx.AppendSurfaceEntity("l3-air-compressor", "Air Compressor & Welding Cart", "SolidArc B-rep CAD AirCompressorRig.solidarc · 80-gallon vertical compressor & gas bottles",
+            ConstructSolidArcPropSurface("AirCompressorRig.solidarc", Palette),
             ConvertHtmlPositionToWorldZUp(-9.65f, 0.0f, 3.85f), Palette.Resolve(StudioMaterialCode::CherryRedTool), PropsFolder, true,
             ConvertHtmlBakeRotationToWorldEulerDegrees({ 1.0f, 90.0f, 0.0f, 0.0f }));
-        (void)Ctx.AppendSurfaceEntity("l3-tire-rack", "Racing Slick Tire Rack & Jack", "2-tier slick rack, trolley jack & stands",
-            BuildGaragePropsSurface({ "tire-rack" }, Palette, { 1.0f, 0.0f, 0.0f, 0.0f }),
+        (void)Ctx.AppendSurfaceEntity("l3-tire-rack", "Racing Slick Tire Rack & Jack", "SolidArc B-rep CAD RacingTireRack.solidarc · 2-tier slick rack, trolley jack & stands",
+            ConstructSolidArcPropSurface("RacingTireRack.solidarc", Palette),
             ConvertHtmlPositionToWorldZUp(4.05f, 0.0f, -4.55f), Palette.Resolve(StudioMaterialCode::SafetyYellow), PropsFolder, true);
-        (void)Ctx.AppendSurfaceEntity("l3-diag-cabinet", "Diagnostic Telemetry Cabinet", "Rolling pit telemetry chest",
-            BuildGaragePropsSurface({ "diag-cabinet" }, Palette, { 1.0f, 0.0f, 0.0f, 0.0f }),
+        (void)Ctx.AppendSurfaceEntity("l3-diag-cabinet", "Diagnostic Telemetry Cabinet", "SolidArc B-rep CAD DiagnosticCabinet.solidarc · rolling pit telemetry chest",
+            ConstructSolidArcPropSurface("DiagnosticCabinet.solidarc", Palette),
             ConvertHtmlPositionToWorldZUp(-1.55f, 0.0f, -4.65f), Palette.Resolve(StudioMaterialCode::CherryRedTool), PropsFolder, true,
             ConvertHtmlBakeRotationToWorldEulerDegrees({ 1.0f, 18.0f, 0.0f, 0.0f }));
-        (void)Ctx.AppendSurfaceEntity("l3-garage-cables", "Floor Air Hoses & Cable Ramp", "Pneumatic hoses & yellow cable ramp",
-            BuildGarageCablesSurface({ 11.5f }, Palette), ConvertHtmlPositionToWorldZUp(0.0f, 0.0f, 0.0f),
-            Palette.Resolve(StudioMaterialCode::RubberMat), PropsFolder, false);
+        (void)Ctx.AppendSurfaceEntity("l3-garage-cables", "Floor Air Hoses & Cable Ramp", "SolidArc B-rep CAD SafetyCableRamp.solidarc · heavy-duty cable crossover ramp & pneumatic hose",
+            ConstructSolidArcPropSurface("SafetyCableRamp.solidarc", Palette),
+            ConvertHtmlPositionToWorldZUp(0.60f, 0.0f, 3.10f), Palette.Resolve(StudioMaterialCode::SafetyYellow), PropsFolder, false,
+            ConvertHtmlBakeRotationToWorldEulerDegrees({ 1.0f, 12.0f, 0.0f, 0.0f }));
+        (void)Ctx.AppendSurfaceEntity("l3-modular-staircase", "Modular Mezzanine Staircase", "SolidArc Modular Component ModularStaircase.solidarc · parametric steel-and-oak staircase with conditional railings",
+            ConstructSolidArcModularSurface("ModularStaircase.solidarc", Palette),
+            ConvertHtmlPositionToWorldZUp(-8.40f, 0.0f, -5.20f), Palette.Resolve(StudioMaterialCode::TimberBench), PropsFolder, true,
+            ConvertHtmlBakeRotationToWorldEulerDegrees({ 1.0f, 90.0f, 0.0f, 0.0f }));
+        (void)Ctx.AppendSurfaceEntity("l3-modular-shelving", "Modular Pit Parts Shelving Rack", "SolidArc Modular Component ModularShelvingRack.solidarc · 4-shelf steel pit parts rack",
+            ConstructSolidArcModularSurface("ModularShelvingRack.solidarc", Palette),
+            ConvertHtmlPositionToWorldZUp(9.45f, 0.0f, -4.85f), Palette.Resolve(StudioMaterialCode::DarkMetal), PropsFolder, true,
+            ConvertHtmlBakeRotationToWorldEulerDegrees({ 1.0f, -90.0f, 0.0f, 0.0f }));
     }
 
     Ctx.AppendParticleEmitter(

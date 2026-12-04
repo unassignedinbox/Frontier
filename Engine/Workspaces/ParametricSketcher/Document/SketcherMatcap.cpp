@@ -12,6 +12,7 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
+#include <cstdio>
 #include <filesystem>
 #include <fstream>
 
@@ -465,6 +466,84 @@ SketcherPicture ComposeSketcherMatcap(const std::string& Name, uint32_t Extent)
     return Picture;
 }
 
+const char* SketcherSurfaceFinishLabel(SketcherSurfaceFinish Finish) noexcept
+{
+    switch (Finish)
+    {
+    case SketcherSurfaceFinish::Metal:   return "Metal";
+    case SketcherSurfaceFinish::Brushed: return "Brushed";
+    case SketcherSurfaceFinish::Plastic: return "Plastic";
+    case SketcherSurfaceFinish::Paint:   return "Paint";
+    }
+    return "Paint";
+}
+
+SketcherSurfaceFinish ParseSketcherSurfaceFinishLabel(const std::string& Label) noexcept
+{
+    if (Label == "Metal")   return SketcherSurfaceFinish::Metal;
+    if (Label == "Brushed") return SketcherSurfaceFinish::Brushed;
+    if (Label == "Plastic") return SketcherSurfaceFinish::Plastic;
+    return SketcherSurfaceFinish::Paint;
+}
+
+SketcherPicture ConstructSketcherColourMatcap(const SketcherColourChannel& Channel, uint32_t Extent)
+{
+    SketcherPicture Picture;
+    Picture.Path = "channel:" + Channel.Name;
+    if (Extent < 8 || Extent > 2048)
+    {
+        Picture.Refusal = "matcap extent must lie in 8 … 2048 px";
+        return Picture;
+    }
+
+    Recipe Synthetic {};
+    Synthetic.Name      = Channel.Name.c_str();
+    Synthetic.Caption   = Channel.Label.empty() ? Channel.Name.c_str() : Channel.Label.c_str();
+    Synthetic.Category  = "Channel";
+    Synthetic.Tint      = {
+        std::clamp(Channel.Rgb[0], 0.01, 0.99),
+        std::clamp(Channel.Rgb[1], 0.01, 0.99),
+        std::clamp(Channel.Rgb[2], 0.01, 0.99),
+    };
+    Synthetic.Roughness = std::clamp(Channel.Roughness, 0.02, 1.0);
+    Synthetic.Specular  = (Channel.Metallic > 0.5) ? 1.0 : std::clamp(0.45 + 0.55 * (1.0 - Synthetic.Roughness), 0.12, 1.0);
+    switch (Channel.Finish)
+    {
+    case SketcherSurfaceFinish::Metal:   Synthetic.Surface = Finish::Metal;   break;
+    case SketcherSurfaceFinish::Brushed: Synthetic.Surface = Finish::Brushed; break;
+    case SketcherSurfaceFinish::Plastic: Synthetic.Surface = Finish::Plastic; break;
+    case SketcherSurfaceFinish::Paint:   Synthetic.Surface = Finish::Paint;   break;
+    }
+
+    Picture.Width  = Extent;
+    Picture.Height = Extent;
+    Picture.Pixels.resize(size_t(Extent) * Extent * 4);
+    const std::vector<double> Streaks = StreakRows(Extent);
+    for (uint32_t Row = 0; Row < Extent; ++Row)
+    {
+        for (uint32_t Column = 0; Column < Extent; ++Column)
+        {
+            double X = 2.0 * (double(Column) + 0.5) / double(Extent) - 1.0;
+            double Y = 1.0 - 2.0 * (double(Row) + 0.5) / double(Extent);
+            const double Radius = std::hypot(X, Y);
+            constexpr double Rim = 0.999;
+            if (Radius > Rim)
+            {
+                X *= Rim / Radius;
+                Y *= Rim / Radius;
+            }
+            const Direction Normal = { X, Y, std::sqrt(std::max(0.0, 1.0 - X * X - Y * Y)) };
+            const Colour    Shaded = Tone(Shade(Synthetic, Normal, Streaks[Row]));
+            uint8_t* Pixel = &Picture.Pixels[(size_t(Row) * Extent + Column) * 4];
+            Pixel[0] = Quantise(Shaded.Red);
+            Pixel[1] = Quantise(Shaded.Green);
+            Pixel[2] = Quantise(Shaded.Blue);
+            Pixel[3] = 255;
+        }
+    }
+    return Picture;
+}
+
 SketcherPicture ComposeSketcherStudioMatcap(uint32_t Extent)
 {
     SketcherPicture Picture;
@@ -561,6 +640,14 @@ std::string SketcherMatcapKey(const SketcherAppearance& Appearance)
 {
     std::string Key;
     for (const SketcherCustomMatcap& Custom : Appearance.CustomMatcaps) Key += Custom.Name + "\t" + Custom.Path + "\n";
+    for (const SketcherColourChannel& Channel : Appearance.ColourChannels)
+    {
+        char Buffer[160] {};
+        std::snprintf(Buffer, sizeof(Buffer), "%s\t%.4f,%.4f,%.4f\t%.3f\t%.3f\t%d\n",
+                      Channel.Name.c_str(), Channel.Rgb[0], Channel.Rgb[1], Channel.Rgb[2],
+                      Channel.Roughness, Channel.Metallic, static_cast<int>(Channel.Finish));
+        Key += Buffer;
+    }
     return Key;
 }
 
@@ -611,6 +698,15 @@ SketcherMatcapLibrary AssembleSketcherMatcaps(const SketcherAppearance& Appearan
         }
         Library.Pictures.push_back(std::move(Fitted));
     }
+    for (const SketcherColourChannel& Channel : Appearance.ColourChannels)
+    {
+        if (Library.Names.size() > SketcherMatcapLayerLimit) break;
+        SketcherPicture Synthesized = ConstructSketcherColourMatcap(Channel, SketcherMatcapExtent);
+        Library.Names.push_back(Channel.Name);
+        Library.Captions.push_back(Channel.Label.empty() ? Channel.Name : Channel.Label);
+        Library.Refusals.push_back(Synthesized.Refusal);
+        Library.Pictures.push_back(std::move(Synthesized));
+    }
     return Library;
 }
 
@@ -636,7 +732,9 @@ const std::string& SketcherFaceMatcap(const SketcherAppearance& Appearance, cons
 bool SketcherMatcapKnownCondition(const SketcherAppearance& Appearance, const std::string& Name)
 {
     if (Name == SketcherStudioMatcap || FindBakedRecipe(Name) || FindRecipe(Name)) return true;
-    return std::any_of(Appearance.CustomMatcaps.begin(), Appearance.CustomMatcaps.end(), [&](const SketcherCustomMatcap& Custom) { return Custom.Name == Name; });
+    if (std::any_of(Appearance.CustomMatcaps.begin(), Appearance.CustomMatcaps.end(), [&](const SketcherCustomMatcap& Custom) { return Custom.Name == Name; }))
+        return true;
+    return std::any_of(Appearance.ColourChannels.begin(), Appearance.ColourChannels.end(), [&](const SketcherColourChannel& Channel) { return Channel.Name == Name; });
 }
 
 } // namespace Frontier::Workspaces::Sketcher

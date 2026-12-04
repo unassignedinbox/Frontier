@@ -103,6 +103,18 @@ void CollectDocumentGeometryInputs(
     OutRuntime.DocumentTitle    = Container.DocumentTitle;
     OutRuntime.StableIdentifier = Container.StableIdentifier;
 
+    {
+        std::ostringstream HeaderStream;
+        HeaderStream << Container.TomlHeader << "\n";
+        const Workspaces::Sketcher::SketcherDocumentFile ParsedHeader =
+            Workspaces::Sketcher::DecodeSketcherDocument(HeaderStream.str());
+        if (ParsedHeader.Refusal.empty())
+        {
+            OutRuntime.Appearance       = ParsedHeader.Appearance;
+            OutRuntime.ModularComponent = ParsedHeader.ModularComponent;
+        }
+    }
+
     if (const toml::table* Summary = Container.TomlHeader["SolidArcCompiledSummary"].as_table())
     {
         OutRuntime.AuditMetrics.SampledPoints =

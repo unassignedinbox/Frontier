@@ -11,6 +11,7 @@
 
 #include "Engine/Workspaces/ParametricSketcher/Document/SketcherImagePlane.h"
 
+#include <array>
 #include <cstdint>
 #include <map>
 #include <set>
@@ -42,20 +43,40 @@ struct SketcherCustomMatcap
     std::string Path = {};                                                                   // [-] - Picture file
 };
 
+enum class SketcherSurfaceFinish : uint8_t
+{
+    Metal   = 0u,                                                                            // [-] - Tinted specular reflection
+    Brushed = 1u,                                                                            // [-] - Anisotropic brushed metal
+    Plastic = 2u,                                                                            // [-] - Dielectric diffuse + Fresnel
+    Paint   = 3u,                                                                            // [-] - Dielectric diffuse + clear coat
+};
+
+// Named analytic colour channel: synthesized directly into a studio-lit matcap sphere layer and preserved in .solidarc.
+struct SketcherColourChannel
+{
+    std::string           Name      = {};                                                    // [-]   - Unique matcap name ("Channel:TreadColour")
+    std::string           Label     = {};                                                    // [-]   - Human-readable channel caption ("Step Treads")
+    std::array<double, 3> Rgb       = { 0.60, 0.63, 0.68 };                                  // [0-1] - Display-referred sRGB tint
+    double                Roughness = 0.35;                                                  // [0-1] - Surface roughness
+    double                Metallic  = 0.0;                                                   // [0-1] - Metallic response (0 dielectric, 1 metal)
+    SketcherSurfaceFinish Finish    = SketcherSurfaceFinish::Paint;                          // [-]   - Analytic matcap shading model
+};
+
 // 📝 Saved with the document and part of the undo history (appearance entries never regenerate the body). Face keys are
 //    persistent names, so an assignment survives regeneration; a name the body no longer has is kept and reported, never
 //    moved to another face.
 struct SketcherAppearance
 {
-    std::string                        BodyMatcap    = SketcherStudioMatcap;                 // [-] - Default for every body without its own matcap
-    std::map<std::string, std::string> BodyMatcaps   = {};                                   // [-] - Body key (creating step label) → matcap
-    std::map<std::string, std::string> FaceMatcaps   = {};                                   // [-] - Persistent face name → matcap
-    std::vector<SketcherCustomMatcap>  CustomMatcaps = {};                                   // [-] - User pictures, in layer order
-    std::set<std::string>              HiddenBodies  = {};                                   // [-] - Body keys out of view and picking (Plasticity H)
-    std::set<std::string>              HiddenCurves  = {};                                   // [-] - Sketch / curve labels out of view, picking and snapping
-    std::set<std::string>              RemovedCurves = {};                                   // [-] - Deleted (X) yet read by a later step: hidden and off the Outliner
-    std::set<std::string>              LockedFigures = {};                                   // [-] - Body keys and curve labels shown but not pickable
-    std::set<std::string>              LiveCutters   = {};                                   // [-] - Live Boolean cutter body keys (semitransparent display, selectable & editable)
+    std::string                        BodyMatcap     = SketcherStudioMatcap;                // [-] - Default for every body without its own matcap
+    std::map<std::string, std::string> BodyMatcaps    = {};                                  // [-] - Body key (creating step label) → matcap
+    std::map<std::string, std::string> FaceMatcaps    = {};                                  // [-] - Persistent face name → matcap
+    std::vector<SketcherCustomMatcap>  CustomMatcaps  = {};                                  // [-] - User pictures, in layer order
+    std::vector<SketcherColourChannel> ColourChannels = {};                                  // [-] - Named analytic colour channels in layer order
+    std::set<std::string>              HiddenBodies   = {};                                  // [-] - Body keys out of view and picking (Plasticity H)
+    std::set<std::string>              HiddenCurves   = {};                                  // [-] - Sketch / curve labels out of view, picking and snapping
+    std::set<std::string>              RemovedCurves  = {};                                  // [-] - Deleted (X) yet read by a later step: hidden and off the Outliner
+    std::set<std::string>              LockedFigures  = {};                                  // [-] - Body keys and curve labels shown but not pickable
+    std::set<std::string>              LiveCutters    = {};                                  // [-] - Live Boolean cutter body keys (semitransparent display, selectable & editable)
 };
 
 // One built-in matcap: its name, caption and the look it was composed for.
@@ -90,6 +111,9 @@ struct SketcherMatcapLibrary
 //    reflection (F₀ 0.04) to a diffuse base; brushed metal averages the reflection along screen x (anisotropic). Pixels
 //    outside the disc repeat the rim colour so linear filtering at the silhouette stays clean. Unknown name → refusal.
 [[nodiscard]] SketcherPicture ComposeSketcherMatcap(const std::string& Name, uint32_t Extent = SketcherMatcapExtent);
+[[nodiscard]] SketcherPicture ConstructSketcherColourMatcap(const SketcherColourChannel& Channel, uint32_t Extent = SketcherMatcapExtent);
+[[nodiscard]] const char*     SketcherSurfaceFinishLabel(SketcherSurfaceFinish Finish) noexcept;
+[[nodiscard]] SketcherSurfaceFinish ParseSketcherSurfaceFinishLabel(const std::string& Label) noexcept;
 
 // The analytic Studio shading of SketcherSurface.slang (layer 0) as a matcap picture: the Inspector thumbnail, and the
 // gate that the shader formula and its mirror agree.

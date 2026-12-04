@@ -1,0 +1,888 @@
+# Frontier Sectioned Document Container (Canonical PascalCase TOML Header)
+Description = 'SolidArc B-rep heavy-duty pit floor cable protector ramp with hinged yellow lid & air hose'
+Format = 'Sketcher'
+FormatVersion = 1
+Title = 'SafetyCableRamp'
+
+['.DocumentHeader']
+AuthoringWorkspace = 'Frontier.SolidArc'
+BinaryAlignmentBytes = 64
+ContainerSuffix = '.Sketch'
+DocumentTitle = 'SafetyCableRamp'
+SchemaVersion = 1
+StableIdentifier = '0193b5c0-7a1e-7000-8000-5011da4c0001'
+
+[Appearance]
+BodyMatcap = 'Studio'
+
+    [[Appearance.Bodies]]
+    Body = 'Extrude#2'
+    Matcap = 'Channel:RubberBaseColour'
+
+    [[Appearance.Bodies]]
+    Body = 'Extrude#4'
+    Matcap = 'Channel:SafetyYellowColour'
+
+    [[Appearance.Bodies]]
+    Body = 'Extrude#8'
+    Matcap = 'Channel:AirHoseBlueColour'
+
+    [[Appearance.Bodies]]
+    Body = 'Revolve#6'
+    Matcap = 'Channel:AirHoseBlueColour'
+
+    [[Appearance.ColourChannels]]
+    Finish = 'Plastic'
+    Label = 'Vulcanized Ramp Base'
+    Metallic = 0.0
+    Name = 'Channel:RubberBaseColour'
+    Rgb = [ 0.10000000000000001, 0.10000000000000001, 0.11 ]
+    Roughness = 0.76000000000000001
+
+    [[Appearance.ColourChannels]]
+    Finish = 'Paint'
+    Label = 'Hinged Safety Lid'
+    Metallic = 0.10000000000000001
+    Name = 'Channel:SafetyYellowColour'
+    Rgb = [ 0.90000000000000002, 0.68000000000000005, 0.080000000000000002 ]
+    Roughness = 0.26000000000000001
+
+    [[Appearance.ColourChannels]]
+    Finish = 'Plastic'
+    Label = 'Pneumatic Air Hose'
+    Metallic = 0.0
+    Name = 'Channel:AirHoseBlueColour'
+    Rgb = [ 0.14000000000000001, 0.41999999999999998, 0.76000000000000001 ]
+    Roughness = 0.34999999999999998
+
+[ModularComponent]
+Active = true
+Category = 'GarageProp'
+DisplayTitle = 'SafetyCableRamp'
+Identifier = 'SafetyCableRamp'
+
+    [[ModularComponent.ColourChannels]]
+    BoundCaptionPrefixes = [ 'CableRampRubberBody' ]
+    Finish = 'Plastic'
+    Key = 'RubberBaseColour'
+    Label = 'Vulcanized Ramp Base'
+    Metallic = 0.0
+    Rgb = [ 0.10000000000000001, 0.10000000000000001, 0.11 ]
+    Roughness = 0.76000000000000001
+
+    [[ModularComponent.ColourChannels]]
+    BoundCaptionPrefixes = [ 'CableRampYellowLid' ]
+    Finish = 'Paint'
+    Key = 'SafetyYellowColour'
+    Label = 'Hinged Safety Lid'
+    Metallic = 0.10000000000000001
+    Rgb = [ 0.90000000000000002, 0.68000000000000005, 0.080000000000000002 ]
+    Roughness = 0.26000000000000001
+
+    [[ModularComponent.ColourChannels]]
+    BoundCaptionPrefixes = [ 'PneumaticAirHose' ]
+    Finish = 'Plastic'
+    Key = 'AirHoseBlueColour'
+    Label = 'Pneumatic Air Hose'
+    Metallic = 0.0
+    Rgb = [ 0.14000000000000001, 0.41999999999999998, 0.76000000000000001 ]
+    Roughness = 0.34999999999999998
+
+    [[ModularComponent.Controls]]
+    Group = 'Dimensions'
+    High = 8.0
+    Key = 'RampLength'
+    Kind = 'Scalar'
+    Label = 'Ramp Length'
+    Low = 1.0
+    Numeric = 3.6000000000000001
+    Step = 0.20000000000000001
+    Toggle = false
+    Unit = 'm'
+
+    [[ModularComponent.Controls]]
+    Group = 'Dimensions'
+    High = 0.90000000000000002
+    Key = 'RampWidth'
+    Kind = 'Scalar'
+    Label = 'Ramp Width'
+    Low = 0.29999999999999999
+    Numeric = 0.52000000000000002
+    Step = 0.02
+    Toggle = false
+    Unit = 'm'
+
+    [[ModularComponent.Controls]]
+    Group = 'Dimensions'
+    High = 0.14000000000000001
+    Key = 'RampHeight'
+    Kind = 'Scalar'
+    Label = 'Ramp Height'
+    Low = 0.035000000000000003
+    Numeric = 0.068000000000000005
+    Step = 0.0050000000000000001
+    Toggle = false
+    Unit = 'm'
+
+    [[ModularComponent.Controls]]
+    Group = 'Options'
+    High = 1.0
+    Key = 'AirHoseEnabled'
+    Kind = 'Toggle'
+    Label = 'Include Pneumatic Hose'
+    Low = 0.0
+    Numeric = 0.0
+    Step = 1.0
+    Toggle = true
+    Unit = ''
+
+[SolidArcCompiledSummary]
+AuditSampledPoints = 0
+BezierPatchCount = 0
+BodyCount = 4
+CompileMilliseconds = 10.635104
+MeanAbsoluteErrorMeters = 0.0
+ParametricCurveCount = 41
+Percentile95ErrorMeters = 0.0
+Percentile99ErrorMeters = 0.0
+PolygonFaceCount = 330
+PseudoNormalEdgeCount = 149
+SignAgreementPercent = 100.0
+SurfacePrimitiveCount = 20
+
+[['.EmbeddedPillar']]
+EmbeddedFormat = 'Tier2Binary'
+PillarSuffix = '.GeometrySpace'
+SectionIdentifier = 'EmbeddedGeometrySpace'
+SummaryNotes = 'PolygonNetwork + analytical CAD normals + chart UVs + BVH4 + ClusterPyramid'
+
+[['.EmbeddedPillar']]
+EmbeddedFormat = 'Tier2Binary'
+PillarSuffix = '.Curve'
+SectionIdentifier = 'EmbeddedParametricCurves'
+SummaryNotes = '3D CAD B-rep & SpaceCurve analytic and rational Bezier curves'
+
+[['.SectionDirectory']]
+ByteLength = 40448
+ChecksumFnv1a64 = '0x984B4B99383DB27A'
+RelativeAlignedOffset = 0
+SectionIdentifier = 'EmbeddedGeometrySpace'
+SubFormatTag = '.GeometrySpace'
+
+[['.SectionDirectory']]
+ByteLength = 3132
+ChecksumFnv1a64 = '0x17040D88CFA06913'
+RelativeAlignedOffset = 40448
+SectionIdentifier = 'EmbeddedParametricCurves'
+SubFormatTag = '.Curve'
+
+[[Parameters]]
+Description = 'axis x ¬∑ face frame'
+High = 5.0
+Low = -5.0
+Name = 'Torus1.X'
+Value = 0.0
+
+[[Parameters]]
+Description = 'axis y (sketch elevation) ¬∑ face frame'
+High = 5.0
+Low = -5.0
+Name = 'Torus1.Y'
+Value = 0.0
+
+[[Parameters]]
+Description = 'centre z ¬∑ face frame'
+High = 5.0
+Low = -5.0
+Name = 'Torus1.Z'
+Value = 0.0
+
+[[Parameters]]
+Description = 'axis to tube centre ¬∑ face frame'
+High = 5.0
+Low = 0.20000000000000001
+Name = 'Torus1.Major'
+Value = 0.32000000000000001
+
+[[Parameters]]
+Description = 'tube radius ¬∑ face frame'
+High = 2.0
+Low = 0.016
+Name = 'Torus1.Minor'
+Value = 0.016
+
+[[Parameters]]
+Description = 'Ramp Length'
+High = 8.0
+Low = 1.0
+Name = 'RampLength'
+Value = 3.6000000000000001
+
+[[Parameters]]
+Description = 'Ramp Width'
+High = 0.90000000000000002
+Low = 0.29999999999999999
+Name = 'RampWidth'
+Value = 0.52000000000000002
+
+[[Parameters]]
+Description = 'Ramp Height'
+High = 0.14000000000000001
+Low = 0.035000000000000003
+Name = 'RampHeight'
+Value = 0.068000000000000005
+
+[[Parameters]]
+Description = 'Include Pneumatic Hose'
+High = 1.0
+Low = 0.0
+Name = 'AirHoseEnabled'
+Value = 1.0
+
+[[Steps]]
+Caption = 'Polyline 001'
+Kind = 0
+KindLabel = 'Sketch'
+Label = 'Sketch#1'
+PlaneOrigin = [ -1.8, 0.0, 0.0 ]
+PlaneXAxis = [ 0.0, 1.0, 0.0 ]
+PlaneYAxis = [ 0.0, 0.0, 1.0 ]
+PlaneZAxis = [ 1.0, 0.0, 0.0 ]
+
+    [Steps.Elevation]
+    Literal = 0.0
+
+    [Steps.Sketch]
+    Constraints = []
+    Points = [ [ -0.26000000000000001, 0.0 ], [ 0.26000000000000001, 0.0 ], [ 0.14300000000000002, 0.057800000000000004 ], [ -0.14300000000000002, 0.057800000000000004 ] ]
+
+        [[Steps.Sketch.Curves]]
+        Centre = -1
+        Construction = false
+        End = 1
+        Identifier = 1
+        Kind = 0
+        Radius = 1.0
+        Start = 0
+
+        [[Steps.Sketch.Curves]]
+        Centre = -1
+        Construction = false
+        End = 2
+        Identifier = 2
+        Kind = 0
+        Radius = 1.0
+        Start = 1
+
+        [[Steps.Sketch.Curves]]
+        Centre = -1
+        Construction = false
+        End = 3
+        Identifier = 3
+        Kind = 0
+        Radius = 1.0
+        Start = 2
+
+        [[Steps.Sketch.Curves]]
+        Centre = -1
+        Construction = false
+        End = 0
+        Identifier = 4
+        Kind = 0
+        Radius = 1.0
+        Start = 3
+
+[[Steps]]
+AxisIdentifier = -1
+Caption = 'CableRampRubberBody'
+Combination = 0
+Kind = 1
+KindLabel = 'Extrude'
+Label = 'Extrude#2'
+Profile = 'Sketch#1'
+
+    [Steps.Angle]
+    Literal = 6.2831853071795862
+
+    [Steps.Extent]
+    Literal = 3.6000000000000001
+
+[[Steps]]
+Caption = 'Centre Rect 001'
+Kind = 0
+KindLabel = 'Sketch'
+Label = 'Sketch#3'
+PlaneOrigin = [ 0.0, 0.0, 0.054400000000000004 ]
+PlaneXAxis = [ 1.0, 0.0, 0.0 ]
+PlaneYAxis = [ 0.0, 1.0, 0.0 ]
+PlaneZAxis = [ 0.0, 0.0, 1.0 ]
+
+    [Steps.Elevation]
+    Literal = 0.0
+
+    [Steps.Sketch]
+    Points = [
+        [ -1.728, -0.12512500000000001 ],
+        [ 1.728, -0.12512500000000001 ],
+        [ 1.728, 0.12512500000000001 ],
+        [ -1.728, 0.12512500000000001 ],
+        [ -1.722, -0.12512500000000001 ],
+        [ -1.728, -0.11912500000000001 ],
+        [ -1.722, -0.11912500000000001 ],
+        [ 1.722, -0.12512500000000001 ],
+        [ 1.728, -0.11912500000000001 ],
+        [ 1.722, -0.11912500000000001 ],
+        [ 1.728, 0.11912500000000001 ],
+        [ 1.722, 0.12512500000000001 ],
+        [ 1.722, 0.11912500000000001 ],
+        [ -1.722, 0.12512500000000001 ],
+        [ -1.728, 0.11912500000000001 ],
+        [ -1.722, 0.11912500000000001 ]
+    ]
+
+        [[Steps.Sketch.Constraints]]
+        First = 0
+        Kind = 2
+        Label = 'H1'
+        Second = -1
+        SecondValue = 0.0
+        Third = -1
+        Value = 0.0
+
+        [[Steps.Sketch.Constraints]]
+        First = 1
+        Kind = 3
+        Label = 'V1'
+        Second = -1
+        SecondValue = 0.0
+        Third = -1
+        Value = 0.0
+
+        [[Steps.Sketch.Constraints]]
+        First = 2
+        Kind = 2
+        Label = 'H2'
+        Second = -1
+        SecondValue = 0.0
+        Third = -1
+        Value = 0.0
+
+        [[Steps.Sketch.Constraints]]
+        First = 3
+        Kind = 3
+        Label = 'V2'
+        Second = -1
+        SecondValue = 0.0
+        Third = -1
+        Value = 0.0
+
+        [[Steps.Sketch.Constraints]]
+        First = 0
+        Kind = 14
+        Label = ''
+        Second = 0
+        SecondValue = 0.0
+        Third = -1
+        Value = 0.0
+
+        [[Steps.Sketch.Constraints]]
+        First = 0
+        Kind = 14
+        Label = ''
+        Second = 3
+        SecondValue = 0.0
+        Third = -1
+        Value = 0.0
+
+        [[Steps.Sketch.Constraints]]
+        First = 0
+        Kind = 16
+        Label = ''
+        Second = 4
+        SecondValue = 0.0
+        Third = -1
+        Value = 0.0
+
+        [[Steps.Sketch.Constraints]]
+        First = 3
+        Kind = 16
+        Label = ''
+        Second = 4
+        SecondValue = 0.0
+        Third = -1
+        Value = 0.0
+
+        [[Steps.Sketch.Constraints]]
+        First = 4
+        Kind = 12
+        Label = 'Fillet'
+        Second = -1
+        SecondValue = 0.0
+        Third = -1
+        Value = 0.0060000000000000001
+
+        [[Steps.Sketch.Constraints]]
+        First = 1
+        Kind = 14
+        Label = ''
+        Second = 0
+        SecondValue = 0.0
+        Third = -1
+        Value = 0.0
+
+        [[Steps.Sketch.Constraints]]
+        First = 1
+        Kind = 14
+        Label = ''
+        Second = 1
+        SecondValue = 0.0
+        Third = -1
+        Value = 0.0
+
+        [[Steps.Sketch.Constraints]]
+        First = 0
+        Kind = 16
+        Label = ''
+        Second = 5
+        SecondValue = 0.0
+        Third = -1
+        Value = 0.0
+
+        [[Steps.Sketch.Constraints]]
+        First = 1
+        Kind = 16
+        Label = ''
+        Second = 5
+        SecondValue = 0.0
+        Third = -1
+        Value = 0.0
+
+        [[Steps.Sketch.Constraints]]
+        First = 5
+        Kind = 12
+        Label = 'Fillet'
+        Second = -1
+        SecondValue = 0.0
+        Third = -1
+        Value = 0.0060000000000000001
+
+        [[Steps.Sketch.Constraints]]
+        First = 2
+        Kind = 14
+        Label = ''
+        Second = 1
+        SecondValue = 0.0
+        Third = -1
+        Value = 0.0
+
+        [[Steps.Sketch.Constraints]]
+        First = 2
+        Kind = 14
+        Label = ''
+        Second = 2
+        SecondValue = 0.0
+        Third = -1
+        Value = 0.0
+
+        [[Steps.Sketch.Constraints]]
+        First = 1
+        Kind = 16
+        Label = ''
+        Second = 6
+        SecondValue = 0.0
+        Third = -1
+        Value = 0.0
+
+        [[Steps.Sketch.Constraints]]
+        First = 2
+        Kind = 16
+        Label = ''
+        Second = 6
+        SecondValue = 0.0
+        Third = -1
+        Value = 0.0
+
+        [[Steps.Sketch.Constraints]]
+        First = 6
+        Kind = 12
+        Label = 'Fillet'
+        Second = -1
+        SecondValue = 0.0
+        Third = -1
+        Value = 0.0060000000000000001
+
+        [[Steps.Sketch.Constraints]]
+        First = 3
+        Kind = 14
+        Label = ''
+        Second = 2
+        SecondValue = 0.0
+        Third = -1
+        Value = 0.0
+
+        [[Steps.Sketch.Constraints]]
+        First = 3
+        Kind = 14
+        Label = ''
+        Second = 3
+        SecondValue = 0.0
+        Third = -1
+        Value = 0.0
+
+        [[Steps.Sketch.Constraints]]
+        First = 2
+        Kind = 16
+        Label = ''
+        Second = 7
+        SecondValue = 0.0
+        Third = -1
+        Value = 0.0
+
+        [[Steps.Sketch.Constraints]]
+        First = 3
+        Kind = 16
+        Label = ''
+        Second = 7
+        SecondValue = 0.0
+        Third = -1
+        Value = 0.0
+
+        [[Steps.Sketch.Constraints]]
+        First = 7
+        Kind = 12
+        Label = 'Fillet'
+        Second = -1
+        SecondValue = 0.0
+        Third = -1
+        Value = 0.0060000000000000001
+
+        [[Steps.Sketch.Curves]]
+        Centre = -1
+        Construction = false
+        End = 7
+        Identifier = 1
+        Kind = 0
+        Radius = 1.0
+        Start = 4
+
+        [[Steps.Sketch.Curves]]
+        Centre = -1
+        Construction = false
+        End = 10
+        Identifier = 2
+        Kind = 0
+        Radius = 1.0
+        Start = 8
+
+        [[Steps.Sketch.Curves]]
+        Centre = -1
+        Construction = false
+        End = 13
+        Identifier = 3
+        Kind = 0
+        Radius = 1.0
+        Start = 11
+
+        [[Steps.Sketch.Curves]]
+        Centre = -1
+        Construction = false
+        End = 5
+        Identifier = 4
+        Kind = 0
+        Radius = 1.0
+        Start = 14
+
+        [[Steps.Sketch.Curves]]
+        Centre = 6
+        Construction = false
+        End = 4
+        Identifier = 1
+        Kind = 2
+        Radius = 1.0
+        Start = 5
+
+        [[Steps.Sketch.Curves]]
+        Centre = 9
+        Construction = false
+        End = 8
+        Identifier = 2
+        Kind = 2
+        Radius = 1.0
+        Start = 7
+
+        [[Steps.Sketch.Curves]]
+        Centre = 12
+        Construction = false
+        End = 11
+        Identifier = 3
+        Kind = 2
+        Radius = 1.0
+        Start = 10
+
+        [[Steps.Sketch.Curves]]
+        Centre = 15
+        Construction = false
+        End = 14
+        Identifier = 4
+        Kind = 2
+        Radius = 1.0
+        Start = 13
+
+[[Steps]]
+AxisIdentifier = -1
+Caption = 'CableRampYellowLid'
+Combination = 4
+Kind = 1
+KindLabel = 'Extrude'
+Label = 'Extrude#4'
+Profile = 'Sketch#3'
+
+    [Steps.Angle]
+    Literal = 6.2831853071795862
+
+    [Steps.Extent]
+    Literal = 0.016320000000000001
+
+[[Steps]]
+Caption = 'Torus1'
+Kind = 0
+KindLabel = 'Sketch'
+Label = 'Sketch#5'
+PlaneOrigin = [ 2.3500000000000001, 0.14999999999999999, 0.017999999999999999 ]
+PlaneXAxis = [ 1.0, 0.0, 0.0 ]
+PlaneYAxis = [ 0.0, 0.0, 1.0 ]
+PlaneZAxis = [ 0.0, -1.0, 0.0 ]
+
+    [Steps.Elevation]
+    Factor = -1.0
+    Literal = 0.0
+    Offset = 0.0
+    Parameter = 'Torus1.Y'
+
+    [Steps.Sketch]
+    Points = [ [ 0.0, 0.0 ], [ 0.0, 0.0 ], [ 0.0, 1.0 ], [ 0.32000000000000001, 0.0 ] ]
+
+        [[Steps.Sketch.Constraints]]
+        First = 0
+        Kind = 1
+        Label = 'Origin'
+        Second = -1
+        SecondValue = 0.0
+        Third = -1
+        Value = 0.0
+
+        [[Steps.Sketch.Constraints]]
+        First = 0
+        Kind = 5
+        Label = 'X'
+        Parameter = 'Torus1.X'
+        Second = 1
+        SecondValue = 0.0
+        Third = -1
+        Value = 0.0
+
+        [[Steps.Sketch.Constraints]]
+        First = 0
+        Kind = 6
+        Label = 'Z'
+        Parameter = 'Torus1.Z'
+        Second = 1
+        SecondValue = 0.0
+        Third = -1
+        Value = 0.0
+
+        [[Steps.Sketch.Constraints]]
+        First = 1
+        Kind = 5
+        Label = 'AxisUpright'
+        Second = 2
+        SecondValue = 0.0
+        Third = -1
+        Value = 0.0
+
+        [[Steps.Sketch.Constraints]]
+        First = 1
+        Kind = 6
+        Label = 'AxisLength'
+        Second = 2
+        SecondValue = 0.0
+        Third = -1
+        Value = 1.0
+
+        [[Steps.Sketch.Constraints]]
+        First = 1
+        Kind = 5
+        Label = 'Major'
+        Parameter = 'Torus1.Major'
+        Second = 3
+        SecondValue = 0.0
+        Third = -1
+        Value = 0.32000000000000001
+
+        [[Steps.Sketch.Constraints]]
+        First = 1
+        Kind = 6
+        Label = 'Level'
+        Second = 3
+        SecondValue = 0.0
+        Third = -1
+        Value = 0.0
+
+        [[Steps.Sketch.Constraints]]
+        First = 1
+        Kind = 12
+        Label = 'Minor'
+        Parameter = 'Torus1.Minor'
+        Second = -1
+        SecondValue = 0.0
+        Third = -1
+        Value = 0.016
+
+        [[Steps.Sketch.Curves]]
+        Centre = -1
+        Construction = true
+        End = 2
+        Identifier = 1
+        Kind = 0
+        Radius = 1.0
+        Start = 1
+
+        [[Steps.Sketch.Curves]]
+        Centre = 3
+        Construction = false
+        End = -1
+        Identifier = 2
+        Kind = 1
+        Radius = 0.016
+        Start = -1
+
+[[Steps]]
+AxisIdentifier = 1
+Caption = 'PneumaticAirHoseCoil'
+Combination = 4
+Kind = 2
+KindLabel = 'Revolve'
+Label = 'Revolve#6'
+Profile = 'Sketch#5'
+
+    [Steps.Angle]
+    Literal = 6.2831853071795862
+
+    [Steps.Extent]
+    Literal = 0.0
+
+[[Steps]]
+Caption = 'Circle 001'
+Kind = 0
+KindLabel = 'Sketch'
+Label = 'Sketch#7'
+PlaneOrigin = [ 2.0499999999999998, 0.14999999999999999, 0.016 ]
+PlaneXAxis = [ 0.13140863329206356, -0.99132828623837421, 0.0 ]
+PlaneYAxis = [ 0.0, 0.0, 1.0 ]
+PlaneZAxis = [ -0.99132828623837421, -0.13140863329206356, 0.0 ]
+
+    [Steps.Elevation]
+    Literal = 0.0
+
+    [Steps.Sketch]
+    Constraints = []
+    Points = [ [ 0.0, 0.0 ] ]
+
+        [[Steps.Sketch.Curves]]
+        Centre = 0
+        Construction = false
+        End = -1
+        Identifier = 1
+        Kind = 1
+        Radius = 0.014
+        Start = -1
+
+[[Steps]]
+AxisIdentifier = -1
+Caption = 'PneumaticAirHoseRun'
+Combination = 4
+Kind = 1
+KindLabel = 'Extrude'
+Label = 'Extrude#8'
+Profile = 'Sketch#7'
+
+    [Steps.Angle]
+    Literal = 6.2831853071795862
+
+    [Steps.Extent]
+    Literal = 4.3376145518014848
+# === FRONTIER_BINARY_BOUNDARY ===
+                                         # Frontier Two-Tier Hybrid .Space Container (Canonical PascalCase TOML Header)
+['.DocumentHeader']
+AuthoringWorkspace = 'Frontier.Geometry'
+BinaryAlignmentBytes = 64
+ContainerExtension = '.GeometrySpace'
+DocumentTitle = 'Extrude#2'
+SchemaVersion = 1
+
+[GeometryMetadata]
+ClustersIncluded = false
+CreaseAngleDegrees = 38.0
+DirectedEdgeCount = 990
+FaceCount = 330
+PartSlotCount = 4
+PriorityLayers = []
+UDIMTiles = [ 1001 ]
+VertexCount = 234
+WideTreeIncluded = false
+
+[['.SectionDirectory']]
+ByteLength = 27268
+ChecksumFnv1a64 = '0x06AFDBE300D3CABC'
+RelativeAlignedOffset = 0
+SectionIdentifier = 'PolygonNetwork'
+SubFormatTag = '.PolygonNetwork'
+
+[['.SectionDirectory']]
+ByteLength = 11880
+ChecksumFnv1a64 = '0xD6331A2D3BBEBEE8'
+RelativeAlignedOffset = 27328
+SectionIdentifier = 'SmoothNormals'
+SubFormatTag = '.SmoothNormals'
+
+[[SurfaceSlots]]
+MaterialPath = ''
+PartGroupOrdinal = 0
+SlotTitle = 'Extrude#2'
+
+[[SurfaceSlots]]
+MaterialPath = ''
+PartGroupOrdinal = 1
+SlotTitle = 'Extrude#4'
+
+[[SurfaceSlots]]
+MaterialPath = ''
+PartGroupOrdinal = 2
+SlotTitle = 'Revolve#6'
+
+[[SurfaceSlots]]
+MaterialPath = ''
+PartGroupOrdinal = 3
+SlotTitle = 'Extrude#8'
+# === FRONTIER_BINARY_BOUNDARY ===
+                                  PGN1   Í   J  8      M      L      ffÊø∏Öæ    ffÊø∏Ö>    ffÊ?∏Ö>    ffÊ?∏Öæ    ffÊøòn>±øl=ffÊ?òn>±øl=ffÊøònæ±øl=ffÊ?ònæ±øl=fffø∏Ö>        ∏Ö>    fff?∏Ö>    fffø∏Öæ        ∏Öæ    fff?∏Öæ    ffføòn>±øl=    òn>±øl=fff?òn>±øl=ffføònæ±øl=    ònæ±øl=fff?ònæ±øl=öôôøK~±Ω      ¿?K~±=    öô?K~±=    öôôæK~±=      ¿ø>CΩ±øl=  ¿?>CΩ±øl=öô?>CΩ±øl=öôôæ>CΩ±øl=j‹ø≈  æâ“^=j‹?≈  æâ“^=j‹?≈  æ¶’ê=j‹ø≈  æ¶’ê=/›?œ˜ÛΩâ“^=/›?œ˜ÛΩ¶’ê=/›?œ˜Û=â“^=/›?œ˜Û=¶’ê=j‹?≈  >â“^=j‹?≈  >¶’ê=j‹ø≈  >â“^=j‹ø≈  >¶’ê=/›øœ˜Û=â“^=/›øœ˜Û=¶’ê=/›øœ˜ÛΩâ“^=/›øœ˜ÛΩ¶’ê=j\ø≈  æâ“^=    ≈  æâ“^=j\?≈  æâ“^=j\ø≈  æ¶’ê=    ≈  æ¶’ê=j\?≈  æ¶’ê=j\?≈  >â“^=    ≈  >â“^=j\ø≈  >â“^=j\?≈  >¶’ê=    ≈  >¶’ê=j\ø≈  >¶’ê=™Ò?[÷*Ωâ“^=Æ∑ø[÷*=â“^=Æ∑?[÷*Ωâ“^=™Òíæ[÷*Ωâ“^=Æ∑?[÷*Ω¶’ê=™Ò?[÷*Ω¶’ê=™Òíæ[÷*Ω¶’ê=™Òíø[÷*Ω¶’ê=mÁ+@öô>ºtì<ÍÃ+@˝R;>ºtì<¶}+@;π\>ºtì<a˙*@¸y}>ºtì<aD*@@¢é>ºtì<f])@4Âù>ºtì<©G(@8`¨>ºtì<◊'@öÔπ>ºtì<
+õ%@Îq∆>ºtì<¿
+$@T»—>ºtì<‘X"@‚÷€>ºtì<sâ @»Ñ‰>ºtì<°@¢ºÎ>ºtì<m§@£lÒ>ºtì<`ò@∆Üı>ºtì<˝Å@Ì ¯>ºtì<ff@˛‘¯>ºtì<–J@Ì ¯>ºtì<l4@∆Üı>ºtì<`(@£lÒ>ºtì<∏+@¢ºÎ>ºtì<ZC@»Ñ‰>ºtì<˘s
+@‚÷€>ºtì<¬@T»—>ºtì<√1@Îq∆>ºtì<ı∆@öÔπ>ºtì<$Ö@8`¨>ºtì<go@4Âù>ºtì<là@@¢é>ºtì<l“@¸y}>ºtì<'O@;π\>ºtì<‚ˇ @˝R;>ºtì<`Â @öô>ºtì<‚ˇ @m¿Ô=ºtì<'O@Û¨=ºtì<l“@€‰V=ºtì<là@íuØ<ºtì<go@Js	ººtì<$Ö@ı4Ωºtì<ı∆@XÅΩºtì<√1@Fa≥Ωºtì<¬@Í∫‡Ωºtì<˘s
+@êzæºtì<ZC@]÷æºtì<∏+@F$æºtì<`(@¶/æºtì<l4@X⁄7æºtì<–J@ßŒ<æºtì<ff@…v>æºtì<˝Å@ßŒ<æºtì<`ò@X⁄7æºtì<m§@¶/æºtì<°@F$æºtì<sâ @]÷æºtì<‘X"@êzæºtì<¿
+$@Í∫‡Ωºtì<
+õ%@Fa≥Ωºtì<◊'@XÅΩºtì<©G(@ı4Ωºtì<f])@Js	ººtì<aD*@íuØ<ºtì<a˙*@€‰V=ºtì<¶}+@Û¨=ºtì<ÍÃ+@m¿Ô=ºtì<H·*@öô>ñC=#€)@öô>ºtì<H·*@öô>o;S*@©TË=M#<uk)@ﬁæö=[ø<S*@ﬂ?>M#<Ô¸'@Õ§<ºtì<˜&@‚µ˛ººtì<Bw#@9öΩºtì<g @¢–‚Ωºtì<\Ù@∏æºtì<:A@¢Sæºtì<r@/Ræºtì<.¨@Í]æºtì<‹@”ùˇΩºtì<aœ
+@ﬂﬁ¿Ωºtì<Î˚@Å–]Ωºtì<H∂@%Œªºtì<—@ˇËB=ºtì<ì'@«ÿ◊=ºtì<™˜@‰ﬂ(>ºtì<ÓÜ@=e>ºtì<ﬁœ@Yè>ºtì<÷≈@¯Ñ©>ºtì<ãU	@® ¿>ºtì< e@¬M“>ºtì<qÿ@vYﬂ>ºtì<ìã@k√Ê>ºtì<ÀZ@±BË>ºtì<ü @è»„>ºtì<∑@ÅŸ>ºtì<l˝!@Q—…>ºtì<‚–$@™Sµ>ºtì<Ö'@Æ—ú>ºtì<˚∑(@z<Å>ºtì<XQ@ic>oÉ<‹·¿V%ﬁæoÉ<33@öô>è¬ı<@ œ'>oÉ<33@öô>o;	˛?∞D>oÉ<|oı?KÚ=oÉ<‚’Ï?Ä‡=oÉ<I<‰?—Õ=oÉ<Ø¢€?ûìª=oÉ<	”?.V©=oÉ<|o ?Ωó=oÉ<‚’¡?L€Ñ=oÉ<I<π?∏;e=oÉ<Ø¢∞?÷¿@=oÉ<	®?ıE=oÉ<|oü?(ñÔ<oÉ<‚’ñ?e†¶<oÉ<I<é?EU;<oÉ<Ø¢Ö?ˇ¶%;oÉ<+z?ã—ªoÉ<¯ﬁh?JmzºoÉ<≈´W?h,∆ºoÉ<ëxF?ëΩoÉ<^E5?ˆ,ΩoÉ<+$?ÿÜPΩoÉ<¯ﬁ?πuΩoÉ<≈´?MæåΩoÉ<#Ò‡>æ˚ûΩoÉ<ºäæ>.9±ΩoÉ<V$ú>üv√ΩoÉ<ﬂ{s>¥’ΩoÉ<Ø.>ÄÒÁΩoÉ<ãƒ”=Ò.˙ΩoÉ<„U=16æoÉ<†∫˝ºÈTæoÉ<B…Ω°sæoÉ<ÓP)æZí!æoÉ<∫næ±*æoÉ<Duôæ œ3æoÉ<™€ªæÉÓ<æoÉ<Bﬁæ;FæoÉ<;T øÛ+OæoÉ<oáø¨JXæoÉ<¢∫"ødiaæoÉ<’Ì3øàjæoÉ<!Eø’¶sæoÉ<;TVøç≈|æoÉ<oágø#ÚÇæoÉ<¢∫xøÅáæoÉ<ÎˆÑø€åæoÉ<Ñêçø7†êæoÉ<*ñøì/ïæoÉ<∑√ûøÔæôæoÉ<Q]ßøLNûæoÉ<ÎˆØø®›¢æoÉ<Ñê∏ømßæoÉ<*¡ø`¸´æoÉ<∑√…øºã∞æoÉ<Q]“øµæoÉ<Îˆ⁄øu™πæoÉ<Ñê„ø—9ææoÉ<*Ïø-…¬æoÉ<∑√ÙøâX«æoÉ<Q]˝øÂÁÀæoÉ<u˚¿Aw–æoÉ<BH¿û’æoÉ<ï¿˙ïŸæoÉ<  ¿=
+◊æè¬ı<$¿%ÔœæoÉ<  ¿=
+◊æo;     öôô>H·˙>q=J?öô?è¬u>{.?R∏?     Ä?  Ä>          Ä>    ´™™>´™*>      öôô>H·˙>q=J?öô?è¬u>{.?R∏?         Ä>                ´™™>´™*>      öôô>H·˙>q=J?öô?è¬u>{.?R∏?     Ä?  Ä?         Ä?    ´™*?´™j?      öôô>H·˙>q=J?öô?è¬u>{.?R∏?
+     Ä?  @?          @?    ´™*?´™*?      öôô>H·˙>q=J?öô?è¬u>{.?R∏?
+     Ä?  @?     Ä?  Ä?    ´™*?´™j?      öôô>H·˙>q=J?öô?è¬u>{.?R∏?	     Ä?   ?
+     Ä?  @?    ´™*?´™*?      öôô>H·˙>q=J?öô?è¬u>{.?R∏?	     Ä?   ?           ?    ´™*?UU’>      öôô>H·˙>q=J?öô?è¬u>{.?R∏?     Ä?  Ä>	     Ä?   ?    ´™*?UU’>      öôô>H·˙>q=J?öô?è¬u>{.?R∏?     Ä?         Ä?  Ä>    ´™™>´™*>      öôô>H·˙>q=J?öô?è¬u>{.?R∏?                 Ä?        ´™™>´™*>      öôô>H·˙>q=J?öô?è¬u>{.?R∏?         Ä?         @?    ´™*?´™j?      öôô>H·˙>q=J?öô?è¬u>{.?R∏?         @? 
+     Ä?  @?    ´™*?´™j?      öôô>H·˙>q=J?öô?è¬u>{.?R∏?         @?          ?    ´™*?´™*?      öôô>H·˙>q=J?öô?è¬u>{.?R∏?          ? 	     Ä?   ?    ´™*?´™*?      öôô>H·˙>q=J?öô?è¬u>{.?R∏?          ?         Ä>    ´™*?UU’>      öôô>H·˙>q=J?öô?è¬u>{.?R∏?         Ä>      Ä?  Ä>    ´™*?UU’>      öôô>H·˙>q=J?öô?è¬u>{.?R∏?                Ä?          Ä?  Ä>      öôô>H·˙>q=J?öô?è¬u>{.?R∏?                 Ä?  Ä>          Ä>     öôô>H·˙>q=J?öô?è¬u>{.?R∏?     Ä?   ?      Ä?  @? 
+         @?      öôô>H·˙>q=J?öô?è¬u>{.?R∏?     Ä?   ? 
+         @?	          ?      öôô>H·˙>q=J?öô?è¬u>{.?R∏?     Ä?  Ä?         Ä?
+         @?      öôô>H·˙>q=J?öô?è¬u>{.?R∏?     Ä?  @?      Ä?  Ä? 
+         @?      öôô>H·˙>q=J?öô?è¬u>{.?R∏?     Ä?  Ä>      Ä?   ? 	          ?      öôô>H·˙>q=J?öô?è¬u>{.?R∏?     Ä?  Ä> 	          ?         Ä>      öôô>H·˙>q=J?öô?è¬u>{.?R∏?     Ä?          Ä?  Ä>    ´™*?´™™=      öôô>H·˙>q=J?öô?è¬u>{.?R∏?                Ä?        ´™*?´™™=      öôô>H·˙>q=J?öô?è¬u>{.?R∏?     Ä?  Ä?         Ä?    ´™*?´™j?      öôô>H·˙>q=J?öô?è¬u>{.?R∏?     Ä?  @?          @?    ´™*?´™*?      öôô>H·˙>q=J?öô?è¬u>{.?R∏?     Ä?  @?      Ä?  Ä?    ´™*?´™j?      öôô>H·˙>q=J?öô?è¬u>{.?R∏?     Ä?   ?      Ä?  @?    ´™*?´™*?      öôô>H·˙>q=J?öô?è¬u>{.?R∏?     Ä?   ?           ?    ´™*?UU’>      öôô>H·˙>q=J?öô?è¬u>{.?R∏?     Ä?  Ä>      Ä?   ?    ´™*?UU’>      öôô>H·˙>q=J?öô?è¬u>{.?R∏?     Ä?  Ä>          Ä>    ´™*?´™™=      öôô>H·˙>q=J?öô?è¬u>{.?R∏?         Ä>                ´™*?´™™=      öôô>H·˙>q=J?öô?è¬u>{.?R∏?         Ä?          @?    ´™*?´™j?      öôô>H·˙>q=J?öô?è¬u>{.?R∏?         @?      Ä?  @?    ´™*?´™j?      öôô>H·˙>q=J?öô?è¬u>{.?R∏?         @?           ?    ´™*?´™*?      öôô>H·˙>q=J?öô?è¬u>{.?R∏?          ?      Ä?   ?    ´™*?´™*?      öôô>H·˙>q=J?öô?è¬u>{.?R∏?          ?          Ä>    ´™*?UU’>      öôô>H·˙>q=J?öô?è¬u>{.?R∏?         Ä>      Ä?  Ä>    ´™*?UU’>      öôô>H·˙>q=J?öô?è¬u>{.?R∏?                 Ä?         Ä?  Ä>      öôô>H·˙>q=J?öô?è¬u>{.?R∏?                 Ä?  Ä>       Ä  Ä>      öôô>H·˙>q=J?öô?è¬u>{.?R∏?     Ä?   ?     Ä?  @?       Ä  @?      öôô>H·˙>q=J?öô?è¬u>{.?R∏?     Ä?   ?       Ä  @?       Ä   ?      öôô>H·˙>q=J?öô?è¬u>{.?R∏?     Ä?  Ä?      Ä  Ä?       Ä  @?      öôô>H·˙>q=J?öô?è¬u>{.?R∏?     Ä?  @?     Ä?  Ä?       Ä  @?      öôô>H·˙>q=J?öô?è¬u>{.?R∏?     Ä?  Ä>     Ä?   ?       Ä   ?      öôô>H·˙>q=J?öô?è¬u>{.?R∏?     Ä?  Ä>       Ä   ?       Ä  Ä>      öôô>H·˙>q=J?öô?è¬u>{.?R∏?   ffF?  Ä?     Ä?            áh
+%      öôô>H·˙>q=J?öô?è¬u>{.?R∏?   fff>  Ä?   ffF?  Ä?         áh
+%     öôô>H·˙>q=J?öô?è¬u>{.?R∏?                Ä?       ffF?  Ä?      öôô>H·˙>q=J?öô?è¬u>{.?R∏?               ffF?  Ä?   fff>  Ä?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?,     Ä>    -      ?     0      ?  Ä?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?-      ?    .     @?     1     @?  Ä?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?.     @?         Ä?         Ä?  Ä?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?.     @?          Ä?  Ä?1     @?  Ä?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?-      ?     1     @?  Ä?0      ?  Ä?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?,     Ä>     0      ?  Ä?/     Ä>  Ä?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?           ,     Ä>     /     Ä>  Ä?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?            /     Ä>  Ä?         Ä?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?                 Ä?    !     Ä?  Ä?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?            !     Ä?  Ä?         Ä?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?            "     Ä?    #     Ä?  Ä?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?             #     Ä?  Ä?!         Ä?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?"           $     Ä?    %     Ä?  Ä?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?"            %     Ä?  Ä?#         Ä?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?2     Ä>    3      ?     6      ?  Ä?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?3      ?    4     @?     7     @?  Ä?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?4     @?    &     Ä?    '     Ä?  Ä?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?4     @?     '     Ä?  Ä?7     @?  Ä?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?3      ?     7     @?  Ä?6      ?  Ä?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?2     Ä>     6      ?  Ä?5     Ä>  Ä?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?$           2     Ä>     5     Ä>  Ä?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?$            5     Ä>  Ä?%         Ä?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?&           (     Ä?    )     Ä?  Ä?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?&            )     Ä?  Ä?'         Ä?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?(           *     Ä?    +     Ä?  Ä?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?(            +     Ä?  Ä?)         Ä?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?     Ä?         Ä?  Ä?+         Ä?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?*                Ä?     +         Ä?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?*       ^iƒ<(       µ‹y?    9é„:        öôô>H·˙>q=J?öô?è¬u>{.?R∏?-      ?     8   æÑ*?´™™> .   «??        öôô>H·˙>q=J?öô?è¬u>{.?R∏?(       µ‹y?&   9é„:  Ä?    9é„:         öôô>H·˙>q=J?öô?è¬u>{.?R∏?4   «qÄ>  Ä? 9   /°≠=´™*? &   9é„:  Ä?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?&   9é„:  Ä? 9   /°≠=´™*?    9é„:         öôô>H·˙>q=J?öô?è¬u>{.?R∏?.   «??     8   æÑ*?´™™> 2   «??  Ä?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?"     Ä?µ‹y?      Ä?^iƒ< $   9é?  Ä?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?      Ä?^iƒ<   9é?     $   9é?  Ä?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?.   «??     :   ⁄Kj?´™™>    9é?        öôô>H·˙>q=J?öô?è¬u>{.?R∏?   9é?     :   ⁄Kj?´™™> $   9é?  Ä?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?,   «qÄ>     ;   B{’>´™™> -      ?        öôô>H·˙>q=J?öô?è¬u>{.?R∏?-      ?     ;   B{’>´™™> 3      ?  Ä?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?3      ?  Ä? 8   æÑ*?´™™> -      ?         öôô>H·˙>q=J?öô?è¬u>{.?R∏?2   «??  Ä? 8   æÑ*?´™™> 3      ?  Ä?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?   9é„:     9   /°≠=´™*? ,   «qÄ>        öôô>H·˙>q=J?öô?è¬u>{.?R∏?,   «qÄ>     9   /°≠=´™*? 4   «qÄ>  Ä?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?2   «??  Ä? :   ⁄Kj?´™™> .   «??         öôô>H·˙>q=J?öô?è¬u>{.?R∏?$   9é?  Ä? :   ⁄Kj?´™™> 2   «??  Ä?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?4   «qÄ>  Ä? ;   B{’>´™™> ,   «qÄ>         öôô>H·˙>q=J?öô?è¬u>{.?R∏?3      ?  Ä? ;   B{’>´™™> 4   «qÄ>  Ä?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?   9é„:     '   9é„:  Ä?)       µ‹y?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?   9é„:     )       µ‹y?+       ^iƒ<    öôô>H·˙>q=J?öô?è¬u>{.?R∏?   9é?    !     Ä?^iƒ<#     Ä?µ‹y?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?   9é?     #     Ä?µ‹y?%   9é?  Ä?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?   9é?     %   9é?  Ä? <   ⁄Kj?´™™>     öôô>H·˙>q=J?öô?è¬u>{.?R∏?1   «??       9é?     <   ⁄Kj?´™™>     öôô>H·˙>q=J?öô?è¬u>{.?R∏?1   «??     5   «??  Ä? =   æÑ*?´™™>     öôô>H·˙>q=J?öô?è¬u>{.?R∏?0      ?    1   «??     =   æÑ*?´™™>     öôô>H·˙>q=J?öô?è¬u>{.?R∏?0      ?     6      ?  Ä? >   B{’>´™™>     öôô>H·˙>q=J?öô?è¬u>{.?R∏?/   «qÄ>    0      ?     >   B{’>´™™>     öôô>H·˙>q=J?öô?è¬u>{.?R∏?/   «qÄ>     7   «qÄ>  Ä? ?   ⁄+>´™™>     öôô>H·˙>q=J?öô?è¬u>{.?R∏?   9é„:    /   «qÄ>     ?   ⁄+>´™™>     öôô>H·˙>q=J?öô?è¬u>{.?R∏?%   9é?  Ä?5   «??  Ä? <   ⁄Kj?´™™>     öôô>H·˙>q=J?öô?è¬u>{.?R∏?5   «??  Ä? 1   «??     <   ⁄Kj?´™™>     öôô>H·˙>q=J?öô?è¬u>{.?R∏?5   «??  Ä?6      ?  Ä? =   æÑ*?´™™>     öôô>H·˙>q=J?öô?è¬u>{.?R∏?6      ?  Ä? 0      ?     =   æÑ*?´™™>     öôô>H·˙>q=J?öô?è¬u>{.?R∏?6      ?  Ä?7   «qÄ>  Ä? >   B{’>´™™>     öôô>H·˙>q=J?öô?è¬u>{.?R∏?7   «qÄ>  Ä? /   «qÄ>     >   B{’>´™™>     öôô>H·˙>q=J?öô?è¬u>{.?R∏?7   «qÄ>  Ä?'   9é„:  Ä? ?   ⁄+>´™™>     öôô>H·˙>q=J?öô?è¬u>{.?R∏?'   9é„:  Ä?    9é„:     ?   ⁄+>´™™>     öôô>H·˙>q=J?öô?è¬u>{.?R∏?     |?    @     Ä?     Ä     Ä?  Ä>     öôô>H·˙>q=J?öô?è¬u>{.?R∏?~     x?    É   ◊){?  ¿>Ñ     v?|o?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?Ç     Ä?  @?     |?  Ä?É   ◊){?  ¿>     öôô>H·˙>q=J?öô?è¬u>{.?R∏?Å          ? Ä         Ä>Ö   $≈ö<  ¿>    öôô>H·˙>q=J?öô?è¬u>{.?R∏?Ç     Ä?  @? @     Ä?  Ä?     |?  Ä?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?Å     Ä?   ? Ç     Ä?  @? É   ◊){?  ¿>    öôô>H·˙>q=J?öô?è¬u>{.?R∏?~     x?         |?     É   ◊){?  ¿>    öôô>H·˙>q=J?öô?è¬u>{.?R∏?}     t?    ~     x?     Ñ     v?|o?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?É   ◊){?  ¿>     |?  Ä?Ñ     v?|o?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?~     x?  Ä?}     t?  Ä?Ñ     v?|o?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?Ñ     v?|o? |     p?  Ä? Ü     n?   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?     |?  Ä?~     x?  Ä? Ñ     v?|o?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?{     l?    |     p?     Ü     n?   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?|     p?  Ä?{     l?  Ä?Ü     n?   ?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?z     h?    {     l?    Ü     n?   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?{     l?  Ä?z     h?  Ä?Ü     n?   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?y     d?    z     h?    á     f?   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?z     h?  Ä?y     d?  Ä?á     f?   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?x     `?    y     d?    á     f?   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?y     d?  Ä?x     `?  Ä?á     f?   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?w     \?    x     `?    à     ^?   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?á     f?   ?x     `?  Ä?à     ^?   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?x     `?  Ä?w     \?  Ä?à     ^?   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?w     \?    à     ^?   ?â     V?   ?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?u     T?    v     X?    â     V?   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?v     X?  Ä?u     T?  Ä?â     V?   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?t     P?    u     T?     ä     N?   ?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?â     V?   ?u     T?  Ä? ä     N?   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?s     L?    t     P?     ä     N?   ?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?u     T?    â     V?   ?ä     N?   ?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?u     T?  Ä?t     P?  Ä? ä     N?   ?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?r     H?    s     L?     ä     N?   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?q     D?    r     H?    ã     F?   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?ä     N?   ?r     H?  Ä?ã     F?   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?r     H?  Ä?q     D?  Ä?ã     F?   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?q     D?    ã     F?   ?å     >?   ?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?o     <?    p     @?    å     >?   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?p     @?  Ä?o     <?  Ä?å     >?   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?n     8?    o     <?    å     >?   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?o     <?  Ä?n     8?  Ä?å     >?   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?m     4?    n     8?    ç     6?   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?n     8?  Ä?m     4?  Ä?ç     6?   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?m     4?    ç     6?   ?é     .?   ?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?l     0?    m     4?     é     .?   ?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?k     ,?    l     0?     é     .?   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?l     0?  Ä?k     ,?  Ä?é     .?   ?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?j     (?    k     ,?     è     &?   ?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?é     .?   ?k     ,?  Ä? è     &?   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?i     $?    j     (?     è     &?   ?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?k     ,?    é     .?   ?è     &?   ?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?k     ,?  Ä?j     (?  Ä? è     &?   ?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?h      ?    i     $?     è     &?   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?g     ?    h      ?    ê     ?   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?è     &?   ?h      ?  Ä?ê     ?   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?h      ?  Ä?g     ?  Ä?ê     ?   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?g     ?    ê     ?   ?ë     ?   ?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?e     ?    f     ?    ë     ?   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?f     ?  Ä?e     ?  Ä?ë     ?   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?d     ?    e     ?    ë     ?   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?e     ?  Ä?d     ?  Ä?ë     ?   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?c     ?    d     ?    í     ?   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?ë     ?   ?d     ?  Ä?í     ?   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?d     ?  Ä?c     ?  Ä?í     ?   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?b     ?    c     ?    í     ?   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?a     ?    b     ?    ì     ?   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?í     ?   ?b     ?  Ä?ì     ?   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?b     ?  Ä?a     ?  Ä?ì     ?   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?`      ?    a     ?     î     ¸>   ?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?_     ¯>    `      ?     î     ¸>   ?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?a     ?    ì     ?   ?î     ¸>   ?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?a     ?  Ä?`      ?  Ä? î     ¸>   ?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?_     ¯>     î     ¸>   ?ï     Ï>   ?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?]     Ë>    ^     >    ï     Ï>   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?^     >  Ä?]     Ë>  Ä?ï     Ï>   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?\     ‡>    ]     Ë>    ï     Ï>   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?]     Ë>  Ä?\     ‡>  Ä?ï     Ï>   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?[     ÿ>    \     ‡>    ñ     ‹>   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?ï     Ï>   ?\     ‡>  Ä?ñ     ‹>   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?\     ‡>  Ä?[     ÿ>  Ä?ñ     ‹>   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?Z     –>    [     ÿ>    ñ     ‹>   ?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?Y     »>    Z     –>    ó     Ã>   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?Z     –>  Ä?Y     »>  Ä?ó     Ã>   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?[     ÿ>  Ä?Z     –>  Ä?ó     Ã>   ?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?X     ¿>    Y     »>     ò     º>   ?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?W     ∏>    X     ¿>     ò     º>   ?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?Y     »>    ó     Ã>   ?ò     º>   ?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?Y     »>  Ä?X     ¿>  Ä? ò     º>   ?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?W     ∏>     ò     º>   ?ô     ¨>   ?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?U     ®>    V     ∞>    ô     ¨>   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?V     ∞>  Ä?U     ®>  Ä?ô     ¨>   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?T     †>    U     ®>    ô     ¨>   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?U     ®>  Ä?T     †>  Ä?ô     ¨>   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?S     ò>    T     †>    ö     ú>   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?ô     ¨>   ?T     †>  Ä?ö     ú>   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?T     †>  Ä?S     ò>  Ä?ö     ú>   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?R     ê>    S     ò>     õ     å>   ?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?Q     à>    R     ê>     õ     å>   ?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?S     ò>    ö     ú>   ?õ     å>   ?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?S     ò>  Ä?R     ê>  Ä? õ     å>   ?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?P     Ä>    Q     à>     õ     å>   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?O     p>    P     Ä>    ú     x>   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?P     Ä>  Ä?O     p>  Ä?ú     x>   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?N     `>    O     p>    ú     x>   ?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?N     `>     ú     x>   ?ù     X>   ?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?M     P>    N     `>     ù     X>   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?N     `>  Ä?M     P>  Ä?ù     X>   ?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?M     P>    ù     X>   ?û     8>   ?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?M     P>  Ä?L     @>  Ä? ù     X>   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?K     0>    L     @>    û     8>   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?L     @>  Ä?K     0>  Ä?û     8>   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?L     @>    M     P>     û     8>   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?J      >    K     0>    û     8>   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?I     >    J      >    ü     >   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?J      >  Ä?I     >  Ä?ü     >   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?H      >    I     >    ü     >   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?I     >  Ä?H      >  Ä?ü     >   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?G     ‡=    H      >    †     =   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?H      >  Ä?G     ‡=  Ä?†     =   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?F     ¿=    G     ‡=    †     =   ?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?F     ¿=     †     =   ?°     ∞=   ?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?E     †=    F     ¿=     °     ∞=   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?F     ¿=  Ä?E     †=  Ä?°     ∞=   ?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?E     †=    °     ∞=   ?¢     `=   ?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?E     †=  Ä?D     Ä=  Ä? °     ∞=   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?C     @=    D     Ä=    ¢     `=   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?D     Ä=  Ä?C     @=  Ä?¢     `=   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?Ä         Ä> A     Ä<    Ö   $≈ö<  ¿>    öôô>H·˙>q=J?öô?è¬u>{.?R∏?Ç         @? Å          ?Ö   $≈ö<  ¿>     öôô>H·˙>q=J?öô?è¬u>{.?R∏?B      =  Ä?A     Ä<  Ä?Ö   $≈ö<  ¿>     öôô>H·˙>q=J?öô?è¬u>{.?R∏?A     Ä<  Ä?@         Ä? Ç         @?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?@           A     Ä<     Ä         Ä>     öôô>H·˙>q=J?öô?è¬u>{.?R∏?B      =  Ä? Ö   $≈ö<  ¿>¢     `=   ?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?A     Ä<  Ä?Ç         @? Ö   $≈ö<  ¿>    öôô>H·˙>q=J?öô?è¬u>{.?R∏?A     Ä<    B      =     Ö   $≈ö<  ¿>    öôô>H·˙>q=J?öô?è¬u>{.?R∏?Ä     Ä?  Ä> Å     Ä?   ?É   ◊){?  ¿>    öôô>H·˙>q=J?öô?è¬u>{.?R∏?     |?     Ä     Ä?  Ä>É   ◊){?  ¿>     öôô>H·˙>q=J?öô?è¬u>{.?R∏?D     Ä=    E     †=     ¢     `=   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?C     @=  Ä?B      =  Ä? ¢     `=   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?}     t?  Ä?|     p?  Ä? Ñ     v?|o?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?x     `?    á     f?   ?à     ^?   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?}     t?    Ñ     v?|o?Ü     n?   ?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?|     p?    }     t?     Ü     n?   ?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?z     h?    Ü     n?   ?á     f?   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?Ü     n?   ?z     h?  Ä?á     f?   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?v     X?    w     \?     â     V?   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?t     P?  Ä?s     L?  Ä? ä     N?   ?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?à     ^?   ?w     \?  Ä? â     V?   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?w     \?  Ä?v     X?  Ä?â     V?   ?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?s     L?  Ä?r     H?  Ä?ä     N?   ?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?r     H?    ä     N?   ?ã     F?   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?p     @?    q     D?     å     >?   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?j     (?  Ä?i     $?  Ä? è     &?   ?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?ã     F?   ?q     D?  Ä? å     >?   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?q     D?  Ä?p     @?  Ä?å     >?   ?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?n     8?    å     >?   ?ç     6?   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?å     >?   ?n     8?  Ä?ç     6?   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?ç     6?   ?m     4?  Ä? é     .?   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?m     4?  Ä?l     0?  Ä? é     .?   ?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?i     $?  Ä?h      ?  Ä?è     &?   ?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?h      ?    è     &?   ?ê     ?   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?f     ?    g     ?     ë     ?   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?d     ?    ë     ?   ?í     ?   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?ê     ?   ?g     ?  Ä? ë     ?   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?g     ?  Ä?f     ?  Ä?ë     ?   ?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?c     ?  Ä?b     ?  Ä?í     ?   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?b     ?    í     ?   ?ì     ?   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?ì     ?   ?a     ?  Ä? î     ¸>   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?`      ?  Ä?_     ¯>  Ä? î     ¸>   ?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?^     >    _     ¯>     ï     Ï>   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?\     ‡>    ï     Ï>   ?ñ     ‹>   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?î     ¸>   ? _     ¯>  Ä? ï     Ï>   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?_     ¯>  Ä?^     >  Ä?ï     Ï>   ?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?ñ     ‹>   ?[     ÿ>  Ä? ó     Ã>   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?Z     –>     ñ     ‹>   ?ó     Ã>   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?ó     Ã>   ?Y     »>  Ä? ò     º>   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?X     ¿>  Ä?W     ∏>  Ä? ò     º>   ?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?V     ∞>    W     ∏>     ô     ¨>   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?T     †>    ô     ¨>   ?ö     ú>   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?ò     º>   ? W     ∏>  Ä? ô     ¨>   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?W     ∏>  Ä?V     ∞>  Ä?ô     ¨>   ?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?ö     ú>   ?S     ò>  Ä? õ     å>   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?R     ê>  Ä?Q     à>  Ä? õ     å>   ?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?Q     à>  Ä?P     Ä>  Ä?õ     å>   ?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?ù     X>   ? L     @>  Ä?û     8>   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?P     Ä>    õ     å>   ?ú     x>   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?õ     å>   ?P     Ä>  Ä?ú     x>   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?ú     x>   ?O     p>  Ä? ù     X>   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?O     p>  Ä?N     `>  Ä? ù     X>   ?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?K     0>  Ä?J      >  Ä?û     8>   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?°     ∞=   ? D     Ä=  Ä?¢     `=   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?J      >    û     8>   ?ü     >   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?û     8>   ?J      >  Ä?ü     >   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?H      >    ü     >   ?†     =   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?ü     >   ?H      >  Ä?†     =   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?†     =   ?G     ‡=  Ä? °     ∞=   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?G     ‡=  Ä?F     ¿=  Ä? °     ∞=   ?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?Ö   $≈ö<  ¿> B      =     ¢     `=   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?B      =    C     @=    ¢     `=   ?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?¶      ?    ß     @?    ®     Ä?  Ä<    öôô>H·˙>q=J?öô?è¬u>{.?R∏?ß     @?    £     Ä?    ®     Ä?  Ä<    öôô>H·˙>q=J?öô?è¬u>{.?R∏?Ê     Ä?  |?§     Ä?  Ä?È     @?  Ä?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?Ê     Ä?  |?È     @?  Ä?Ë      ?  Ä?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?Á     Ä>  Ä?§         Ä?Ê         |?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?Ë      ?  Ä?Á     Ä>  Ä?Ê         |?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?£           •     Ä>    ®         Ä<    öôô>H·˙>q=J?öô?è¬u>{.?R∏?•     Ä>    ¶      ?    ®         Ä<    öôô>H·˙>q=J?öô?è¬u>{.?R∏?¶          ?•      ?  Ä? ß      ?        öôô>H·˙>q=J?öô?è¬u>{.?R∏?ß      ?     •      ?  Ä?£     Ä?   ?    öôô>H·˙>q=J?öô?è¬u>{.?R∏?§     Ä?   ?Á      ?  Ä?Ë          ?     öôô>H·˙>q=J?öô?è¬u>{.?R∏?§     Ä?   ? Ë          ?È      ?                                                                          Äø          Äø          Äø          Äø          Äø          Äø          Äø          Äø          Äø          Äø          Äø          Äø          Äø          Äø          Äø          Äø          Äø          Äø          Äø          Äø          Äø          Äø          Äø          Äø          Äø          Äø          Äø          Äø          Äø          Äø          Äø          Äø          Äø          Äø          Äø          Äø          Äø          Äø          Äø          Äø          Äø          Äø          Äø          Äø          Äø          Äø          Äø          Äø   Ä∆‚>Öe?   Ä∆‚>Öe?   Ä∆‚>Öe?   Ä∆‚>Öe?   Ä∆‚>Öe?   Ä∆‚>Öe?   Ä∆‚>Öe?   Ä∆‚>Öe?   Ä∆‚>Öe?   Ä∆‚>Öe?   Ä∆‚>Öe?   Ä∆‚>Öe?   Ä∆‚>Öe?   Ä∆‚>Öe?   Ä∆‚>Öe?   Ä∆‚>Öe?   Ä∆‚>Öe?   Ä∆‚>Öe?   Ä∆‚>Öe?   Ä∆‚>Öe?   Ä∆‚>Öe?   Ä∆‚>Öe?   Ä∆‚>Öe?   Ä∆‚>Öe?   Ä      Ä?   Ä      Ä?   Ä      Ä?   Ä      Ä?   Ä      Ä?   Ä      Ä?   Ä      Ä?   Ä      Ä?   Ä      Ä?   Ä      Ä?   Ä      Ä?   Ä      Ä?   Ä      Ä?   Ä      Ä?   Ä      Ä?   Ä      Ä?   Ä      Ä?   Ä      Ä?   Ä      Ä?   Ä      Ä?   Ä      Ä?   Ä      Ä?   Ä      Ä?   Ä      Ä?   Ä      Ä?   Ä      Ä?   Ä      Ä?   Ä      Ä?   Ä      Ä?   Ä      Ä?   Ä      Ä?   Ä      Ä?   Ä      Ä?   Ä      Ä?   Ä      Ä?   Ä      Ä?   Ä      Ä?   Ä      Ä?   Ä      Ä?   Ä      Ä?   Ä      Ä?   Ä      Ä?   Ä      Ä?   Ä      Ä?   Ä      Ä?   Ä      Ä?   Ä      Ä?   Ä      Ä?    ∆‚æÖe?    ∆‚æÖe?    ∆‚æÖe?    ∆‚æÖe?    ∆‚æÖe?    ∆‚æÖe?    ∆‚æÖe?    ∆‚æÖe?    ∆‚æÖe?    ∆‚æÖe?    ∆‚æÖe?    ∆‚æÖe?    ∆‚æÖe?    ∆‚æÖe?    ∆‚æÖe?    ∆‚æÖe?    ∆‚æÖe?    ∆‚æÖe?    ∆‚æÖe?    ∆‚æÖe?    ∆‚æÖe?    ∆‚æÖe?    ∆‚æÖe?    ∆‚æÖe?  Äø   Ä   Ä  Äø   Ä   Ä  Äø   Ä   Ä  Äø   Ä   Ä  Äø   Ä   Ä  Äø   Ä   Ä  Ä?          Ä?          Ä?          Ä?          Ä?          Ä?              Äø          Äø          Äø          Äø          Äø          Äø          Äø          Äø          Äø          Äø          Äø          Äø          Äø          Äø          Äø          Äø          Äø          Äø          Äø          Äø          Äø          Äø          Äø          Äø      Ä%  Äø      Ä?  ‡•   Ä  Ä?  ‡•   Ä  Ä%  Äø      Ä?  ‡•   Ä  Ä%  Äø      Ä?          Ä?          Ä?          Ä?          Ä?          Ä?          Ä?   %      ‡%  Ä?   Ä  ‡%  Ä?   Ä  Ä?   %      ‡%  Ä?   Ä  Ä?   %          Ä?   Ä      Ä?   Ä      Ä?   Ä      Ä?   Ä      Ä?   Ä      Ä?   Ä      Ä?   Ä      Ä?   Ä      Ä?   Ä      Ä?   Ä      Ä?   Ä      Ä?   Ä      Ä?   Ä      Ä?   Ä      Ä?   Ä      Ä?   Ä      Ä?   Ä      Ä?   Ä      Ä?   Ä      Ä?   Ä      Ä?   Ä      Ä?   Ä      Ä?   Ä      Ä?   Ä  Ä•  Ä?   Ä  Äø  ‡%      Äø  ‡%      Ä•  Ä?   Ä  Äø  ‡%      Ä•  Ä?   Ä  Äø          Äø          Äø          Äø          Äø          Äø          ‡•  Äø   Ä   %  Äø   Ä  Äø   •      Äø   •      ‡•  Äø   Ä  Äø   •       Ä   Ä  Äø   Ä   Ä  Äø   Ä   Ä  Äø   Ä   Ä  Äø   Ä   Ä  Äø   Ä   Ä  Äø   Ä   Ä  Äø   Ä   Ä  Äø   Ä   Ä  Äø   Ä   Ä  Äø   Ä   Ä  Äø   Ä   Ä  Äø   Ä   Ä  Äø   Ä   Ä  Äø   Ä   Ä  Äø   Ä   Ä  Äø   Ä   Ä  Äø   Ä   Ä  Äø   Ä   Ä  Äø   Ä   Ä  Äø   Ä   Ä  Äø   Ä   Ä  Äø   Ä   Ä  Äø   Ä   Ä  Äø   Ä   Ä  Äø   Ä   Ä  Äø   Ä   Ä  Äø   Ä   Ä  Äø   Ä   Ä  Äø   Ä   Ä  Äø   Ä   Ä  Äø   Ä   Ä  Äø   Ä   Ä  Äø   Ä   Ä  Äø   Ä   Ä  Äø   Ä   Ä  Äø   Ä   Ä  Äø   Ä   Ä  Äø   Ä   Ä  Äø   Ä   Ä  Äø   Ä   Ä  Äø   Ä   Ä  Äø   Ä   Ä  Äø   Ä   Ä  Äø   Ä   Ä  Äø   Ä   Ä  Äø   Ä   Ä  Äø   Ä   Ä  Äø   Ä   Ä  Äø   Ä   Ä  Äø   Ä   Ä  Äø   Ä   Ä  Äø   Ä   Ä  Äø   Ä   Ä  Äø   Ä   Ä  Äø   Ä   Ä  Äø   Ä   Ä  Äø   Ä   Ä  Äø   Ä   Ä  Äø   Ä   Ä  Äø          Ä?          Ä?          Ä?          Ä?          Ä?          Ä?          Ä?          Ä?          Ä?          Ä?          Ä?          Ä?          Ä?          Ä?          Ä?          Ä?          Ä?          Ä?          Ä?          Ä?          Ä?          Ä?          Ä?          Ä?          Ä?          Ä?          Ä?          Ä?          Ä?          Ä?          Ä?          Ä?          Ä?          Ä?          Ä?          Ä?          Ä?          Ä?          Ä?          Ä?          Ä?          Ä?          Ä?          Ä?          Ä?          Ä?          Ä?          Ä?          Ä?          Ä?          Ä?          Ä?          Ä?          Ä?          Ä?          Ä?          Ä?          Ä?          Ä?          Ä?mƒ~?6Ω»Ω      Ä?21ç•    21ç$tæõä  Ä?æ{?¬≈Gæ    ‘æ3øΩÄ´=Û5?üSøïT>!Ûø …S•Æùi  Äømƒ~?6Ω»Ω21ç•‘æ3øΩÄ´=Û5?  Äø    21%21ç$      Ä?‘æ3øΩÄ´ΩÛ5? …S•Æùi  Äø  Ä?21ç•21ç•mƒ~?6Ω»Ω21ç•  Äø21ç%21% …S•Æùi  Äø‘æ3øΩÄ´=Û5?æ{?¬≈Gæ    mƒ~?6Ω»Ω    ‘æ3øΩÄ´=Û5?˙t?1†îæ    æ{?¬≈Gæ    üSøïT>!Ûø‘æ3øΩÄ´=Û5?mƒ~?6Ω»Ω21ç•üSøïT>!Ûøæ{?¬≈Gæ21ç•˙t?1†îæ21ç•üSøïT>!ÛøüSøïT>!Ûø^Él?Ô√æ21ç•ÿkgøÄË⁄>ggπ•mƒ~?6Ω»Ω21ç•æ{?¬≈Gæ21ç•üSøïT>!Ûøò≈a?ÍZÒæ    ^Él?Ô√æ    ÿkgøÄË⁄>ggπ•^Él?Ô√æ21ç•ò≈a?ÍZÒæ21ç•ÿkgøÄË⁄>ggπ•1€T?⁄9ø    ò≈a?ÍZÒæ    ÿkgøÄË⁄>ggπ•ò≈a?ÍZÒæ21ç•1€T?⁄9ø21ç•ÿkgøÄË⁄>ggπ•‰E?ôg"ø    1€T?⁄9ø    üMø¿?ggπ•1€T?⁄9ø21ç•‰E?ôg"ø21ç•üMø¿?ggπ•Û5?Û5ø    ‰E?ôg"ø    üMø¿?ggπ•‰E?ôg"ø21ç•Û5?Û5ø21ç•üMø¿?ggπ•ôg"?‰Eø    Û5?Û5ø    JÎ+ø˘Æ=?21%üMø¿?ggπ•Û5?Û5ø21ç•JÎ+ø˘Æ=?21%Û5?Û5ø21ç•ôg"?‰Eø21ç•JÎ+ø˘Æ=?21%ôg"?‰Eø    JÎ+ø˘Æ=?21%=úøî[?ggπ•ÍZÒ>ò≈aø    ⁄9?1€Tø    =úøî[?ggπ•⁄9?1€Tø21ç•ÍZÒ>ò≈aø21ç•=úøî[?ggπ•Ô√>^Élø    ÍZÒ>ò≈aø    ‘|¨æ	q?LL#&=úøî[?ggπ•ÍZÒ>ò≈aø21ç•‘|¨æ	q?LL#&1†î>˙tø    Ô√>^Élø    ‘|¨æ	q?LL#&ÍZÒ>ò≈aø    =úøî[?ggπ•‘|¨æ	q?LL#&ÍZÒ>ò≈aø21ç•Ô√>^Élø21ç•‘|¨æ	q?LL#&¬≈G>æ{ø    1†î>˙tø    ‘|¨æ	q?LL#&6Ω»=mƒ~ø    ¬≈G>æ{ø    É@æ¨:}?21%‘|¨æ	q?LL#&¬≈G>æ{ø21ç•É@æ¨:}?21%¬≈G>æ{ø21ç•6Ω»=mƒ~ø21ç•É@æ¨:}?21%6Ω»=mƒ~ø    É@æ¨:}?21%0˚H=±?ggπ•6Ω»Ωmƒ~ø     …S•  Äø    0˚H=±?ggπ• …S•  Äø21ç•6Ω»Ωmƒ~ø21ç•0˚H=±?ggπ•¬≈Gææ{ø    6Ω»Ωmƒ~ø    0˚H=±?ggπ•6Ω»Ωmƒ~ø21ç•¬≈Gææ{ø21ç•0˚H=±?ggπ•1†îæ˙tø    ¬≈Gææ{ø    Ãœx>¯Sx?¥≥\¶¬≈Gææ{ø21ç•1†îæ˙tø21ç•Ãœx>¯Sx?¥≥\¶1†îæ˙tø    Ãœx>¯Sx?¥≥\¶ÄË⁄>ÿkg?ggπ•Ô√æ^Élø    1†îæ˙tø    ÄË⁄>ÿkg?ggπ•ÍZÒæò≈aø    Ô√æ^Élø    ÄË⁄>ÿkg?ggπ•Ô√æ^Élø21ç•ÍZÒæò≈aø21ç•ÄË⁄>ÿkg?ggπ•⁄9ø1€Tø    ÍZÒæò≈aø    ¿?üM?21%ÄË⁄>ÿkg?ggπ•ÍZÒæò≈aø21ç•¿?üM?21%ôg"ø‰Eø    ⁄9ø1€Tø    ¿?üM?21%ÍZÒæò≈aø    ÄË⁄>ÿkg?ggπ•¿?üM?21%ÍZÒæò≈aø21ç•⁄9ø1€Tø21ç•¿?üM?21%Û5øÛ5ø    ôg"ø‰Eø    ¿?üM?21%‰Eøôg"ø    Û5øÛ5ø    ˘Æ=?JÎ+?21%¿?üM?21%Û5øÛ5ø21ç•˘Æ=?JÎ+?21%Û5øÛ5ø21ç•‰Eøôg"ø21ç•˘Æ=?JÎ+?21%‰Eøôg"ø    ˘Æ=?JÎ+?21%î[?=ú?ggπ•ò≈aøÍZÒæ    1€Tø⁄9ø    î[?=ú?ggπ•1€Tø⁄9ø21ç•ò≈aøÍZÒæ21ç•î[?=ú?ggπ•^ÉløÔ√æ    ò≈aøÍZÒæ    î[?=ú?ggπ•ò≈aøÍZÒæ21ç•^ÉløÔ√æ21ç•î[?=ú?ggπ•˙tø1†îæ    ^ÉløÔ√æ    	q?‘|¨>21%î[?=ú?ggπ•^ÉløÔ√æ21ç•	q?‘|¨>21%^ÉløÔ√æ21ç•˙tø1†îæ21ç•	q?‘|¨>21%æ{ø¬≈Gæ    ˙tø1†îæ    	q?‘|¨>21%mƒ~ø6Ω»Ω    æ{ø¬≈Gæ    ¨:}?É@>21%	q?‘|¨>21%æ{ø¬≈Gæ21ç•¨:}?É@>21%æ{ø¬≈Gæ21ç•mƒ~ø6Ω»Ω21ç•¨:}?É@>21%  Äø21%    mƒ~ø6Ω»Ω    ±?0˚HΩ21%mƒ~ø6Ω»=      Äø21%    ±?0˚HΩ21%mƒ~ø6Ω»Ω    ¨:}?É@>21%±?0˚HΩ21%mƒ~ø6Ω»Ω21ç•  Äø21%21ç•±?0˚HΩ21%mƒ~ø6Ω»=    ±?0˚HΩ21%¯Sx?Ãœxæggπ•˙tø1†î>    æ{ø¬≈G>    ¯Sx?Ãœxæggπ•æ{ø¬≈G>21ç•˙tø1†î>21ç•¯Sx?Ãœxæggπ•^ÉløÔ√>    ˙tø1†î>    ¯Sx?Ãœxæggπ•˙tø1†î>21ç•^ÉløÔ√>21ç•¯Sx?Ãœxæggπ•ò≈aøÍZÒ>    ^ÉløÔ√>    ÿkg?ÄË⁄æLL#&¯Sx?Ãœxæggπ•^ÉløÔ√>21ç•ÿkg?ÄË⁄æLL#&^ÉløÔ√>21ç•ò≈aøÍZÒ>21ç•ÿkg?ÄË⁄æLL#&1€Tø⁄9?    ò≈aøÍZÒ>    ÿkg?ÄË⁄æLL#&‰Eøôg"?    1€Tø⁄9?    üM?¿ø21%1€Tø⁄9?21ç•‰Eøôg"?21ç•üM?¿ø21%ò≈aøÍZÒ>21ç•1€Tø⁄9?21ç•üM?¿ø21%Û5øÛ5?    ‰Eøôg"?    JÎ+?˘Æ=ø21%ôg"ø‰E?    Û5øÛ5?    JÎ+?˘Æ=ø21%‰Eøôg"?    üM?¿ø21%JÎ+?˘Æ=ø21%‰Eøôg"?21ç•Û5øÛ5?21ç•JÎ+?˘Æ=ø21%ôg"ø‰E?    JÎ+?˘Æ=ø21%=ú?î[øggπ•ÍZÒæò≈a?    ⁄9ø1€T?    =ú?î[øggπ•⁄9ø1€T?21ç•ÍZÒæò≈a?21ç•=ú?î[øggπ•Ô√æ^Él?    ÍZÒæò≈a?    =ú?î[øggπ•ÍZÒæò≈a?21ç•Ô√æ^Él?21ç•=ú?î[øggπ•1†îæ˙t?    Ô√æ^Él?    ‘|¨>	qø21%=ú?î[øggπ•Ô√æ^Él?21ç•‘|¨>	qø21%Ô√æ^Él?21ç•1†îæ˙t?21ç•‘|¨>	qø21%¬≈Gææ{?    1†îæ˙t?    É@>¨:}ø21%6Ω»Ωmƒ~?    ¬≈Gææ{?    É@>¨:}ø21%1†îæ˙t?    ‘|¨>	qø21%É@>¨:}ø21%1†îæ˙t?21ç•¬≈Gææ{?21ç•É@>¨:}ø21%21ç$  Ä?    6Ω»Ωmƒ~?    É@>¨:}ø21%6Ω»=mƒ~?    21ç$  Ä?    0˚HΩ±ø21%21ç$  Ä?21ç•6Ω»=mƒ~?21ç•0˚HΩ±ø21%¬≈G>æ{?    6Ω»=mƒ~?    0˚HΩ±ø21%¬≈G>æ{?    0˚HΩ±ø21%Ãœxæ¯Sxøggπ•1†î>˙t?    ¬≈G>æ{?    Ãœxæ¯Sxøggπ•¬≈G>æ{?21ç•1†î>˙t?21ç•Ãœxæ¯Sxøggπ•1†î>˙t?    Ãœxæ¯Sxøggπ•ÄË⁄æÿkgø21%1†î>˙t?21ç•Ô√>^Él?21ç•Ãœxæ¯Sxøggπ•ÍZÒ>ò≈a?    Ô√>^Él?    ÄË⁄æÿkgø21%Ô√>^Él?21ç•ÍZÒ>ò≈a?21ç•ÄË⁄æÿkgø21%Ô√>^Él?    1†î>˙t?    ÄË⁄æÿkgø21%⁄9?1€T?    ÍZÒ>ò≈a?    ÄË⁄æÿkgø21%ôg"?‰E?    ⁄9?1€T?    ¿øüMø21%⁄9?1€T?21ç•ôg"?‰E?21ç•¿øüMø21%Û5?Û5?    ôg"?‰E?    ¿øüMø21%ôg"?‰E?21ç•Û5?Û5?21ç•¿øüMø21%‰E?ôg"?    Û5?Û5?    ˘Æ=øJÎ+ø21%Û5?Û5?21ç•‰E?ôg"?21ç•˘Æ=øJÎ+ø21%1€T?⁄9?    ‰E?ôg"?    ˘Æ=øJÎ+ø21%1€T?⁄9?    ˘Æ=øJÎ+ø21%î[ø=úøggπ•ò≈a?ÍZÒ>    1€T?⁄9?    î[ø=úøggπ•1€T?⁄9?21ç•ò≈a?ÍZÒ>21ç•î[ø=úøggπ•ò≈a?ÍZÒ>    î[ø=úøggπ•	qø‘|¨æ21%ò≈a?ÍZÒ>21ç•^Él?Ô√>21ç•î[ø=úøggπ•˙t?1†î>    ^Él?Ô√>    	qø‘|¨æ21%^Él?Ô√>21ç•˙t?1†î>21ç•	qø‘|¨æ21%21ç$      Ä?mƒ~?6Ω»=    ‘æ3øΩÄ´ΩÛ5? …S•   Ä  Äø  Äø    21%‘æ3øΩÄ´ΩÛ5?æ{?¬≈G>21ç•mƒ~?6Ω»=21ç•‘æ3øΩÄ´ΩÛ5?mƒ~?6Ω»=21ç•  Ä?    21ç• …S•   Ä  Äø  Ä?        mƒ~?6Ω»=    21ç$      Ä?æ{?¬≈G>21ç•‘æ3øΩÄ´ΩÛ5?	qø‘|¨æ21%mƒ~?6Ω»=21ç• …S•   Ä  Äø‘æ3øΩÄ´ΩÛ5?mƒ~?6Ω»=    æ{?¬≈G>    ‘æ3øΩÄ´ΩÛ5?21ç$tæõä  Ä?  Äø21ç%21%‘æ3øΩÄ´=Û5?mƒ~?6Ω»Ω    21ç$tæõä  Ä?‘æ3øΩÄ´=Û5?^Él?Ô√>    ò≈a?ÍZÒ>    	qø‘|¨æ21%˙t?1†î>21ç•æ{?¬≈G>21ç•	qø‘|¨æ21%˙t?1†îæ21ç•^Él?Ô√æ21ç•üSøïT>!ÛøÛ5?Û5ø    üMø¿?ggπ•JÎ+ø˘Æ=?21%˙t?1†îæ    üSøïT>!ÛøÿkgøÄË⁄>ggπ•^Él?Ô√æ    ˙t?1†îæ    ÿkgøÄË⁄>ggπ•1€T?⁄9ø    ÿkgøÄË⁄>ggπ•üMø¿?ggπ•ÿkgøÄË⁄>ggπ•1€T?⁄9ø21ç•üMø¿?ggπ•⁄9?1€Tø    ôg"?‰Eø    =úøî[?ggπ•Ô√>^Élø21ç•1†î>˙tø21ç•‘|¨æ	q?LL#&JÎ+ø˘Æ=?21%ôg"?‰Eø21ç•=úøî[?ggπ•ôg"?‰Eø21ç•⁄9?1€Tø21ç•=úøî[?ggπ•1†î>˙tø21ç•¬≈G>æ{ø21ç•‘|¨æ	q?LL#&¬≈G>æ{ø    ‘|¨æ	q?LL#&É@æ¨:}?21% …S•  Äø    6Ω»=mƒ~ø    0˚H=±?ggπ•⁄9ø1€Tø21ç•ôg"ø‰Eø21ç•¿?üM?21%É@æ¨:}?21%6Ω»=mƒ~ø21ç•0˚H=±?ggπ•6Ω»=mƒ~ø21ç• …S•  Äø21ç•0˚H=±?ggπ•¬≈Gææ{ø    0˚H=±?ggπ•Ãœx>¯Sx?¥≥\¶0˚H=±?ggπ•¬≈Gææ{ø21ç•Ãœx>¯Sx?¥≥\¶Ãœx>¯Sx?¥≥\¶1†îæ˙tø21ç•ÄË⁄>ÿkg?ggπ•1†îæ˙tø21ç•Ô√æ^Élø21ç•ÄË⁄>ÿkg?ggπ•ôg"ø‰Eø21ç•Û5øÛ5ø21ç•¿?üM?21%Û5øÛ5ø    ¿?üM?21%˘Æ=?JÎ+?21%1€Tø⁄9ø    ‰Eøôg"ø    î[?=ú?ggπ•^ÉløÔ√æ    î[?=ú?ggπ•	q?‘|¨>21%˘Æ=?JÎ+?21%‰Eøôg"ø21ç•î[?=ú?ggπ•‰Eøôg"ø21ç•1€Tø⁄9ø21ç•î[?=ú?ggπ•˙tø1†îæ21ç•æ{ø¬≈Gæ21ç•	q?‘|¨>21%æ{ø¬≈Gæ    	q?‘|¨>21%¨:}?É@>21%¨:}?É@>21%mƒ~ø6Ω»Ω21ç•±?0˚HΩ21%  Äø21%21ç•mƒ~ø6Ω»=21ç•±?0˚HΩ21%æ{ø¬≈G>    mƒ~ø6Ω»=    ¯Sx?Ãœxæggπ•^ÉløÔ√>    ¯Sx?Ãœxæggπ•ÿkg?ÄË⁄æLL#&±?0˚HΩ21%mƒ~ø6Ω»=21ç•¯Sx?Ãœxæggπ•mƒ~ø6Ω»=21ç•æ{ø¬≈G>21ç•¯Sx?Ãœxæggπ•ÿkg?ÄË⁄æLL#&ò≈aøÍZÒ>21ç•üM?¿ø21%1€Tø⁄9?    ÿkg?ÄË⁄æLL#&üM?¿ø21%üM?¿ø21%‰Eøôg"?21ç•JÎ+?˘Æ=ø21%Û5øÛ5?21ç•ôg"ø‰E?21ç•JÎ+?˘Æ=ø21%⁄9ø1€T?    ôg"ø‰E?    =ú?î[øggπ•Ô√æ^Él?    =ú?î[øggπ•‘|¨>	qø21%JÎ+?˘Æ=ø21%ôg"ø‰E?21ç•=ú?î[øggπ•ôg"ø‰E?21ç•⁄9ø1€T?21ç•=ú?î[øggπ•‘|¨>	qø21%1†îæ˙t?21ç•É@>¨:}ø21%¬≈Gææ{?21ç•6Ω»Ωmƒ~?21ç•É@>¨:}ø21%6Ω»Ωmƒ~?21ç•21ç$  Ä?21ç•É@>¨:}ø21%Ãœxæ¯Sxøggπ•Ô√>^Él?21ç•ÄË⁄æÿkgø21%21ç$  Ä?    É@>¨:}ø21%0˚HΩ±ø21%É@>¨:}ø21%21ç$  Ä?21ç•0˚HΩ±ø21%0˚HΩ±ø21%6Ω»=mƒ~?21ç•Ãœxæ¯Sxøggπ•6Ω»=mƒ~?21ç•¬≈G>æ{?21ç•Ãœxæ¯Sxøggπ•ÍZÒ>ò≈a?21ç•⁄9?1€T?21ç•ÄË⁄æÿkgø21%î[ø=úøggπ•^Él?Ô√>21ç•	qø‘|¨æ21%⁄9?1€T?    ÄË⁄æÿkgø21%¿øüMø21%ÄË⁄æÿkgø21%⁄9?1€T?21ç•¿øüMø21%Û5?Û5?    ¿øüMø21%˘Æ=øJÎ+ø21%¿øüMø21%Û5?Û5?21ç•˘Æ=øJÎ+ø21%˘Æ=øJÎ+ø21%‰E?ôg"?21ç•î[ø=úøggπ•‰E?ôg"?21ç•1€T?⁄9?21ç•î[ø=úøggπ•‘æ3øΩÄ´ΩÛ5?æ{?¬≈G>    	qø‘|¨æ21%æ{?¬≈G>    ˙t?1†î>    	qø‘|¨æ21%¸èæ±«}?21%|•ﬁ£°ÛQ%  Äø¸è>±«}ø21ç•|•ﬁ£°ÛQ%  Äø¸è>±«}ø21ç•¸è>±«}ø21ç•¸è>±«}ø21ç•¸è>±«}ø21ç•|•ﬁ£°ÛQ%  Äø¸è>±«}ø21ç•|•ﬁ£°ÛQ%  Äø¸èæ±«}?21%Sn#¡˜ã§  Ä?¸è>±«}ø    ¸è>±«}ø    ¸èæ±«}?21%Sn#¡˜ã§  Ä?¸è>±«}ø    ¸è>±«}ø    Sn#¡˜ã§  Ä?¸è>±«}ø    Sn#¡˜ã§  Ä?¸èæ±«}?21%¸è>±«}ø    ±«}?¸è>   Ä±«}?¸è>   Ä±«}?¸è>   Ä±«}?¸è>   Ä±«}?¸è>   Ä±«}?¸è>   Ä±«}ø¸èæ    ±«}ø¸èæ    ±«}ø¸èæ    ±«}ø¸èæ    ±«}ø¸èæ    ±«}ø¸èæ                            CRV1   )                       ffÊø∏Öæ          Ä?          Ä?                ∏?€…?                    ffÊø∏Ö>      Ä?              Ä?                fff@≤+@                    ffÊ?∏Öæ          Ä?          Ä?                ∏?€…?                    ffÊø∏Öæ      Ä?              Ä?                fff@≤+@                    ffÊø∏Ö>        Öeø∆‚>      Ä?                a°>€…?                    ffÊøòn>±øl=  Ä?              Ä?                fff@^ÓÍ>                    ffÊ?∏Ö>        Öeø∆‚>      Ä?                a°>€…?                    ffÊøòn>±øl=      Äø          Ä?                òní>€…?                    ffÊøònæ±øl=  Ä?              Ä?                fff@^ÓÍ>                    ffÊ?òn>±øl=      Äø          Ä?                òní>€…?                    ffÊøònæ±øl=   ÄÖeø∆‚æ      Ä?                a°>€…?                    ffÊ?ònæ±øl=   ÄÖeø∆‚æ      Ä?                a°>€…?                   j‹ø≈  æâ“^=  Ä?              Ä?                j\@€…?                   j‹?≈  æâ“^=          Ä?      Ä?                Ö±Ö<                       j‹ø≈  æ¶’ê=  Ä?              Ä?                j\@€…?                   j‹ø≈  æâ“^=          Ä?      Ä?                Ö±Ö<                      j‹?œ˜ÛΩâ“^=  Ä?              Ä?    ¶õƒ;¶õƒ;€…ø    €…?                   /›?œ˜ÛΩâ“^=          Ä?      Ä?                Ö±Ö<                      j‹?œ˜ÛΩ¶’ê=  Ä?              Ä?    ¶õƒ;¶õƒ;€…ø    €…?                   /›?œ˜ÛΩâ“^=      Ä?          Ä?                œ˜s>€…?                   /›?œ˜Û=â“^=          Ä?      Ä?                Ö±Ö<                       /›?œ˜ÛΩ¶’ê=      Ä?          Ä?                œ˜s>€…?                  j‹?œ˜Û=â“^=  Ä?              Ä?    ¶õƒ;¶õƒ;    €…?€…?                   j‹?≈  >â“^=          Ä?      Ä?                Ö±Ö<                      j‹?œ˜Û=¶’ê=  Ä?              Ä?    ¶õƒ;¶õƒ;    €…?€…?                   j‹?≈  >â“^=  Äø              Ä?                j\@€…?                   j‹ø≈  >â“^=          Ä?      Ä?                Ö±Ö<                       j‹?≈  >¶’ê=  Äø              Ä?                j\@€…?                  j‹øœ˜Û=â“^=  Ä?              Ä?    ¶õƒ;¶õƒ;€…?€I@€…?                   /›øœ˜Û=â“^=          Ä?      Ä?                Ö±Ö<                      j‹øœ˜Û=¶’ê=  Ä?              Ä?    ¶õƒ;¶õƒ;€…?€I@€…?                   /›øœ˜Û=â“^=      Äø          Ä?                œ˜s>€…?                   /›øœ˜ÛΩâ“^=          Ä?      Ä?                Ö±Ö<                       /›øœ˜Û=¶’ê=      Äø          Ä?                œ˜s>€…?                  j‹øœ˜ÛΩâ“^=  Ä?              Ä?    ¶õƒ;¶õƒ;€I@‰Àñ@€…?                  j‹øœ˜ÛΩ¶’ê=  Ä?              Ä?    ¶õƒ;¶õƒ;€I@‰Àñ@€…?                  ff@öô>ºtì<  Ä?              Ä?    1¨>1¨>    €…@                     H·*@öô>ºtì<  Ä?                  Ä?oÉ<oÉ<    €…@                     33@öô>oÉ<¸è>±«}ø              Ä?B`e<B`e<    €…@€…?                  XQ@ic>oÉ<±«}ø¸èæ          Ä?                ΩÕä@                        ¿=
+◊æoÉ<¸è>±«}ø              Ä?B`e<B`e<    €…@€…?       

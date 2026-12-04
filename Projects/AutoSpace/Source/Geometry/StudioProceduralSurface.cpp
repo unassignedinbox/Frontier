@@ -3325,17 +3325,93 @@ struct CachedSolidArcEquipmentEntry
     {
         return StudioMaterialCode::CockpitCarbonTrim;
     }
+    if (MatcapName.rfind("Colour:", 0u) == 0u)
+    {
+        if (MatcapName.find("Red") != std::string_view::npos ||
+            MatcapName.find("Crimson") != std::string_view::npos ||
+            MatcapName.find("Chest") != std::string_view::npos ||
+            MatcapName.find("Cabinet") != std::string_view::npos ||
+            MatcapName.find("Compressor") != std::string_view::npos ||
+            MatcapName.find("FloorJack") != std::string_view::npos ||
+            MatcapName.find("OilDrum") != std::string_view::npos ||
+            MatcapName.find("ToolBox") != std::string_view::npos ||
+            MatcapName.find("HydraulicUnit") != std::string_view::npos)
+        {
+            return StudioMaterialCode::CherryRedTool;
+        }
+        if (MatcapName.find("Yellow") != std::string_view::npos ||
+            MatcapName.find("Lid") != std::string_view::npos ||
+            MatcapName.find("RailYellow") != std::string_view::npos ||
+            MatcapName.find("GasGold") != std::string_view::npos ||
+            MatcapName.find("Accent") != std::string_view::npos)
+        {
+            return StudioMaterialCode::SafetyYellow;
+        }
+        if (MatcapName.find("Oak") != std::string_view::npos ||
+            MatcapName.find("Wood") != std::string_view::npos ||
+            MatcapName.find("Timber") != std::string_view::npos ||
+            MatcapName.find("Tread") != std::string_view::npos ||
+            MatcapName.find("Butcher") != std::string_view::npos ||
+            MatcapName.find("Shelf") != std::string_view::npos)
+        {
+            return StudioMaterialCode::TimberBench;
+        }
+        if (MatcapName.find("Chrome") != std::string_view::npos ||
+            MatcapName.find("Rim") != std::string_view::npos ||
+            MatcapName.find("Stainless") != std::string_view::npos ||
+            MatcapName.find("Railing") != std::string_view::npos ||
+            MatcapName.find("Blade") != std::string_view::npos ||
+            MatcapName.find("OilJug") != std::string_view::npos ||
+            MatcapName.find("ToolMetal") != std::string_view::npos)
+        {
+            return StudioMaterialCode::ChromeMetal;
+        }
+        if (MatcapName.find("Screen") != std::string_view::npos ||
+            MatcapName.find("Telemetry") != std::string_view::npos ||
+            MatcapName.find("GasBlue") != std::string_view::npos)
+        {
+            return StudioMaterialCode::TetherScreen;
+        }
+        if (MatcapName.find("Lamp") != std::string_view::npos ||
+            MatcapName.find("Led") != std::string_view::npos)
+        {
+            return StudioMaterialCode::EmissiveDiffuser;
+        }
+        if (MatcapName.find("Rubber") != std::string_view::npos ||
+            MatcapName.find("Tyre") != std::string_view::npos ||
+            MatcapName.find("Cable") != std::string_view::npos ||
+            MatcapName.find("Castor") != std::string_view::npos ||
+            MatcapName.find("Hose") != std::string_view::npos)
+        {
+            return StudioMaterialCode::RubberMat;
+        }
+        if (MatcapName.find("Flag") != std::string_view::npos)
+        {
+            return StudioMaterialCode::BlackFlag;
+        }
+        if (MatcapName.find("Pelican") != std::string_view::npos ||
+            MatcapName.find("Case") != std::string_view::npos)
+        {
+            return StudioMaterialCode::PelicanCase;
+        }
+        if (MatcapName.find("Fan") != std::string_view::npos)
+        {
+            return StudioMaterialCode::FanHousing;
+        }
+    }
     return StudioMaterialCode::DarkMetal;
 }
 
-[[nodiscard]] std::filesystem::path LocateSolidArcEquipmentPath(std::string_view ContainerFilename)
+[[nodiscard]] std::filesystem::path LocateSolidArcContainerPath(
+    std::string_view Subfolder,
+    std::string_view ContainerFilename)
 {
     std::error_code Ec {};
 #ifdef AUTOSPACE_PROJECT_ROOT_DIR
     {
         const std::filesystem::path Candidate =
             std::filesystem::path(AUTOSPACE_PROJECT_ROOT_DIR).parent_path().parent_path() /
-            "Content" / "SolidArc" / "ProductionEquipment" / std::string(ContainerFilename);
+            "Content" / "SolidArc" / std::string(Subfolder) / std::string(ContainerFilename);
         if (std::filesystem::exists(Candidate, Ec))
         {
             return Candidate;
@@ -3346,7 +3422,7 @@ struct CachedSolidArcEquipmentEntry
     for (int Depth = 0; Depth < 8; ++Depth)
     {
         const std::filesystem::path Candidate =
-            Cursor / "Content" / "SolidArc" / "ProductionEquipment" / std::string(ContainerFilename);
+            Cursor / "Content" / "SolidArc" / std::string(Subfolder) / std::string(ContainerFilename);
         if (std::filesystem::exists(Candidate, Ec))
         {
             return Candidate;
@@ -3357,16 +3433,18 @@ struct CachedSolidArcEquipmentEntry
         }
         Cursor = Cursor.parent_path();
     }
-    return std::filesystem::path("Content") / "SolidArc" / "ProductionEquipment" / std::string(ContainerFilename);
+    return std::filesystem::path("Content") / "SolidArc" / std::string(Subfolder) / std::string(ContainerFilename);
 }
 
-[[nodiscard]] const CachedSolidArcEquipmentEntry& RetrieveCachedSolidArcEquipment(std::string_view ContainerFilename)
+[[nodiscard]] const CachedSolidArcEquipmentEntry& RetrieveCachedSolidArcContainer(
+    std::string_view Subfolder,
+    std::string_view ContainerFilename)
 {
     static std::mutex CacheMutex {};
     static std::unordered_map<std::string, CachedSolidArcEquipmentEntry> Cache {};
 
     std::lock_guard<std::mutex> Lock(CacheMutex);
-    const std::string Key(ContainerFilename);
+    const std::string Key = std::string(Subfolder) + "/" + std::string(ContainerFilename);
     const auto Existing = Cache.find(Key);
     if (Existing != Cache.end())
     {
@@ -3374,7 +3452,7 @@ struct CachedSolidArcEquipmentEntry
     }
 
     CachedSolidArcEquipmentEntry Loaded {};
-    const std::filesystem::path SourcePath = LocateSolidArcEquipmentPath(ContainerFilename);
+    const std::filesystem::path SourcePath = LocateSolidArcContainerPath(Subfolder, ContainerFilename);
     std::string Diag {};
     if (Frontier::Codecs::SolidArcContainerDecoder::DecodeFromFile(SourcePath, Loaded.Runtime, Diag) &&
         Loaded.Runtime.GeometryPresent && !Loaded.Runtime.Geometry.Network.Faces.empty())
@@ -3485,7 +3563,8 @@ struct CachedSolidArcEquipmentEntry
 
 } // namespace
 
-StudioBuiltMesh ConstructSolidArcEquipmentSurface(
+StudioBuiltMesh ConstructSolidArcContainerSurface(
+    std::string_view               Subfolder,
     std::string_view               ContainerFilename,
     const StudioMaterialPalette&   Palette,
     float                          HeadPitchDegrees,
@@ -3493,7 +3572,7 @@ StudioBuiltMesh ConstructSolidArcEquipmentSurface(
     const StudioMeshBakeTransform& Transform)
 {
     StudioBuiltMesh Built {};
-    const CachedSolidArcEquipmentEntry& Entry = RetrieveCachedSolidArcEquipment(ContainerFilename);
+    const CachedSolidArcEquipmentEntry& Entry = RetrieveCachedSolidArcContainer(Subfolder, ContainerFilename);
     if (!Entry.ValidCondition)
     {
         return Built;
@@ -3606,6 +3685,32 @@ StudioBuiltMesh ConstructSolidArcEquipmentSurface(
     }
 
     return Built;
+}
+
+StudioBuiltMesh ConstructSolidArcEquipmentSurface(
+    std::string_view               ContainerFilename,
+    const StudioMaterialPalette&   Palette,
+    float                          HeadPitchDegrees,
+    float                          PitchPivotZ,
+    const StudioMeshBakeTransform& Transform)
+{
+    return ConstructSolidArcContainerSurface("ProductionEquipment", ContainerFilename, Palette, HeadPitchDegrees, PitchPivotZ, Transform);
+}
+
+StudioBuiltMesh ConstructSolidArcPropSurface(
+    std::string_view               ContainerFilename,
+    const StudioMaterialPalette&   Palette,
+    const StudioMeshBakeTransform& Transform)
+{
+    return ConstructSolidArcContainerSurface("Props", ContainerFilename, Palette, 0.0f, 0.0f, Transform);
+}
+
+StudioBuiltMesh ConstructSolidArcModularSurface(
+    std::string_view               ContainerFilename,
+    const StudioMaterialPalette&   Palette,
+    const StudioMeshBakeTransform& Transform)
+{
+    return ConstructSolidArcContainerSurface("ModularComponents", ContainerFilename, Palette, 0.0f, 0.0f, Transform);
 }
 
 } // namespace AutoSpace

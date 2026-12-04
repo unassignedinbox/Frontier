@@ -448,7 +448,7 @@ constexpr int64_t FormatVersion = 1;                                            
 [[nodiscard]] bool DefaultAppearanceCondition(const SketcherAppearance& Appearance)
 {
     return Appearance.BodyMatcap == SketcherStudioMatcap && Appearance.BodyMatcaps.empty() && Appearance.FaceMatcaps.empty() && Appearance.HiddenBodies.empty()
-        && Appearance.CustomMatcaps.empty() && Appearance.HiddenCurves.empty() && Appearance.LockedFigures.empty()
+        && Appearance.CustomMatcaps.empty() && Appearance.ColourChannels.empty() && Appearance.HiddenCurves.empty() && Appearance.LockedFigures.empty()
         && Appearance.RemovedCurves.empty() && Appearance.LiveCutters.empty();
 }
 
@@ -460,10 +460,23 @@ constexpr int64_t FormatVersion = 1;                                            
     for (const auto& [Face, Matcap] : Appearance.FaceMatcaps) Faces.push_back(toml::table{ { "Face", Face }, { "Matcap", Matcap } });
     toml::array Matcaps;
     for (const SketcherCustomMatcap& Custom : Appearance.CustomMatcaps) Matcaps.push_back(toml::table{ { "Name", Custom.Name }, { "Path", Custom.Path } });
+    toml::array ColourChannels;
+    for (const SketcherColourChannel& Channel : Appearance.ColourChannels)
+    {
+        ColourChannels.push_back(toml::table{
+            { "Name", Channel.Name },
+            { "Label", Channel.Label },
+            { "Rgb", toml::array{ Channel.Rgb[0], Channel.Rgb[1], Channel.Rgb[2] } },
+            { "Roughness", Channel.Roughness },
+            { "Metallic", Channel.Metallic },
+            { "Finish", SketcherSurfaceFinishLabel(Channel.Finish) },
+        });
+    }
     toml::table Table{ { "BodyMatcap", Appearance.BodyMatcap } };
     if (!Bodies.empty()) Table.insert("Bodies", std::move(Bodies));
     if (!Faces.empty()) Table.insert("Faces", std::move(Faces));
     if (!Matcaps.empty()) Table.insert("Matcaps", std::move(Matcaps));
+    if (!ColourChannels.empty()) Table.insert("ColourChannels", std::move(ColourChannels));
     if (!Appearance.HiddenBodies.empty())
     {
         toml::array Hidden;
@@ -511,6 +524,30 @@ constexpr int64_t FormatVersion = 1;                                            
             if (Custom.Name.empty() || Custom.Path.empty()) return "Appearance: every matcap picture needs a Name and a Path";
             if (SketcherMatcapKnownCondition(Appearance, Custom.Name)) return "Appearance: matcap " + Custom.Name + " is named twice";
             Appearance.CustomMatcaps.push_back(std::move(Custom));
+        }
+    }
+    if (const toml::array* ColourChannels = (*Table)["ColourChannels"].as_array())
+    {
+        for (const toml::node& Entry : *ColourChannels)
+        {
+            const toml::node_view<const toml::node> View{ Entry };
+            SketcherColourChannel Channel {};
+            Channel.Name      = View["Name"].value_or(std::string{});
+            Channel.Label     = View["Label"].value_or(std::string{});
+            Channel.Roughness = View["Roughness"].value_or(0.35);
+            Channel.Metallic  = View["Metallic"].value_or(0.0);
+            Channel.Finish    = ParseSketcherSurfaceFinishLabel(View["Finish"].value_or(std::string("Paint")));
+            if (const toml::array* RgbArr = View["Rgb"].as_array(); RgbArr && RgbArr->size() >= 3)
+            {
+                Channel.Rgb = {
+                    (*RgbArr)[0].value_or(0.60),
+                    (*RgbArr)[1].value_or(0.63),
+                    (*RgbArr)[2].value_or(0.68),
+                };
+            }
+            if (Channel.Name.empty()) return "Appearance: every colour channel needs a Name";
+            if (SketcherMatcapKnownCondition(Appearance, Channel.Name)) return "Appearance: colour channel " + Channel.Name + " is named twice";
+            Appearance.ColourChannels.push_back(std::move(Channel));
         }
     }
     Appearance.BodyMatcap = (*Table)["BodyMatcap"].value_or(std::string(SketcherStudioMatcap));
@@ -641,6 +678,159 @@ constexpr int64_t FormatVersion = 1;                                            
     Title.Material      = Root["Material"].value_or(Defaults.Material);
     Title.Revision      = Root["Revision"].value_or(Defaults.Revision);
     Title.Company       = Root["Company"].value_or(Defaults.Company);
+    return {};
+}
+
+[[nodiscard]] toml::table EncodeModularComponent(const ModularComponentDefinition& Component)
+{
+    toml::table Table{
+        { "Active", Component.ActiveCondition },
+        { "Identifier", Component.ComponentIdentifier },
+        { "DisplayTitle", Component.DisplayTitle },
+        { "Category", Component.CategoryLabel },
+    };
+    if (!Component.Controls.empty())
+    {
+        toml::array Controls;
+        for (const ModularControlDefinition& Control : Component.Controls)
+        {
+            toml::table Entry{
+                { "Key", Control.Key },
+                { "Label", Control.Label },
+                { "Group", Control.Group },
+                { "Unit", Control.UnitLabel },
+                { "Kind", ModularControlKindLabel(Control.Kind) },
+                { "Numeric", Control.NumericReading },
+                { "Toggle", Control.ToggleEnabled },
+                { "Low", Control.LowLimit },
+                { "High", Control.HighLimit },
+                { "Step", Control.StepIncrement },
+            };
+            if (!Control.ChoiceLabels.empty())
+            {
+                toml::array Choices;
+                for (const std::string& Choice : Control.ChoiceLabels) Choices.push_back(Choice);
+                Entry.insert("Choices", std::move(Choices));
+            }
+            if (!Control.GateToggleKey.empty())
+            {
+                Entry.insert("GateToggle", Control.GateToggleKey);
+                Entry.insert("GateExpected", Control.GateExpectedEnabled);
+            }
+            if (!Control.GatedBodyCaptions.empty())
+            {
+                toml::array Captions;
+                for (const std::string& Caption : Control.GatedBodyCaptions) Captions.push_back(Caption);
+                Entry.insert("GatedBodyCaptions", std::move(Captions));
+            }
+            Controls.push_back(std::move(Entry));
+        }
+        Table.insert("Controls", std::move(Controls));
+    }
+    if (!Component.ColourChannels.empty())
+    {
+        toml::array Channels;
+        for (const ModularColourChannel& Channel : Component.ColourChannels)
+        {
+            toml::table Entry{
+                { "Key", Channel.Key },
+                { "Label", Channel.Label },
+                { "Rgb", toml::array{ Channel.Rgb[0], Channel.Rgb[1], Channel.Rgb[2] } },
+                { "Roughness", Channel.Roughness },
+                { "Metallic", Channel.Metallic },
+                { "Finish", SketcherSurfaceFinishLabel(Channel.Finish) },
+            };
+            if (!Channel.BoundBodyKeys.empty())
+            {
+                toml::array Keys;
+                for (const std::string& BodyKey : Channel.BoundBodyKeys) Keys.push_back(BodyKey);
+                Entry.insert("BoundBodyKeys", std::move(Keys));
+            }
+            if (!Channel.BoundCaptionPrefixes.empty())
+            {
+                toml::array Prefixes;
+                for (const std::string& Prefix : Channel.BoundCaptionPrefixes) Prefixes.push_back(Prefix);
+                Entry.insert("BoundCaptionPrefixes", std::move(Prefixes));
+            }
+            Channels.push_back(std::move(Entry));
+        }
+        Table.insert("ColourChannels", std::move(Channels));
+    }
+    return Table;
+}
+
+[[nodiscard]] std::string DecodeModularComponent(const toml::table* Table, ModularComponentDefinition& Component)
+{
+    Component = {};
+    if (!Table) return {};
+    const toml::table& Root       = *Table;
+    Component.ActiveCondition     = Root["Active"].value_or(true);
+    Component.ComponentIdentifier = Root["Identifier"].value_or(std::string{});
+    Component.DisplayTitle        = Root["DisplayTitle"].value_or(std::string{});
+    Component.CategoryLabel       = Root["Category"].value_or(std::string("Custom"));
+    if (const toml::array* Controls = Root["Controls"].as_array())
+    {
+        for (const toml::node& Entry : *Controls)
+        {
+            const toml::node_view<const toml::node> View{ Entry };
+            ModularControlDefinition Control {};
+            Control.Key                 = View["Key"].value_or(std::string{});
+            Control.Label               = View["Label"].value_or(Control.Key);
+            Control.Group               = View["Group"].value_or(std::string("Dimensions"));
+            Control.UnitLabel           = View["Unit"].value_or(std::string{});
+            Control.Kind                = ParseModularControlKindLabel(View["Kind"].value_or(std::string("Scalar")));
+            Control.NumericReading      = View["Numeric"].value_or(0.0);
+            Control.ToggleEnabled       = View["Toggle"].value_or(false);
+            Control.LowLimit            = View["Low"].value_or(0.0);
+            Control.HighLimit           = View["High"].value_or(1.0);
+            Control.StepIncrement       = View["Step"].value_or(0.01);
+            Control.GateToggleKey       = View["GateToggle"].value_or(std::string{});
+            Control.GateExpectedEnabled = View["GateExpected"].value_or(true);
+            if (const toml::array* Choices = View["Choices"].as_array())
+            {
+                for (const toml::node& Choice : *Choices)
+                    if (const auto Str = Choice.value<std::string>()) Control.ChoiceLabels.push_back(*Str);
+            }
+            if (const toml::array* Captions = View["GatedBodyCaptions"].as_array())
+            {
+                for (const toml::node& Cap : *Captions)
+                    if (const auto Str = Cap.value<std::string>()) Control.GatedBodyCaptions.push_back(*Str);
+            }
+            if (!Control.Key.empty()) Component.Controls.push_back(std::move(Control));
+        }
+    }
+    if (const toml::array* Channels = Root["ColourChannels"].as_array())
+    {
+        for (const toml::node& Entry : *Channels)
+        {
+            const toml::node_view<const toml::node> View{ Entry };
+            ModularColourChannel Channel {};
+            Channel.Key       = View["Key"].value_or(std::string{});
+            Channel.Label     = View["Label"].value_or(Channel.Key);
+            Channel.Roughness = View["Roughness"].value_or(0.35);
+            Channel.Metallic  = View["Metallic"].value_or(0.0);
+            Channel.Finish    = ParseSketcherSurfaceFinishLabel(View["Finish"].value_or(std::string("Paint")));
+            if (const toml::array* RgbArr = View["Rgb"].as_array(); RgbArr && RgbArr->size() >= 3)
+            {
+                Channel.Rgb = {
+                    (*RgbArr)[0].value_or(0.60),
+                    (*RgbArr)[1].value_or(0.63),
+                    (*RgbArr)[2].value_or(0.68),
+                };
+            }
+            if (const toml::array* BodyKeys = View["BoundBodyKeys"].as_array())
+            {
+                for (const toml::node& KeyNode : *BodyKeys)
+                    if (const auto Str = KeyNode.value<std::string>()) Channel.BoundBodyKeys.push_back(*Str);
+            }
+            if (const toml::array* Prefixes = View["BoundCaptionPrefixes"].as_array())
+            {
+                for (const toml::node& PrefixNode : *Prefixes)
+                    if (const auto Str = PrefixNode.value<std::string>()) Channel.BoundCaptionPrefixes.push_back(*Str);
+            }
+            if (!Channel.Key.empty()) Component.ColourChannels.push_back(std::move(Channel));
+        }
+    }
     return {};
 }
 
@@ -797,6 +987,7 @@ std::string EncodeSketcherDocument(const SketcherDocument& Document)
         Root.insert("ReferenceSurfaces", std::move(Surfaces));
     }
     if (!DefaultAppearanceCondition(Document.Appearance)) Root.insert("Appearance", EncodeAppearance(Document.Appearance));
+    if (Document.ModularComponent.ActiveCondition) Root.insert("ModularComponent", EncodeModularComponent(Document.ModularComponent));
     if (!DefaultSketcherDrawingSheetCondition(Document.DrawingSheet)) Root.insert("DrawingSheet", EncodeDrawingSheet(Document.DrawingSheet));
     std::ostringstream Stream;
     Stream << "# Sketcher document — feature tree of GeometryProcessing (regenerated on load)\n";
@@ -831,6 +1022,7 @@ SketcherDocumentFile DecodeSketcherDocument(const std::string& Text)
     File.Tree.Description = Root["Description"].value_or(std::string{});
     if (std::string Refusal = DecodeSketcherImagePlanes(Root["ImagePlanes"].as_array(), 1.0, File.ImagePlanes); !Refusal.empty()) { File.Refusal = Refusal; return File; }
     if (std::string Refusal = DecodeAppearance(Root["Appearance"].as_table(), File.Appearance); !Refusal.empty()) { File.Refusal = Refusal; return File; }
+    if (std::string Refusal = DecodeModularComponent(Root["ModularComponent"].as_table(), File.ModularComponent); !Refusal.empty()) { File.Refusal = Refusal; return File; }
     if (std::string Refusal = DecodeDrawingSheet(Root["DrawingSheet"].as_table(), File.DrawingSheet); !Refusal.empty()) { File.Refusal = Refusal; return File; }
     if (const toml::array* Parameters = Root["Parameters"].as_array())
     {

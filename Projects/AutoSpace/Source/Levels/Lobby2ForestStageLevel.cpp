@@ -96,8 +96,8 @@ void BuildLobby2ForestStageLevel(IStudioLobbySceneBuilderContext& Ctx, const Lob
         const HtmlAimAngles AimFan = ComputeHtmlAimAngles({ FanHtml.X, 1.28f, FanHtml.Z }, HeroAimHtml);
         (void)Ctx.AppendSurfaceEntity(
             "l2-studio-fan", "Studio Wind Fan (Blower)",
-            "Procedural studio.studio_fan · wheeled wind blower aimed across stage",
-            BuildStudioFanSurface({ 1.28f, 0.52f, -4.0f }, Palette, { 1.0f, 0.0f, 0.0f, 0.0f }),
+            "SolidArc B-rep CAD StudioWindFan.solidarc · wheeled wind blower aimed across stage",
+            ConstructSolidArcPropSurface("StudioWindFan.solidarc", Palette),
             ConvertHtmlPositionToWorldZUp(FanHtml.X, FanHtml.Y, FanHtml.Z),
             Palette.Resolve(StudioMaterialCode::FanHousing), AtmosFolder, true,
             ConvertHtmlBakeRotationToWorldEulerDegrees({ 1.0f, AimFan.YawDeg, 0.0f, 0.0f }));
@@ -169,17 +169,22 @@ void BuildLobby2ForestStageLevel(IStudioLobbySceneBuilderContext& Ctx, const Lob
 
     if (Policy.EnableCrewProps)
     {
-        const InstanceToken PropsFolder = Ctx.CreateFolderEntry("Studio Props & Crew", "Tether desk & grip cases outside soundstage", {});
+        const InstanceToken PropsFolder = Ctx.CreateFolderEntry("Studio Props & Crew", "SolidArc tether desk, grip cases & cutter flag outside soundstage", {});
         (void)Ctx.AppendSurfaceEntity(
-            "prop-workstation", "Tether Workstation & Desk", "Hairpin desk & calibration laptop",
-            BuildWorkstationSurface({ 1.48f, 0.72f, 0.78f, true, true, true }, Palette, { 1.0f, 0.0f, 0.0f, 0.0f }),
+            "prop-workstation", "Tether Workstation & Desk", "SolidArc B-rep CAD TetheringWorkstation.solidarc · hairpin desk & calibration laptop",
+            ConstructSolidArcPropSurface("TetheringWorkstation.solidarc", Palette),
             ConvertHtmlPositionToWorldZUp(6.4f, 0.0f, 6.85f), Palette.Resolve(StudioMaterialCode::DarkMetal), PropsFolder, true,
             ConvertHtmlBakeRotationToWorldEulerDegrees({ 1.0f, -28.0f, 0.0f, 0.0f }));
         (void)Ctx.AppendSurfaceEntity(
-            "prop-grip-cases", "Grip Cases & Cables", "Pelican flight cases & coiled power cable",
-            BuildWorkstationSurface({ 1.0f, 0.55f, 0.65f, false, true, true }, Palette, { 1.0f, 0.0f, 0.0f, 0.0f }),
+            "prop-grip-cases", "Grip Cases & Cables", "SolidArc B-rep CAD FlightCaseCluster.solidarc · Pelican flight cases & coiled cable",
+            ConstructSolidArcPropSurface("FlightCaseCluster.solidarc", Palette),
             ConvertHtmlPositionToWorldZUp(-6.8f, 0.0f, 6.55f), Palette.Resolve(StudioMaterialCode::PelicanCase), PropsFolder, true,
             ConvertHtmlBakeRotationToWorldEulerDegrees({ 1.0f, 22.0f, 0.0f, 0.0f }));
+        (void)Ctx.AppendSurfaceEntity(
+            "prop-cutter-flag", "Studio Cutter Flag", "SolidArc B-rep CAD StudioCutterFlag.solidarc · stage negative-fill cutter frame",
+            ConstructSolidArcPropSurface("StudioCutterFlag.solidarc", Palette),
+            ConvertHtmlPositionToWorldZUp(5.8f, 0.0f, -2.4f), Palette.Resolve(StudioMaterialCode::BlackFlag), PropsFolder, true,
+            ConvertHtmlBakeRotationToWorldEulerDegrees({ 1.0f, -35.0f, 0.0f, 0.0f }));
     }
 
     Scene.Atmosphere.Medium.AtmosphereEnabled = false;
