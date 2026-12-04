@@ -64,7 +64,7 @@ struct LobbyGeometryAsset
 
 struct LobbyLifecycleTelemetry
 {
-    StudioLobbyId ActiveLobby             = StudioLobbyId::StudioLobby1Cyclorama;
+    StudioLobbyId ActiveLobby             = StudioLobbyId::StudioLobby2Cyclorama;
     uint32_t      VehicleCount            = 0u;
     uint32_t      SurfaceInstanceCount    = 0u;
     uint32_t      AreaLightCount          = 0u;

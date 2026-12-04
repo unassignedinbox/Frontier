@@ -1,7 +1,7 @@
 /*============================================================================================================================================
-                                                      LOBBY2FORESTSTAGELEVEL.CPP
+                                                      LOBBY3FORESTSTAGELEVEL.CPP
 ============================================================================================================================================*/
-// 🧩 Lobby 2 · Forest Soundstage population inside single MainWorld.WorldSpace level (rocks, plants & leaves left blank)
+// 🧩 Lobby 3 · Forest Soundstage population inside single MainWorld.WorldSpace level (rocks, plants & leaves left blank)
 
 //------------------------------------------------------------------------------------------------------------------------
 //                                                        INCLUDES
@@ -14,7 +14,7 @@
 namespace AutoSpace
 {
 
-void BuildLobby2ForestStageLevel(IStudioLobbySceneBuilderContext& Ctx, const LobbyPolicy& Policy)
+void BuildLobby3ForestStageLevel(IStudioLobbySceneBuilderContext& Ctx, const LobbyPolicy& Policy)
 {
     using namespace Frontier;
     using namespace Frontier::GeometricRaster;

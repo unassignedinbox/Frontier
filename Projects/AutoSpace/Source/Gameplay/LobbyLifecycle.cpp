@@ -217,23 +217,27 @@ bool LobbyLifecycle::InitializeAndBuild(
 
     switch (ActivePolicy.SelectedLobby)
     {
-        case StudioLobbyId::StudioLobby2ForestStage:
-            BuildLobby2ForestStageLevel(*this, ActivePolicy);
+        case StudioLobbyId::StudioLobby2Cyclorama:
+            BuildLobby2CycloramaLevel(*this, ActivePolicy);
             break;
-        case StudioLobbyId::StudioLobby3RacingGarage:
-            BuildLobby3RacingGarageLevel(*this, ActivePolicy);
+        case StudioLobbyId::StudioLobby3ForestStage:
+            BuildLobby3ForestStageLevel(*this, ActivePolicy);
             break;
-        case StudioLobbyId::StudioLobby4TrainingGround:
-            BuildLobby4TrainingGroundLevel(*this, ActivePolicy);
+        case StudioLobbyId::StudioLobby4RacingGarage:
+            BuildLobby4RacingGarageLevel(*this, ActivePolicy);
             break;
-        case StudioLobbyId::StudioLobby1Cyclorama:
+        case StudioLobbyId::StudioLobby5TrainingGround:
+            BuildLobby5TrainingGroundLevel(*this, ActivePolicy);
+            break;
+        case StudioLobbyId::StudioLobby1UnderwaterReef:
         default:
-            BuildLobby1CycloramaLevel(*this, ActivePolicy);
+            BuildLobby1UnderwaterReefLevel(*this, ActivePolicy);
             break;
     }
 
-    // Spawn the moving, color-cycling dynamic emissive GI orb across Studio Lobbies 1..3 (keep Level 4 Training Ground unobstructed)
-    if (ActivePolicy.SelectedLobby != StudioLobbyId::StudioLobby4TrainingGround)
+    // Spawn the moving, color-cycling dynamic emissive GI orb across Studio Lobbies 2..4 (keep Level 1 reef & Level 5 Training Ground unobstructed)
+    if (ActivePolicy.SelectedLobby != StudioLobbyId::StudioLobby5TrainingGround
+        && ActivePolicy.SelectedLobby != StudioLobbyId::StudioLobby1UnderwaterReef)
     {
         DynamicEmissiveOrbMatSlot = MaterialPalette.Resolve(StudioMaterialCode::DynamicEmissiveOrb);
         const uint32_t LobbyVariant = static_cast<uint32_t>(ActivePolicy.SelectedLobby);

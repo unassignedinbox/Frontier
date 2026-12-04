@@ -1,7 +1,7 @@
 /*============================================================================================================================================
-                                                      LOBBY3RACINGGARAGELEVEL.CPP
+                                                      LOBBY4RACINGGARAGELEVEL.CPP
 ============================================================================================================================================*/
-// 🧩 Lobby 3 · Racing Pit Garage population inside single MainWorld.WorldSpace level
+// 🧩 Lobby 4 · Racing Pit Garage population inside single MainWorld.WorldSpace level
 
 //------------------------------------------------------------------------------------------------------------------------
 //                                                        INCLUDES
@@ -14,7 +14,7 @@
 namespace AutoSpace
 {
 
-void BuildLobby3RacingGarageLevel(IStudioLobbySceneBuilderContext& Ctx, const LobbyPolicy& Policy)
+void BuildLobby4RacingGarageLevel(IStudioLobbySceneBuilderContext& Ctx, const LobbyPolicy& Policy)
 {
     using namespace Frontier;
     using namespace Frontier::GeometricRaster;

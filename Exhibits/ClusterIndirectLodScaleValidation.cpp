@@ -201,7 +201,7 @@ int main()
     std::fflush(stdout);
 
     AutoSpace::LobbyLifecycle Lobby {};
-    AutoSpace::LobbyPolicy Policy = AutoSpace::LobbyPolicyEngine::BuildDefault(AutoSpace::StudioLobbyId::StudioLobby1Cyclorama);
+    AutoSpace::LobbyPolicy Policy = AutoSpace::LobbyPolicyEngine::BuildDefault(AutoSpace::StudioLobbyId::StudioLobby2Cyclorama);
     Policy.EnableHeroVehiclePhysics = false;
     Policy.EnableEngineParticles    = false;
     std::string BuildDiag {};

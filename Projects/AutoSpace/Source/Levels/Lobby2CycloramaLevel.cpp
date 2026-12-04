@@ -1,7 +1,7 @@
 /*============================================================================================================================================
-                                                       LOBBY1CYCLORAMALEVEL.CPP
+                                                       LOBBY2CYCLORAMALEVEL.CPP
 ============================================================================================================================================*/
-// 🧩 Lobby 1 · Studio Lobby · Cyclorama population inside single MainWorld.WorldSpace level
+// 🧩 Lobby 2 · Studio Lobby · Cyclorama population inside single MainWorld.WorldSpace level
 
 //------------------------------------------------------------------------------------------------------------------------
 //                                                        INCLUDES
@@ -14,7 +14,7 @@
 namespace AutoSpace
 {
 
-void BuildLobby1CycloramaLevel(IStudioLobbySceneBuilderContext& Ctx, const LobbyPolicy& Policy)
+void BuildLobby2CycloramaLevel(IStudioLobbySceneBuilderContext& Ctx, const LobbyPolicy& Policy)
 {
     using namespace Frontier;
     using namespace Frontier::GeometricRaster;

@@ -224,7 +224,7 @@ int main()
         ShowcaseWorldSceneBundle Bundle {};
         std::string Err {};
         const bool Loaded = LoadDiskLobbyScene(
-            RepoRoot, AutoSpace::StudioLobbyId::StudioLobby1Cyclorama, Bundle, Err);
+            RepoRoot, AutoSpace::StudioLobbyId::StudioLobby2Cyclorama, Bundle, Err);
         CheckCondition(Loaded, "Load Lobby 1 from disk for 120 Hz OS thread test", Err.c_str());
 
         OutlinerPanel Outliner {};
@@ -323,10 +323,10 @@ int main()
     // -----------------------------------------------------------------------------------------------------------------
     std::printf("\n[Section 4] All 4 AutoSpace Lobbies: Drivability, ConvexHulls, Live Gizmo & Stop Restore\n");
     const std::array<AutoSpace::StudioLobbyId, 4u> Lobbies {{
-        AutoSpace::StudioLobbyId::StudioLobby1Cyclorama,
-        AutoSpace::StudioLobbyId::StudioLobby2ForestStage,
-        AutoSpace::StudioLobbyId::StudioLobby3RacingGarage,
-        AutoSpace::StudioLobbyId::StudioLobby4TrainingGround,
+        AutoSpace::StudioLobbyId::StudioLobby2Cyclorama,
+        AutoSpace::StudioLobbyId::StudioLobby3ForestStage,
+        AutoSpace::StudioLobbyId::StudioLobby4RacingGarage,
+        AutoSpace::StudioLobbyId::StudioLobby5TrainingGround,
     }};
 
     for (size_t L = 0u; L < Lobbies.size(); ++L)
@@ -572,9 +572,9 @@ int main()
         ShowcaseWorldSceneBundle BundleA {}, BundleB {};
         std::string Err {};
         (void)LoadDiskLobbyScene(
-            RepoRoot, AutoSpace::StudioLobbyId::StudioLobby1Cyclorama, BundleA, Err);
+            RepoRoot, AutoSpace::StudioLobbyId::StudioLobby2Cyclorama, BundleA, Err);
         (void)LoadDiskLobbyScene(
-            RepoRoot, AutoSpace::StudioLobbyId::StudioLobby1Cyclorama, BundleB, Err);
+            RepoRoot, AutoSpace::StudioLobbyId::StudioLobby2Cyclorama, BundleB, Err);
         OutlinerPanel OutlinerA {}, OutlinerB {};
         PopulateOutlinerFromWorldBundle(BundleA, OutlinerA);
         PopulateOutlinerFromWorldBundle(BundleB, OutlinerB);
@@ -1003,9 +1003,9 @@ int main()
                 {
                     ShowcaseWorldSceneBundle SwitchBundle {};
                     std::string SwErr {};
-                    const auto TargetLobby = (Cycle == 0) ? AutoSpace::StudioLobbyId::StudioLobby1Cyclorama
-                                           : ((Cycle == 1) ? AutoSpace::StudioLobbyId::StudioLobby2ForestStage
-                                                           : AutoSpace::StudioLobbyId::StudioLobby3RacingGarage);
+                    const auto TargetLobby = (Cycle == 0) ? AutoSpace::StudioLobbyId::StudioLobby2Cyclorama
+                                           : ((Cycle == 1) ? AutoSpace::StudioLobbyId::StudioLobby3ForestStage
+                                                           : AutoSpace::StudioLobbyId::StudioLobby4RacingGarage);
                     if (!LoadDiskLobbyScene(RepoRoot, TargetLobby, SwitchBundle, SwErr))
                     {
                         CleanSwitches = false;

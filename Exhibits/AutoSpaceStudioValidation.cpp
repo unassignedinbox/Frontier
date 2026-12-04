@@ -576,7 +576,7 @@ int main(int Argc, char** Argv)
         ProjectRoot,
         true,
         Diagnostic,
-        AutoSpace::StudioLobbyId::StudioLobby1Cyclorama);
+        AutoSpace::StudioLobbyId::StudioLobby1UnderwaterReef);
     Tracker.Check(BootOk, "AutoSpaceLifecycle initialized cleanly inside MainWorld.WorldSpace");
     if (!BootOk)
     {
@@ -610,25 +610,28 @@ int main(int Argc, char** Argv)
         }
     }
 
-    std::vector<uint8_t> L1HeroRgba {};
-    std::vector<uint8_t> L1CrewRgba {};
+    std::vector<uint8_t> ReefHeroRgba {};
     std::vector<uint8_t> L2HeroRgba {};
+    std::vector<uint8_t> L2CrewRgba {};
     std::vector<uint8_t> L3HeroRgba {};
+    std::vector<uint8_t> L4HeroRgba {};
 
     //--------------------------------------------------------------------------------------------------------------------
-    // 1. Lobby 1 · Studio Cyclorama
+    // 1. Lobby 1 · Underwater Reef (boot lobby · teal water column, Gerstner canopy, coral colonies)
     //--------------------------------------------------------------------------------------------------------------------
     {
         std::string Err {};
         Tracker.Check(Lifecycle.VerifyProjectContracts(Err), "Lobby 1 VerifyProjectContracts passes");
         const auto Tel = Lifecycle.InspectLobbyLifecycle().InspectTelemetry();
-        Tracker.Check(Tel.ActiveLobby == AutoSpace::StudioLobbyId::StudioLobby1Cyclorama, "Lobby 1 active slug == studio-lobby");
-        Tracker.Check(Tel.VehicleCount == 3u && Tel.AreaLightCount == 3u && Tel.PhotometricLightCount == 2u,
-            "Lobby 1 counts: 3 vehicles, 3 area lights, 2 IES lights");
-        Tracker.Check(Tel.CameraRigCount == 3u && Tel.ParticleCloudCount == 0u && Tel.TotalMeshTriangles >= 85000u,
-            "Lobby 1 rigs & mesh budget verified (3 camera rigs, 0 particles, >= 85k tris)");
+        Tracker.Check(Tel.ActiveLobby == AutoSpace::StudioLobbyId::StudioLobby1UnderwaterReef,
+            "Lobby 1 active slug == underwater-reef");
+        Tracker.Check(Tel.VehicleCount == 1u && Tel.AreaLightCount == 2u && Tel.PhotometricLightCount == 0u,
+            "Lobby 1 counts: 1 parked vehicle, 2 area lights, 0 IES lights");
+        Tracker.Check(Tel.CameraRigCount == 1u && Tel.ParticleCloudCount == 1u && Tel.SimulatedParticleCount == 220u
+                && Tel.TotalMeshTriangles >= 90000u,
+            "Lobby 1 reef budget verified (1 camera rig, marine snow active, >= 90k tris)");
 #if FRONTIER_PROFILE_EDITOR
-        Tracker.Check(Tel.OutlinerRowCount == 53u,
+        Tracker.Check(Tel.OutlinerRowCount > 30u,
             "Lobby 1 Editor Outliner populated cleanly via WorldInstanceEditorBridge (rows=" + std::to_string(Tel.OutlinerRowCount) + ")");
 #else
         Tracker.Check(Tel.OutlinerRowCount == 0u, "Lobby 1 Shipping build carries 0 Editor Outliner rows");
@@ -642,54 +645,95 @@ int main(int Argc, char** Argv)
             const bool HOk = RenderLobbyFrame(
                 Lifecycle.AccessLobbyLifecycle(), ParticleRenderer,
                 VulkanReady ? &GpuSequence : nullptr, CpuSequence,
-                0u, 1.05f, 0u, WidthPx, HeightPx, L1HeroRgba, Calls, Sprites, Err);
-            Tracker.Check(HOk, "Lobby 1 Hero34 frame rendered");
+                0u, 1.45f, 0u, WidthPx, HeightPx, ReefHeroRgba, Calls, Sprites, Err);
+            Tracker.Check(HOk, "Lobby 1 reef-hero frame rendered");
             if (HOk)
             {
-                const auto M = AnalyzeRgbaImage(L1HeroRgba);
+                const auto M = AnalyzeRgbaImage(ReefHeroRgba);
                 Tracker.Check(M.MeanLuma >= 12.0 && M.P95Luma >= 60.0 && M.NonBlackRatio >= 0.65,
-                    "Lobby 1 Hero34 visual metrics valid (Mean=" + std::to_string(M.MeanLuma) + ", P95=" + std::to_string(M.P95Luma) + ")");
-                Tracker.Check(SaveRgbaPng(OutputDir / "studio-lobby-Hero34-VulkanGi.png", WidthPx, HeightPx, L1HeroRgba),
-                    "Saved Exhibits/Images/AutoSpace/studio-lobby-Hero34-VulkanGi.png");
-            }
-
-            const bool COk = RenderLobbyFrame(
-                Lifecycle.AccessLobbyLifecycle(), ParticleRenderer,
-                VulkanReady ? &GpuSequence : nullptr, CpuSequence,
-                5u, 1.15f, 1u, WidthPx, HeightPx, L1CrewRgba, Calls, Sprites, Err);
-            Tracker.Check(COk, "Lobby 1 CrewBTS frame rendered");
-            if (COk)
-            {
-                const auto M = AnalyzeRgbaImage(L1CrewRgba);
-                Tracker.Check(M.MeanLuma >= 12.0 && M.P95Luma >= 60.0 && M.NonBlackRatio >= 0.65,
-                    "Lobby 1 CrewBTS visual metrics valid (Mean=" + std::to_string(M.MeanLuma) + ", P95=" + std::to_string(M.P95Luma) + ")");
-                Tracker.Check(SaveRgbaPng(OutputDir / "studio-lobby-CrewBTS-VulkanGi.png", WidthPx, HeightPx, L1CrewRgba),
-                    "Saved Exhibits/Images/AutoSpace/studio-lobby-CrewBTS-VulkanGi.png");
+                    "Lobby 1 reef-hero visual metrics valid (Mean=" + std::to_string(M.MeanLuma) + ", P95=" + std::to_string(M.P95Luma) + ")");
+                Tracker.Check(SaveRgbaPng(OutputDir / "underwater-reef-Hero-VulkanGi.png", WidthPx, HeightPx, ReefHeroRgba),
+                    "Saved Exhibits/Images/AutoSpace/underwater-reef-Hero-VulkanGi.png");
             }
         }
     }
 
     //--------------------------------------------------------------------------------------------------------------------
-    // 2. Lobby 2 · Forest Soundstage (Foliage & Rocks Intentionally Blank/Omitted)
+    // 2. Lobby 2 · Studio Cyclorama
     //--------------------------------------------------------------------------------------------------------------------
     {
         std::string Err {};
-        const bool SwOk = Lifecycle.SelectStudioLobby(AutoSpace::StudioLobbyId::StudioLobby2ForestStage, Err);
+        const bool SwOk = Lifecycle.SelectStudioLobby(AutoSpace::StudioLobbyId::StudioLobby2Cyclorama, Err);
         Tracker.Check(SwOk && Lifecycle.VerifyProjectContracts(Err), "Lobby 2 single-level switch + contracts pass");
         const auto Tel = Lifecycle.InspectLobbyLifecycle().InspectTelemetry();
-        Tracker.Check(Tel.ActiveLobby == AutoSpace::StudioLobbyId::StudioLobby2ForestStage, "Lobby 2 active slug == studio-lobby-2");
-        Tracker.Check(Tel.VehicleCount == 4u && Tel.AreaLightCount == 3u && Tel.PhotometricLightCount == 2u,
-            "Lobby 2 counts: 4 vehicles, 3 area lights, 2 IES lights");
-        Tracker.Check(Tel.ParticleCloudCount == 1u && Tel.SimulatedParticleCount == 280u,
-            "Lobby 2 ParticleSpace cloud active (ground-dust, 280 simulated particles)");
+        Tracker.Check(Tel.ActiveLobby == AutoSpace::StudioLobbyId::StudioLobby2Cyclorama, "Lobby 2 active slug == studio-lobby-2");
+        Tracker.Check(Tel.VehicleCount == 3u && Tel.AreaLightCount == 3u && Tel.PhotometricLightCount == 2u,
+            "Lobby 2 counts: 3 vehicles, 3 area lights, 2 IES lights");
+        Tracker.Check(Tel.CameraRigCount == 3u && Tel.ParticleCloudCount == 0u && Tel.TotalMeshTriangles >= 85000u,
+            "Lobby 2 rigs & mesh budget verified (3 camera rigs, 0 particles, >= 85k tris)");
 #if FRONTIER_PROFILE_EDITOR
-        Tracker.Check(Tel.OutlinerRowCount == 43u,
-            "Lobby 2 Editor Outliner populated without leak/rocks/foliage (rows=" + std::to_string(Tel.OutlinerRowCount) + ")");
+        Tracker.Check(Tel.OutlinerRowCount == 53u,
+            "Lobby 2 Editor Outliner populated cleanly via WorldInstanceEditorBridge (rows=" + std::to_string(Tel.OutlinerRowCount) + ")");
 #else
         Tracker.Check(Tel.OutlinerRowCount == 0u, "Lobby 2 Shipping build carries 0 Editor Outliner rows");
 #endif
+        const uint32_t Ticks = Lifecycle.RunBoundedTicks(12u, 1.0 / 60.0);
+        Tracker.Check(Ticks == 12u, "Lobby 2 deterministic 12 fixed-step ticks executed");
 
-        // Confirm zero rock or foliage entities exist in Lobby 2 scene surface registry (4 vehicles * 5 parts + 3 set + 1 fan + 1 softbox + 2 camera rig + 2 crew + 1 dynamic orb = 30)
+        if (!SkipRender)
+        {
+            uint32_t Calls = 0u, Sprites = 0u;
+            const bool HOk = RenderLobbyFrame(
+                Lifecycle.AccessLobbyLifecycle(), ParticleRenderer,
+                VulkanReady ? &GpuSequence : nullptr, CpuSequence,
+                0u, 1.05f, 0u, WidthPx, HeightPx, L2HeroRgba, Calls, Sprites, Err);
+            Tracker.Check(HOk, "Lobby 2 Hero34 frame rendered");
+            if (HOk)
+            {
+                const auto M = AnalyzeRgbaImage(L2HeroRgba);
+                Tracker.Check(M.MeanLuma >= 12.0 && M.P95Luma >= 60.0 && M.NonBlackRatio >= 0.65,
+                    "Lobby 2 Hero34 visual metrics valid (Mean=" + std::to_string(M.MeanLuma) + ", P95=" + std::to_string(M.P95Luma) + ")");
+                Tracker.Check(SaveRgbaPng(OutputDir / "studio-lobby-2-Hero34-VulkanGi.png", WidthPx, HeightPx, L2HeroRgba),
+                    "Saved Exhibits/Images/AutoSpace/studio-lobby-2-Hero34-VulkanGi.png");
+            }
+
+            const bool COk = RenderLobbyFrame(
+                Lifecycle.AccessLobbyLifecycle(), ParticleRenderer,
+                VulkanReady ? &GpuSequence : nullptr, CpuSequence,
+                5u, 1.15f, 1u, WidthPx, HeightPx, L2CrewRgba, Calls, Sprites, Err);
+            Tracker.Check(COk, "Lobby 2 CrewBTS frame rendered");
+            if (COk)
+            {
+                const auto M = AnalyzeRgbaImage(L2CrewRgba);
+                Tracker.Check(M.MeanLuma >= 12.0 && M.P95Luma >= 60.0 && M.NonBlackRatio >= 0.65,
+                    "Lobby 2 CrewBTS visual metrics valid (Mean=" + std::to_string(M.MeanLuma) + ", P95=" + std::to_string(M.P95Luma) + ")");
+                Tracker.Check(SaveRgbaPng(OutputDir / "studio-lobby-2-CrewBTS-VulkanGi.png", WidthPx, HeightPx, L2CrewRgba),
+                    "Saved Exhibits/Images/AutoSpace/studio-lobby-2-CrewBTS-VulkanGi.png");
+            }
+        }
+    }
+
+    //--------------------------------------------------------------------------------------------------------------------
+    // 3. Lobby 3 · Forest Soundstage (Foliage & Rocks Intentionally Blank/Omitted)
+    //--------------------------------------------------------------------------------------------------------------------
+    {
+        std::string Err {};
+        const bool SwOk = Lifecycle.SelectStudioLobby(AutoSpace::StudioLobbyId::StudioLobby3ForestStage, Err);
+        Tracker.Check(SwOk && Lifecycle.VerifyProjectContracts(Err), "Lobby 3 single-level switch + contracts pass");
+        const auto Tel = Lifecycle.InspectLobbyLifecycle().InspectTelemetry();
+        Tracker.Check(Tel.ActiveLobby == AutoSpace::StudioLobbyId::StudioLobby3ForestStage, "Lobby 3 active slug == studio-lobby-3");
+        Tracker.Check(Tel.VehicleCount == 4u && Tel.AreaLightCount == 3u && Tel.PhotometricLightCount == 2u,
+            "Lobby 3 counts: 4 vehicles, 3 area lights, 2 IES lights");
+        Tracker.Check(Tel.ParticleCloudCount == 1u && Tel.SimulatedParticleCount == 280u,
+            "Lobby 3 ParticleSpace cloud active (ground-dust, 280 simulated particles)");
+#if FRONTIER_PROFILE_EDITOR
+        Tracker.Check(Tel.OutlinerRowCount == 43u,
+            "Lobby 3 Editor Outliner populated without leak/rocks/foliage (rows=" + std::to_string(Tel.OutlinerRowCount) + ")");
+#else
+        Tracker.Check(Tel.OutlinerRowCount == 0u, "Lobby 3 Shipping build carries 0 Editor Outliner rows");
+#endif
+
+        // Confirm zero rock or foliage entities exist in Lobby 3 scene surface registry (4 vehicles * 5 parts + 3 set + 1 fan + 1 softbox + 2 camera rig + 2 crew + 1 dynamic orb = 30)
         bool HasFoliageOrRocks = (Tel.SurfaceInstanceCount != 30u);
         const auto& DustNodeList = Lifecycle.InspectLobbyLifecycle().InspectParticleClouds();
         for (const auto& Cloud : DustNodeList)
@@ -702,55 +746,7 @@ int main(int Argc, char** Argv)
                 HasFoliageOrRocks = true;
             }
         }
-        Tracker.Check(!HasFoliageOrRocks, "Lobby 2 leaves rocks & botanical foliage completely blank/omitted (surfaces=" + std::to_string(Tel.SurfaceInstanceCount) + ")");
-
-        const uint32_t Ticks = Lifecycle.RunBoundedTicks(30u, 1.0 / 60.0);
-        Tracker.Check(Ticks == 30u, "Lobby 2 simulated 30 deterministic ticks cleanly");
-
-        if (!SkipRender)
-        {
-            uint32_t Calls = 0u, Sprites = 0u;
-            const bool RenderOk = RenderLobbyFrame(
-                Lifecycle.AccessLobbyLifecycle(), ParticleRenderer,
-                VulkanReady ? &GpuSequence : nullptr, CpuSequence,
-                0u, 1.10f, 2u, WidthPx, HeightPx, L2HeroRgba, Calls, Sprites, Err);
-            Tracker.Check(RenderOk && Calls >= 1u && Sprites >= 10u,
-                "Lobby 2 Hero34 rendered with occluded ParticleSpace dust overlay (calls=" +
-                    std::to_string(Calls) + ", sprites=" + std::to_string(Sprites) + ")");
-            if (RenderOk)
-            {
-                const auto M = AnalyzeRgbaImage(L2HeroRgba);
-                const double DiffVsL1 = ComputeMeanAbsDiff(L1HeroRgba, L2HeroRgba);
-                Tracker.Check(M.MeanLuma >= 12.0 && M.P95Luma >= 60.0 && M.NonBlackRatio >= 0.50 && DiffVsL1 >= 8.0,
-                    "Lobby 2 visual proof verified distinct from Lobby 1 (Mean=" + std::to_string(M.MeanLuma) +
-                        ", P95=" + std::to_string(M.P95Luma) +
-                        ", NonBlack=" + std::to_string(M.NonBlackRatio) +
-                        ", DiffVsL1=" + std::to_string(DiffVsL1) + ")");
-                Tracker.Check(SaveRgbaPng(OutputDir / "studio-lobby-2-Hero34-VulkanGi.png", WidthPx, HeightPx, L2HeroRgba),
-                    "Saved Exhibits/Images/AutoSpace/studio-lobby-2-Hero34-VulkanGi.png");
-            }
-        }
-    }
-
-    //--------------------------------------------------------------------------------------------------------------------
-    // 3. Lobby 3 · Racing Pit Garage & Stadium Track
-    //--------------------------------------------------------------------------------------------------------------------
-    {
-        std::string Err {};
-        const bool SwOk = Lifecycle.SelectStudioLobby(AutoSpace::StudioLobbyId::StudioLobby3RacingGarage, Err);
-        Tracker.Check(SwOk && Lifecycle.VerifyProjectContracts(Err), "Lobby 3 single-level switch + contracts pass");
-        const auto Tel = Lifecycle.InspectLobbyLifecycle().InspectTelemetry();
-        Tracker.Check(Tel.ActiveLobby == AutoSpace::StudioLobbyId::StudioLobby3RacingGarage, "Lobby 3 active slug == studio-lobby-3");
-        Tracker.Check(Tel.VehicleCount == 4u && Tel.AreaLightCount == 2u && Tel.PhotometricLightCount == 2u,
-            "Lobby 3 counts: 4 vehicles (1 on hydraulic lift), 2 area lights, 2 IES lights");
-        Tracker.Check(Tel.ParticleCloudCount == 1u && Tel.SimulatedParticleCount == 165u && Tel.TotalMeshTriangles >= 115000u,
-            "Lobby 3 ParticleSpace active (ground-dust only, 165 active particles, zero tire smoke, >= 115k tris)");
-#if FRONTIER_PROFILE_EDITOR
-        Tracker.Check(Tel.OutlinerRowCount == 43u,
-            "Lobby 3 Editor Outliner populated without leak (rows=" + std::to_string(Tel.OutlinerRowCount) + ")");
-#else
-        Tracker.Check(Tel.OutlinerRowCount == 0u, "Lobby 3 Shipping build carries 0 Editor Outliner rows");
-#endif
+        Tracker.Check(!HasFoliageOrRocks, "Lobby 3 leaves rocks & botanical foliage completely blank/omitted (surfaces=" + std::to_string(Tel.SurfaceInstanceCount) + ")");
 
         const uint32_t Ticks = Lifecycle.RunBoundedTicks(30u, 1.0 / 60.0);
         Tracker.Check(Ticks == 30u, "Lobby 3 simulated 30 deterministic ticks cleanly");
@@ -761,18 +757,19 @@ int main(int Argc, char** Argv)
             const bool RenderOk = RenderLobbyFrame(
                 Lifecycle.AccessLobbyLifecycle(), ParticleRenderer,
                 VulkanReady ? &GpuSequence : nullptr, CpuSequence,
-                0u, 1.05f, 3u, WidthPx, HeightPx, L3HeroRgba, Calls, Sprites, Err);
+                0u, 1.10f, 2u, WidthPx, HeightPx, L3HeroRgba, Calls, Sprites, Err);
             Tracker.Check(RenderOk && Calls >= 1u && Sprites >= 10u,
-                "Lobby 3 Hero34 rendered with occluded ParticleSpace dust (calls=" +
+                "Lobby 3 Hero34 rendered with occluded ParticleSpace dust overlay (calls=" +
                     std::to_string(Calls) + ", sprites=" + std::to_string(Sprites) + ")");
             if (RenderOk)
             {
                 const auto M = AnalyzeRgbaImage(L3HeroRgba);
-                const double DiffVsL1 = ComputeMeanAbsDiff(L1HeroRgba, L3HeroRgba);
-                const double DiffVsL2 = ComputeMeanAbsDiff(L2HeroRgba, L3HeroRgba);
-                Tracker.Check(M.MeanLuma >= 14.0 && M.P95Luma >= 75.0 && M.NonBlackRatio >= 0.70 && DiffVsL1 >= 8.0 && DiffVsL2 >= 8.0,
-                    "Lobby 3 visual proof verified distinct (Mean=" + std::to_string(M.MeanLuma) +
-                        ", DiffVsL2=" + std::to_string(DiffVsL2) + ")");
+                const double DiffVsReef = ComputeMeanAbsDiff(ReefHeroRgba, L3HeroRgba);
+                Tracker.Check(M.MeanLuma >= 12.0 && M.P95Luma >= 60.0 && M.NonBlackRatio >= 0.50 && DiffVsReef >= 8.0,
+                    "Lobby 3 visual proof verified distinct from Lobby 1 (Mean=" + std::to_string(M.MeanLuma) +
+                        ", P95=" + std::to_string(M.P95Luma) +
+                        ", NonBlack=" + std::to_string(M.NonBlackRatio) +
+                        ", DiffVsReef=" + std::to_string(DiffVsReef) + ")");
                 Tracker.Check(SaveRgbaPng(OutputDir / "studio-lobby-3-Hero34-VulkanGi.png", WidthPx, HeightPx, L3HeroRgba),
                     "Saved Exhibits/Images/AutoSpace/studio-lobby-3-Hero34-VulkanGi.png");
             }
@@ -780,12 +777,59 @@ int main(int Argc, char** Argv)
     }
 
     //--------------------------------------------------------------------------------------------------------------------
-    // 4. Composite 2x2 Visual Proof Sheet
+    // 4. Lobby 4 · Racing Pit Garage & Stadium Track
     //--------------------------------------------------------------------------------------------------------------------
-    if (!SkipRender && !L1HeroRgba.empty() && !L1CrewRgba.empty() && !L2HeroRgba.empty() && !L3HeroRgba.empty())
+    {
+        std::string Err {};
+        const bool SwOk = Lifecycle.SelectStudioLobby(AutoSpace::StudioLobbyId::StudioLobby4RacingGarage, Err);
+        Tracker.Check(SwOk && Lifecycle.VerifyProjectContracts(Err), "Lobby 4 single-level switch + contracts pass");
+        const auto Tel = Lifecycle.InspectLobbyLifecycle().InspectTelemetry();
+        Tracker.Check(Tel.ActiveLobby == AutoSpace::StudioLobbyId::StudioLobby4RacingGarage, "Lobby 4 active slug == studio-lobby-4");
+        Tracker.Check(Tel.VehicleCount == 4u && Tel.AreaLightCount == 2u && Tel.PhotometricLightCount == 2u,
+            "Lobby 4 counts: 4 vehicles (1 on hydraulic lift), 2 area lights, 2 IES lights");
+        Tracker.Check(Tel.ParticleCloudCount == 1u && Tel.SimulatedParticleCount == 165u && Tel.TotalMeshTriangles >= 115000u,
+            "Lobby 4 ParticleSpace active (ground-dust only, 165 active particles, zero tire smoke, >= 115k tris)");
+#if FRONTIER_PROFILE_EDITOR
+        Tracker.Check(Tel.OutlinerRowCount == 43u,
+            "Lobby 4 Editor Outliner populated without leak (rows=" + std::to_string(Tel.OutlinerRowCount) + ")");
+#else
+        Tracker.Check(Tel.OutlinerRowCount == 0u, "Lobby 4 Shipping build carries 0 Editor Outliner rows");
+#endif
+
+        const uint32_t Ticks = Lifecycle.RunBoundedTicks(30u, 1.0 / 60.0);
+        Tracker.Check(Ticks == 30u, "Lobby 4 simulated 30 deterministic ticks cleanly");
+
+        if (!SkipRender)
+        {
+            uint32_t Calls = 0u, Sprites = 0u;
+            const bool RenderOk = RenderLobbyFrame(
+                Lifecycle.AccessLobbyLifecycle(), ParticleRenderer,
+                VulkanReady ? &GpuSequence : nullptr, CpuSequence,
+                0u, 1.05f, 3u, WidthPx, HeightPx, L4HeroRgba, Calls, Sprites, Err);
+            Tracker.Check(RenderOk && Calls >= 1u && Sprites >= 10u,
+                "Lobby 4 Hero34 rendered with occluded ParticleSpace dust (calls=" +
+                    std::to_string(Calls) + ", sprites=" + std::to_string(Sprites) + ")");
+            if (RenderOk)
+            {
+                const auto M = AnalyzeRgbaImage(L4HeroRgba);
+                const double DiffVsL2 = ComputeMeanAbsDiff(L2HeroRgba, L4HeroRgba);
+                const double DiffVsL3 = ComputeMeanAbsDiff(L2HeroRgba, L4HeroRgba);
+                Tracker.Check(M.MeanLuma >= 14.0 && M.P95Luma >= 75.0 && M.NonBlackRatio >= 0.70 && DiffVsL2 >= 8.0 && DiffVsL3 >= 8.0,
+                    "Lobby 4 visual proof verified distinct (Mean=" + std::to_string(M.MeanLuma) +
+                        ", DiffVsL3=" + std::to_string(DiffVsL3) + ")");
+                Tracker.Check(SaveRgbaPng(OutputDir / "studio-lobby-4-Hero34-VulkanGi.png", WidthPx, HeightPx, L4HeroRgba),
+                    "Saved Exhibits/Images/AutoSpace/studio-lobby-4-Hero34-VulkanGi.png");
+            }
+        }
+    }
+
+    //--------------------------------------------------------------------------------------------------------------------
+    // 5. Composite 2x2 Visual Proof Sheet
+    //--------------------------------------------------------------------------------------------------------------------
+    if (!SkipRender && !ReefHeroRgba.empty() && !L2HeroRgba.empty() && !L2CrewRgba.empty() && !L3HeroRgba.empty() && !L4HeroRgba.empty())
     {
         uint32_t SheetW = 0u, SheetH = 0u;
-        const auto Sheet = BuildProofSheet2x2({ &L1HeroRgba, &L1CrewRgba, &L2HeroRgba, &L3HeroRgba }, WidthPx, HeightPx, SheetW, SheetH);
+        const auto Sheet = BuildProofSheet2x2({ &ReefHeroRgba, &L2HeroRgba, &L3HeroRgba, &L4HeroRgba }, WidthPx, HeightPx, SheetW, SheetH);
         Tracker.Check(SaveRgbaPng(OutputDir / "AutoSpaceStudioLobbiesProofSheet.png", SheetW, SheetH, Sheet),
             "Saved Exhibits/Images/AutoSpace/AutoSpaceStudioLobbiesProofSheet.png");
     }

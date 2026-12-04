@@ -156,7 +156,7 @@ int main()
     Req.RepositoryRoot    = RepoRoot;
     Req.ViewportWidthPx   = TileW;
     Req.ViewportHeightPx  = TileH;
-    Req.SceneVariantIndex = 0u; // StudioLobby1Cyclorama
+    Req.SceneVariantIndex = 0u; // StudioLobby2Cyclorama
 
     ShowcaseWorldSceneBundle Bundle {};
     Lifecycle::ProjectEditorSceneResult SceneRes {};

@@ -63,7 +63,7 @@ public:
         const std::filesystem::path& ProjectRootPath,
         bool                         ForceHeadlessWindow,
         std::string&                 OutDiagnostic,
-        StudioLobbyId                InitialLobby = StudioLobbyId::StudioLobby1Cyclorama);
+        StudioLobbyId                InitialLobby = StudioLobbyId::StudioLobby2Cyclorama);
 
     // Switches active lobby inside the same MainWorld.WorldSpace level (zero level switching)
     [[nodiscard]] bool SelectStudioLobby(StudioLobbyId Lobby, std::string& OutDiagnostic);

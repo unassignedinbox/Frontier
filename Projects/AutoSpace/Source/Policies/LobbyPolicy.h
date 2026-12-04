@@ -21,10 +21,11 @@ namespace AutoSpace
 
 enum class StudioLobbyId : uint8_t
 {
-    StudioLobby1Cyclorama      = 1u, // [-] - Lobby 1 · Cyclorama (photographic infinity cove, 3 vehicles, 5 lighting rigs)
-    StudioLobby2ForestStage    = 2u, // [-] - Lobby 2 · Forest Stage (LED backdrop, 4 vehicles, wind fan + engine dust, rocks/plants left blank)
-    StudioLobby3RacingGarage   = 3u, // [-] - Lobby 3 · Racing Garage (3D track & grandstands, pit garage, car lift, tools, dust)
-    StudioLobby4TrainingGround = 4u, // [-] - Lobby 4 · Training Ground (flat proving plane, interactive driving physics)
+    StudioLobby1UnderwaterReef   = 1u, // [-] - Lobby 1 · Underwater Reef (shallow 18-45 m reef seabed, water surface underside, wreck field anchors for future ship imports)
+    StudioLobby2Cyclorama        = 2u, // [-] - Lobby 2 · Cyclorama (photographic infinity cove, 3 vehicles, 5 lighting rigs)
+    StudioLobby3ForestStage      = 3u, // [-] - Lobby 3 · Forest Stage (LED backdrop, 4 vehicles, wind fan + engine dust, rocks/plants left blank)
+    StudioLobby4RacingGarage     = 4u, // [-] - Lobby 4 · Racing Garage (3D track & grandstands, pit garage, car lift, tools, dust)
+    StudioLobby5TrainingGround   = 5u, // [-] - Lobby 5 · Training Ground (flat proving plane, interactive driving physics)
 };
 
 //------------------------------------------------------------------------------------------------------------------------
@@ -33,7 +34,7 @@ enum class StudioLobbyId : uint8_t
 
 struct LobbyPolicy
 {
-    StudioLobbyId SelectedLobby              = StudioLobbyId::StudioLobby1Cyclorama; // [-]   - Active lobby loaded into MainWorld
+    StudioLobbyId SelectedLobby              = StudioLobbyId::StudioLobby1UnderwaterReef; // [-]   - Active lobby loaded into MainWorld
     bool          EnableEngineParticles      = true;  // [-] - Load and simulate Frontier::ParticleSpace clouds
     bool          LeaveBotanicalAndRockBlank = true;  // [-] - Leave rocks, moss, wood, ferns, grass, and leaves blank
     bool          EnableStudioLightingRigs   = true;  // [-] - Mount physical light stands/modifiers & Area/IES luminaires
@@ -53,7 +54,7 @@ using StudioLobbyPolicy = LobbyPolicy;
 class LobbyPolicyEngine
 {
 public:
-    [[nodiscard]] static LobbyPolicy      BuildDefault(StudioLobbyId Lobby = StudioLobbyId::StudioLobby1Cyclorama) noexcept;
+    [[nodiscard]] static LobbyPolicy      BuildDefault(StudioLobbyId Lobby = StudioLobbyId::StudioLobby1UnderwaterReef) noexcept;
     static void                           ClampToSafeBounds(LobbyPolicy& InOutPolicy) noexcept;
     [[nodiscard]] static std::string_view QuerySlug(StudioLobbyId Lobby) noexcept;
     [[nodiscard]] static std::string_view QueryLabel(StudioLobbyId Lobby) noexcept;

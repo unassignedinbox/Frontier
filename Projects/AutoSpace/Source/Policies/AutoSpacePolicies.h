@@ -44,6 +44,6 @@ struct AutoSpacePolicyBundle
 [[nodiscard]] Frontier::SimulationSpace::Policies::DeterministicDrivingPolicy BuildAutoSpaceDrivingPolicy(uint64_t Seed = 0x4155544Full) noexcept;
 [[nodiscard]] AutoSpacePolicyBundle                                         BuildAutoSpacePolicyBundle(
     uint64_t      DrivingSeed  = 0x4155544Full,
-    StudioLobbyId InitialLobby = StudioLobbyId::StudioLobby1Cyclorama) noexcept;
+    StudioLobbyId InitialLobby = StudioLobbyId::StudioLobby1UnderwaterReef) noexcept;
 
 } // namespace AutoSpace

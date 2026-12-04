@@ -49,7 +49,7 @@ MaterialPalette = [
 AuthoringWorkspace = 'Frontier.WorldWorkspace'
 BinaryAlignmentBytes = 64
 ContainerExtension = '.WorldSpace'
-DocumentTitle = 'StudioLobby1Cyclorama'
+DocumentTitle = 'StudioLobby2Cyclorama'
 SchemaVersion = 1
 
 ['.EditorCamera']
@@ -72,7 +72,7 @@ EnvironmentVolumetricPath = ''
 GeometryPlacementCount = 38
 MeasuredLuminaireCount = 2
 RenderSettingsPath = ''
-SolarPhotometryPath = 'Content/Photometry/StudioLobby1Cyclorama_Solar.PhotometrySpace'
+SolarPhotometryPath = 'Content/Photometry/StudioLobby2Cyclorama_Solar.PhotometrySpace'
 
 [['.SectionDirectory']]
 ByteLength = 1216
@@ -902,19 +902,19 @@ VisibilityEnabled = true
 
 [[AreaLuminaires]]
 CenterWorld = [ 0.0, 0.25, 3.9800000190734863 ]
-PhotometrySpacePath = 'Content/Photometry/StudioLobby1Cyclorama_AreaLight_1.PhotometrySpace'
+PhotometrySpacePath = 'Content/Photometry/StudioLobby2Cyclorama_AreaLight_1.PhotometrySpace'
 PlacementTitle = 'Overhead Softbox'
 VisibilityEnabled = true
 
 [[AreaLuminaires]]
 CenterWorld = [ 3.1643517017364502, -1.6844067573547363, 2.498859167098999 ]
-PhotometrySpacePath = 'Content/Photometry/StudioLobby1Cyclorama_AreaLight_2.PhotometrySpace'
+PhotometrySpacePath = 'Content/Photometry/StudioLobby2Cyclorama_AreaLight_2.PhotometrySpace'
 PlacementTitle = 'Studio Area Softbox 2'
 VisibilityEnabled = true
 
 [[AreaLuminaires]]
 CenterWorld = [ -4.1457757949829102, 2.5326299667358398, 2.2939908504486084 ]
-PhotometrySpacePath = 'Content/Photometry/StudioLobby1Cyclorama_AreaLight_3.PhotometrySpace'
+PhotometrySpacePath = 'Content/Photometry/StudioLobby2Cyclorama_AreaLight_3.PhotometrySpace'
 PlacementTitle = 'Studio Area Softbox 3'
 VisibilityEnabled = true
 
@@ -966,7 +966,7 @@ WorldUpAxis = [ 0.0, 0.0, 1.0 ]
 [[MeasuredLuminaires]]
 BeamAxis = [ 0.85932701826095581, 0.40023446083068848, -0.31838572025299072 ]
 PeakIntensityRgb = [ 16.5, 15.199999809265137, 13.399999618530273 ]
-PhotometrySpacePath = 'Content/Photometry/StudioLobby1Cyclorama_IesLamp_1.PhotometrySpace'
+PhotometrySpacePath = 'Content/Photometry/StudioLobby2Cyclorama_IesLamp_1.PhotometrySpace'
 PlacementTitle = 'Photometric Key Fresnel'
 PositionWorld = [ -3.3329167366027832, -1.4023172855377197, 2.1148653030395508 ]
 RadiusMeters = 0.11999999731779099
@@ -976,7 +976,7 @@ ZeroAzimuthAxis = [ -0.42220553755760193, 0.90650022029876709, 0.0 ]
 [[MeasuredLuminaires]]
 BeamAxis = [ -0.85591089725494385, -0.42325261235237122, -0.29710888862609863 ]
 PeakIntensityRgb = [ 12.5, 13.0, 14.5 ]
-PhotometrySpacePath = 'Content/Photometry/StudioLobby1Cyclorama_IesLamp_2.PhotometrySpace'
+PhotometrySpacePath = 'Content/Photometry/StudioLobby2Cyclorama_IesLamp_2.PhotometrySpace'
 PlacementTitle = 'Photometric Rim Fresnel'
 PositionWorld = [ 4.2507543563842773, 2.252021312713623, 2.3555471897125244 ]
 RadiusMeters = 0.11999999731779099

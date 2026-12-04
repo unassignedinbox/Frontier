@@ -216,7 +216,7 @@ bool AutoSpaceLifecycle::VerifyProjectContracts(std::string& OutDiagnostic) cons
         OutDiagnostic = "AutoSpace LobbyLifecycle failed to load ControlVehicle or PhotometrySuite.";
         return false;
     }
-    const bool IsTrainingGround = (Telemetry.ActiveLobby == StudioLobbyId::StudioLobby4TrainingGround);
+    const bool IsTrainingGround = (Telemetry.ActiveLobby == StudioLobbyId::StudioLobby5TrainingGround);
     const uint32_t MinVehicles  = IsTrainingGround ? 1u : 3u;
     const uint32_t MinSurfaces  = IsTrainingGround ? 2u : 6u;
     if (Telemetry.VehicleCount < MinVehicles || Telemetry.SurfaceInstanceCount < MinSurfaces)

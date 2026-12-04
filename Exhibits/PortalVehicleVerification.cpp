@@ -147,7 +147,7 @@ bool VerifyLobbySwitchDrivingTransit()
     std::string Diagnostic {};
 
     // Boot in Lobby 1 (reproducing the exact user workflow where Lobby 1 booted first, then switched to Lobby 4!)
-    if (!Session.Initialize(ProjectRoot, /*HeadlessWindow=*/true, Diagnostic, StudioLobbyId::StudioLobby1Cyclorama))
+    if (!Session.Initialize(ProjectRoot, /*HeadlessWindow=*/true, Diagnostic, StudioLobbyId::StudioLobby2Cyclorama))
     {
         std::cerr << "[FAIL] Session.Initialize(Lobby1) failed: " << Diagnostic << "\n";
         return false;
@@ -185,7 +185,7 @@ bool VerifyLobbySwitchDrivingTransit()
     }
 
     // 2. Hot-switch Lobby 1 -> Lobby 4 (the exact bug where physics stayed disabled after switching!)
-    if (!Session.SelectStudioLobby(StudioLobbyId::StudioLobby4TrainingGround, Diagnostic))
+    if (!Session.SelectStudioLobby(StudioLobbyId::StudioLobby5TrainingGround, Diagnostic))
     {
         std::cerr << "[FAIL] SelectStudioLobby(Lobby4) failed: " << Diagnostic << "\n";
         return false;
@@ -387,7 +387,7 @@ bool VerifyWorldSpacePortalArchiveAndDefaultLevel()
         LobbyArchiveSummary BakeSummary {};
         std::string         Diag        {};
         if (!AutoSpaceSpaceResourceArchive::BakeLobbyToDisk(
-                RepoRoot, ProjectRoot, StudioLobbyId::StudioLobby4TrainingGround, BakeSummary, Diag))
+                RepoRoot, ProjectRoot, StudioLobbyId::StudioLobby5TrainingGround, BakeSummary, Diag))
         {
             std::cerr << "[FAIL] BakeLobbyToDisk(Lobby4) failed: " << Diag << "\n";
             return false;
@@ -397,7 +397,7 @@ bool VerifyWorldSpacePortalArchiveAndDefaultLevel()
         std::vector<LobbyLoadedCameraPreset>      ExtraCams    {};
         LobbyArchiveSummary                       LoadSummary  {};
         if (!AutoSpaceSpaceResourceArchive::LoadLobbyFromDisk(
-                ProjectRoot, StudioLobbyId::StudioLobby4TrainingGround, 320u, 192u, LoadedBundle, ExtraCams, LoadSummary, Diag))
+                ProjectRoot, StudioLobbyId::StudioLobby5TrainingGround, 320u, 192u, LoadedBundle, ExtraCams, LoadSummary, Diag))
         {
             std::cerr << "[FAIL] LoadLobbyFromDisk(Lobby4) failed: " << Diag << "\n";
             return false;

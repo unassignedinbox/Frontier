@@ -51,7 +51,7 @@ MaterialPalette = [
 AuthoringWorkspace = 'Frontier.WorldWorkspace'
 BinaryAlignmentBytes = 64
 ContainerExtension = '.WorldSpace'
-DocumentTitle = 'StudioLobby4TrainingGround'
+DocumentTitle = 'StudioLobby5TrainingGround'
 SchemaVersion = 1
 
 ['.EditorCamera']
@@ -74,7 +74,7 @@ EnvironmentVolumetricPath = ''
 GeometryPlacementCount = 12
 MeasuredLuminaireCount = 0
 RenderSettingsPath = ''
-SolarPhotometryPath = 'Content/Photometry/StudioLobby4TrainingGround_Solar.PhotometrySpace'
+SolarPhotometryPath = 'Content/Photometry/StudioLobby5TrainingGround_Solar.PhotometrySpace'
 
 [['.SectionDirectory']]
 ByteLength = 384

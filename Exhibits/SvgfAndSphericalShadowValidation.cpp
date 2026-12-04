@@ -251,7 +251,7 @@ int main()
     constexpr uint32_t PanelH = 270u;
 
     AutoSpace::LobbyLifecycle Lobby1 {};
-    AutoSpace::LobbyPolicy    Policy = AutoSpace::LobbyPolicyEngine::BuildDefault(AutoSpace::StudioLobbyId::StudioLobby1Cyclorama);
+    AutoSpace::LobbyPolicy    Policy = AutoSpace::LobbyPolicyEngine::BuildDefault(AutoSpace::StudioLobbyId::StudioLobby2Cyclorama);
     Policy.EnableHeroVehiclePhysics  = false;
     Policy.EnableEngineParticles     = false;
     std::string BuildDiag {};

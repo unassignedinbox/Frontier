@@ -8,7 +8,8 @@ add_library(AutoSpaceProject STATIC
     Source/Policies/AutoSpacePolicies.cpp
     Source/Geometry/StudioProceduralSurface.cpp
     Source/Levels/StudioLobbyWorldBuilder.cpp
-    Source/Levels/Lobby1CycloramaLevel.cpp
+    Source/Levels/Lobby1UnderwaterReefLevel.cpp
+    Source/Levels/Lobby2CycloramaLevel.cpp
     Source/Levels/Lobby2ForestStageLevel.cpp
     Source/Levels/Lobby3RacingGarageLevel.cpp
     Source/Levels/Lobby4TrainingGroundLevel.cpp

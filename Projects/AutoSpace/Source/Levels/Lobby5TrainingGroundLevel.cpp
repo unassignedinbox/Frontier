@@ -1,7 +1,7 @@
 /*============================================================================================================================================
-                                                    LOBBY4TRAININGGROUNDLEVEL.CPP
+                                                    LOBBY5TRAININGGROUNDLEVEL.CPP
 ============================================================================================================================================*/
-// 🧩 Lobby 4 · Training Ground: flat proving-ground asphalt plane with full Jolt driving physics & live Eulerian tire smoke
+// 🧩 Lobby 5 · Training Ground: flat proving-ground asphalt plane with full Jolt driving physics & live Eulerian tire smoke
 
 //------------------------------------------------------------------------------------------------------------------------
 //                                                        INCLUDES
@@ -116,7 +116,7 @@ namespace
 
 } // namespace
 
-void BuildLobby4TrainingGroundLevel(IStudioLobbySceneBuilderContext& Ctx, const LobbyPolicy& /*Policy*/)
+void BuildLobby5TrainingGroundLevel(IStudioLobbySceneBuilderContext& Ctx, const LobbyPolicy& /*Policy*/)
 {
     using namespace Frontier;
     using namespace Frontier::GeometricRaster;

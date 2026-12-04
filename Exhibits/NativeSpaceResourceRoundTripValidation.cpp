@@ -89,10 +89,10 @@ int main()
     std::filesystem::create_directories(OutDir);
 
     const std::array<StudioLobbyId, 4u> AllLobbies {{
-        StudioLobbyId::StudioLobby1Cyclorama,
-        StudioLobbyId::StudioLobby2ForestStage,
-        StudioLobbyId::StudioLobby3RacingGarage,
-        StudioLobbyId::StudioLobby4TrainingGround,
+        StudioLobbyId::StudioLobby2Cyclorama,
+        StudioLobbyId::StudioLobby3ForestStage,
+        StudioLobbyId::StudioLobby4RacingGarage,
+        StudioLobbyId::StudioLobby5TrainingGround,
     }};
 
     uint32_t TotalGeoFiles   = 0u;
@@ -188,7 +188,7 @@ int main()
     LobbyArchiveSummary                  DiskLobby1Summary {};
     std::string                          Diag {};
     Tally.Verify(AutoSpaceSpaceResourceArchive::LoadLobbyFromDisk(
-                     ProjectRoot, StudioLobbyId::StudioLobby1Cyclorama, RenderW, RenderH,
+                     ProjectRoot, StudioLobbyId::StudioLobby2Cyclorama, RenderW, RenderH,
                      DiskLobby1, DiskLobby1Cams, DiskLobby1Summary, Diag),
                  "Loaded Lobby 1 Cyclorama directly from disk");
 
@@ -208,7 +208,7 @@ int main()
                  "Disk-loaded .GeometrySpace assets load full cluster pyramids directly without runtime SDF bloat");
 
     // Build Procedural Lobby 1 for direct pixel-by-pixel Vulkan 1.3 parity comparison
-    LobbyPolicy ProcPolicy = LobbyPolicyEngine::BuildDefault(StudioLobbyId::StudioLobby1Cyclorama);
+    LobbyPolicy ProcPolicy = LobbyPolicyEngine::BuildDefault(StudioLobbyId::StudioLobby2Cyclorama);
     ProcPolicy.EnableHeroVehiclePhysics = false;
     ProcPolicy.EnableEngineParticles    = false;
     LobbyLifecycle ProcBuilder {};

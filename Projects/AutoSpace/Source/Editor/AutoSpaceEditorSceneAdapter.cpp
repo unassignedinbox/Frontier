@@ -50,11 +50,11 @@ namespace
 {
     switch (VariantIndex % 4u)
     {
-        case 1u:  return StudioLobbyId::StudioLobby2ForestStage;
-        case 2u:  return StudioLobbyId::StudioLobby3RacingGarage;
-        case 3u:  return StudioLobbyId::StudioLobby4TrainingGround;
+        case 1u:  return StudioLobbyId::StudioLobby3ForestStage;
+        case 2u:  return StudioLobbyId::StudioLobby4RacingGarage;
+        case 3u:  return StudioLobbyId::StudioLobby5TrainingGround;
         case 0u:
-        default:  return StudioLobbyId::StudioLobby1Cyclorama;
+        default:  return StudioLobbyId::StudioLobby2Cyclorama;
     }
 }
 
@@ -62,10 +62,10 @@ namespace
 {
     switch (LobbyId)
     {
-        case StudioLobbyId::StudioLobby2ForestStage:    return 1.22f;
-        case StudioLobbyId::StudioLobby3RacingGarage:   return 1.20f;
-        case StudioLobbyId::StudioLobby4TrainingGround: return 1.05f;
-        case StudioLobbyId::StudioLobby1Cyclorama:
+        case StudioLobbyId::StudioLobby3ForestStage:    return 1.22f;
+        case StudioLobbyId::StudioLobby4RacingGarage:   return 1.20f;
+        case StudioLobbyId::StudioLobby5TrainingGround: return 1.05f;
+        case StudioLobbyId::StudioLobby2Cyclorama:
         default:                                        return 1.18f;
     }
 }

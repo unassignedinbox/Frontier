@@ -291,7 +291,7 @@ int main(int Argc, char** Argv)
     // 2. Lobby 1 Cyclorama (7.2m x 4.0m overhead softbox + SolidArc studio rigs + hero coupe)
     AutoSpace::AutoSpaceLifecycle Lifecycle {};
     std::string BootDiag {};
-    if (!Lifecycle.Initialize(ProjectRoot, true, BootDiag, AutoSpace::StudioLobbyId::StudioLobby1Cyclorama))
+    if (!Lifecycle.Initialize(ProjectRoot, true, BootDiag, AutoSpace::StudioLobbyId::StudioLobby2Cyclorama))
     {
         std::cerr << "[FAIL] AutoSpaceLifecycle Lobby 1 init failed: " << BootDiag << "\n";
         return 3;
@@ -524,10 +524,10 @@ int main(int Argc, char** Argv)
 
         std::cout << "  [STRESS] 2. Testing Level-Switch Purge across Lobby 1 -> Blank -> Lobby 2 -> Lobby 3 -> Lobby 4 -> Lobby 1...\n";
         const AutoSpace::StudioLobbyId LobbiesToSwitch[4] = {
-            AutoSpace::StudioLobbyId::StudioLobby2ForestStage,
-            AutoSpace::StudioLobbyId::StudioLobby3RacingGarage,
-            AutoSpace::StudioLobbyId::StudioLobby4TrainingGround,
-            AutoSpace::StudioLobbyId::StudioLobby1Cyclorama,
+            AutoSpace::StudioLobbyId::StudioLobby3ForestStage,
+            AutoSpace::StudioLobbyId::StudioLobby4RacingGarage,
+            AutoSpace::StudioLobbyId::StudioLobby5TrainingGround,
+            AutoSpace::StudioLobbyId::StudioLobby2Cyclorama,
         };
 
         // First switch to a dynamically heap-allocated Blank Scene and destroy it right after PurgeSceneResidencyForLevelSwitch()
