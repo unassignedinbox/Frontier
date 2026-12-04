@@ -17,10 +17,11 @@ def paint(mesh, rgb):
     return mesh
 
 
-def hull_and_deck(spec, under, boot, above, deck_rgb, strake=0.0, boot_top=0.5):
+def hull_and_deck(spec, under, boot, above, deck_rgb, strake=0.0, boot_top=0.5, plate_h=0.18):
     hull, deck = spec.build()
     hull.visual.vertex_colors = spec.hull_colors(hull.vertices, under, boot, above,
-                                                 boot_top=boot_top, strake=strake)
+                                                 boot_top=boot_top, strake=strake,
+                                                 strake_height=plate_h)
     paint(deck, deck_rgb)
     return hull, deck
 
@@ -55,71 +56,25 @@ def disk_y(center, radius, height=0.05, sides=16):
     return m
 
 
-# =========================================================== 1. Viking longship
-def longship():
-    spec = HullSpec(length=24.0, beam=4.6, depth=1.6, draft=0.75, bow_q=0.5, stern_q=0.5,
-                    rocker=0.5, sheer_bow=0.9, sheer_stern=0.9, bilge=0.38, flare=0.1,
-                    stem_overhang=0.6, stations=180, sections=26)
-    hull, deck = hull_and_deck(spec, under=(58, 38, 28), boot=(28, 22, 18),
-                               above=(128, 84, 50), deck_rgb=(160, 118, 72),
-                               strake=0.22, boot_top=0.45)
-    parts = [("hull", hull), ("deck", deck)]
-
-    # Square sail: six alternating red and cream panels hung from a yard
-    ytop, ybot, hl, hb = 10.2, 2.2, 5.3, 4.6
-    n = 6
-    for k in range(n):
-        z0 = -hl + 2 * hl * k / n
-        z1 = -hl + 2 * hl * (k + 1) / n
-        b0 = -hb + 2 * hb * k / n
-        b1 = -hb + 2 * hb * (k + 1) / n
-        p = sail([0.0, ytop, z0], [0.0, ytop, z1], [0.0, ybot, b0], [0.0, ybot, b1], bulge=0.9)
-        paint(p, (150, 38, 34) if k % 2 == 0 else (226, 212, 176))
-        parts.append((f"sail_{k}", p))
-
-    # Mast and yard
-    mast = polyline_tube([[0, 0.3, 0], [0, 6.0, 0], [0, 11.2, 0]], [0.16, 0.1, 0.06])
-    parts.append(("mast", paint(mast, (96, 70, 46))))
-    yard = cylinder_between([0, ytop + 0.05, -hl - 0.2], [0, ytop + 0.05, hl + 0.2], 0.075)
-    parts.append(("yard", paint(yard, (96, 70, 46))))
-
-    # Painted shields along the sheer, alternating
-    red, cream = [], []
-    for i, x in enumerate(np.linspace(-9.2, 9.2, 10)):
+def window_row(spec, xs, y, frac, size=(1.1, 0.75, 0.12), rgb_unused=None):
+    """Dark window glazing on both sides of a superstructure block, at height y."""
+    parts = []
+    for x in xs:
+        hw = float(spec.deck_half(x)) * frac
         for side in (-1, 1):
-            p = spec.sheer_point(x, side)
-            c = [x, p[1] + 0.05, side * (abs(p[2]) + 0.02)]
-            m = disk_y(c, 0.22, 0.05)
-            m.apply_transform(_rot_z_to_x(side))
-            (red if (i + (side > 0)) % 2 == 0 else cream).append(m)
-    parts.append(("shields_red", paint(trimesh.util.concatenate(red), (168, 40, 34))))
-    parts.append(("shields_cream", paint(trimesh.util.concatenate(cream), (222, 206, 160))))
+            parts.append(box([x, y, side * (hw + 0.035)], list(size)))
+    return trimesh.util.concatenate(parts)
 
-    # Oars: a row per side, blades in the water
-    oars = []
-    for x in np.linspace(-9.5, 9.5, 10):
+
+def portholes(spec, xs, t, radius=0.28):
+    """Round portholes along both hull sides at fraction t of the freeboard."""
+    parts = []
+    for x in xs:
         for side in (-1, 1):
-            p0 = spec.sheer_point(x, side) + np.array([0, 0.25, 0])
-            p1 = np.array([x, -0.55, side * (abs(p0[2]) + 2.6)])
-            oars.append(cylinder_between(p0, p1, 0.045, sides=6))
-    parts.append(("oars", paint(trimesh.util.concatenate(oars), (176, 134, 84))))
-
-    # Steering oar on the starboard quarter
-    so = cylinder_between([-11.4, 0.4, 3.9], [-12.0, -1.6, 5.4], 0.07, sides=6)
-    parts.append(("steer_oar", paint(so, (120, 88, 56))))
-
-    # Dragon-style stem curling up from the keel
-    pts = [[11.8, -0.3, 0], [12.1, 0.5, 0], [12.0, 1.4, 0], [11.5, 2.3, 0], [10.9, 2.9, 0], [10.6, 3.5, 0]]
-    stem = polyline_tube(pts, np.linspace(0.2, 0.09, len(pts)), sides=8)
-    parts.append(("stem", paint(stem, (60, 40, 28))))
-    return parts
-
-
-def _rot_z_to_x(side):
-    """Rotate a disk (axis along Y by default) so its axis points along Z."""
-    m = np.eye(4)
-    m[:3, :3] = trimesh.transformations.rotation_matrix(np.pi / 2, [1, 0, 0])[:3, :3]
-    return m
+            c = spec.hull_point(x, t, side)
+            c = c + np.array([0.0, 0.0, side * 0.03])
+            parts.append(disk_y(c, radius, 0.06, sides=12))
+    return trimesh.util.concatenate(parts)
 
 
 # =========================================================== 2. Galleon (Age of Sail)
@@ -156,6 +111,8 @@ def galleon():
             p = spec.hull_point(x, 0.55, side)
             gp.append(box([x, p[1], side * (abs(p[2]) + 0.04)], [0.9, 0.55, 0.12]))
     parts.append(("gunports", paint(trimesh.util.concatenate(gp), (18, 14, 10))))
+    parts.append(("stern_windows", paint(window_row(spec, [-19.0, -17.4, -15.8], dy(-17.4) + 3.4, 0.7, (0.7, 0.8, 0.1)), (30, 26, 18))))
+    parts.append(("rail_stern", paint(polyline_tube([[-19.5, dy(-19.5) + 2.6, 0.0], [-21.5, dy(-21.5) + 2.6, 0.0]], 0.08), (72, 52, 38))))
 
     # Masts with two square sails each
     masts = [
@@ -209,7 +166,8 @@ def steam_tramp():
                     rocker=0.4, sheer_bow=1.3, sheer_stern=0.5, bilge=0.36, flare=0.3,
                     tumblehome=0.04, transom=0.35, stem_overhang=0.6, stations=200, sections=26)
     hull, deck = hull_and_deck(spec, under=(118, 34, 28), boot=(30, 28, 26),
-                               above=(26, 26, 28), deck_rgb=(92, 80, 66), boot_top=0.5)
+                               above=(26, 26, 28), deck_rgb=(92, 80, 66), boot_top=0.5,
+                               strake=0.2, plate_h=1.8)
     parts = [("hull", hull), ("deck", deck)]
     dy = lambda x: deck_y(spec, x)
     hw = lambda x, f: float(spec.deck_half(x)) * f
@@ -224,6 +182,9 @@ def steam_tramp():
     parts.append(("bridge_lower", paint(block(br1), buff)))
     parts.append(("bridge_upper", paint(block(br2), buff)))
     parts.append(("bridge_top", paint(block(br3), buff)))
+    parts.append(("bridge_windows_lower", paint(window_row(spec, np.linspace(-3.6, 5.6, 7), dy(0) + 2.2, 0.92), (30, 36, 44))))
+    parts.append(("bridge_windows_upper", paint(window_row(spec, [-2.2, -0.6, 1.0, 2.6], dy(0) + 4.7, 0.8), (30, 36, 44))))
+    parts.append(("portholes", paint(portholes(spec, np.linspace(-30.0, 30.0, 13), 0.55), (30, 30, 32))))
 
     # Funnel with a red band, slightly raked by a second ring set
     fy0 = dy(-12.0)
@@ -269,7 +230,8 @@ def container_ship():
                     rocker=0.6, sheer_bow=2.2, sheer_stern=1.2, bilge=0.22, flare=0.35,
                     tumblehome=0.0, transom=0.9, stem_overhang=0.0, stations=220, sections=24)
     hull, deck = hull_and_deck(spec, under=(150, 36, 30), boot=(24, 24, 28),
-                               above=(196, 201, 206), deck_rgb=(92, 94, 96), boot_top=0.8)
+                               above=(196, 201, 206), deck_rgb=(92, 94, 96), boot_top=0.8,
+                               strake=0.12, plate_h=2.4)
     parts = [("hull", hull), ("deck", deck)]
 
     # Bulbous bow
@@ -287,6 +249,7 @@ def container_ship():
            (-97.0, dy(-97) - 0.3, dy(-97) + 3.2, hw(-97, 0.95)),
            (-96.5, dy(-96.5) - 0.3, dy(-96.5) + 3.0, hw(-96.5, 0.9))]
     parts.append(("accom_1", paint(block(acc), (226, 228, 230))))
+    parts.append(("accom_windows", paint(window_row(spec, np.linspace(-110.0, -98.0, 6), dy(-104) + 1.6, 0.95, (1.4, 0.9, 0.1)), (30, 36, 44))))
     t2 = [(-110.5, dy(-110.5) + 3.0, dy(-110.5) + 6.4, hw(-110.5, 0.85)),
           (-99.0, dy(-99) + 3.0, dy(-99) + 6.4, hw(-99, 0.85))]
     parts.append(("accom_2", paint(block(t2), (226, 228, 230))))
@@ -341,7 +304,8 @@ def trawler():
                     rocker=0.5, sheer_bow=0.8, sheer_stern=0.25, bilge=0.32, flare=0.45,
                     tumblehome=0.0, transom=0.85, stem_overhang=0.9, stations=180, sections=24)
     hull, deck = hull_and_deck(spec, under=(170, 30, 30), boot=(24, 24, 26),
-                               above=(234, 234, 230), deck_rgb=(120, 118, 112), boot_top=0.45)
+                               above=(234, 234, 230), deck_rgb=(120, 118, 112), boot_top=0.45,
+                               strake=0.2, plate_h=0.9)
     parts = [("hull", hull), ("deck", deck)]
     dy = lambda x: deck_y(spec, x)
     hw = lambda x, f: float(spec.deck_half(x)) * f
@@ -354,6 +318,9 @@ def trawler():
     parts.append(("wheelhouse_top", paint(block(wh2), white)))
     win = box([9.86, dy(9.6) + 2.2, 0], [0.12, 1.0, hw(9.6, 1.4)])
     parts.append(("windows", paint(win, (28, 34, 42))))
+    parts.append(("wheelhouse_glass", paint(window_row(spec, [4.2, 5.8, 7.4, 9.0], dy(0) + 2.0, 0.82, (0.9, 0.9, 0.1)), (28, 34, 42))))
+    parts.append(("upper_glass", paint(window_row(spec, [5.4, 7.0, 8.6], dy(0) + 3.7, 0.62, (0.9, 0.7, 0.1)), (28, 34, 42))))
+    parts.append(("portholes", paint(portholes(spec, np.linspace(-10.0, 10.0, 7), 0.5, 0.2), (40, 40, 42))))
 
     # Radar mast and scanner
     rm = polyline_tube([[7.0, dy(7.0) + 4.5, 0], [7.0, dy(7.0) + 9.5, 0]], [0.13, 0.06], sides=6)
@@ -379,7 +346,6 @@ def trawler():
 
 
 DESIGNS = {
-    "viking_longship": longship,
     "galleon": galleon,
     "steam_tramp": steam_tramp,
     "container_ship": container_ship,
