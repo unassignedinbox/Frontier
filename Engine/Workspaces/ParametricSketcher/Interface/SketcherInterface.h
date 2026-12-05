@@ -11,6 +11,7 @@
 
 #include "Engine/Workspaces/ParametricSketcher/Document/SketcherDocument.h"
 #include "Engine/Workspaces/ParametricSketcher/Document/SketcherDrawingSheet.h"
+#include "Engine/Workspaces/ParametricSketcher/Document/SolidArcModularProps.h"
 #include "Engine/Workspaces/ParametricSketcher/Document/SketcherExchange.h"
 #include "Engine/Workspaces/ParametricSketcher/Document/SketcherKnife.h"
 #include "Engine/Workspaces/ParametricSketcher/Document/SketcherMeasurement.h"
@@ -1101,6 +1102,7 @@ struct SketcherWorkspaceStatus
     double                                FaceAmount     = 0.25;                             // [-]   - Face-edit amount (by verb)
     std::string                           FocusedStep    = {};                               // [-]   - Outliner row (step label)
     std::string                           DocumentPath   = {};                               // [-]   - Save / Open path
+    SketcherModularPropsSession           ModularProps   = {};                               // [-]   - Modular prop library session (Construct panel)
     std::array<char, 260>                 PathText       = {};                               // [-]   - Path field
     std::array<char, 260>                 PicturePath    = {};                               // [-]   - Construct › Image plane: picture file
     int                                   PicturePlane   = 1;                                // [-]   - 0 top (XY) · 1 front (XZ) · 2 right (YZ)

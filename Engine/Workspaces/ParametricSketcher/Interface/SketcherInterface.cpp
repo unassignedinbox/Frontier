@@ -23311,6 +23311,194 @@ void DrawSketcherInspectorPanel(SketcherWorkspaceStatus& State)
     DrawInspector(State, Pos, ImVec2(std::max(60.0f, Avail.x), std::max(60.0f, Avail.y)), true);
 }
 
+// 📝 Modular Props library section: prop selector, gated parameter controls, colour channels,
+//    procedural build, and .solidarc save/load of the configured component.
+void DrawModularPropsSection(SketcherWorkspaceStatus& State)
+{
+    SketcherModularPropsSession& Session = State.ModularProps;
+    if (!Session.InstanceReadyCondition || Session.Instance.Ordinal != Session.ActiveOrdinal)
+    {
+        Session.Instance             = ConstructDefaultModularPropInstance(Session.ActiveOrdinal);
+        Session.InstanceReadyCondition = true;
+        std::snprintf(Session.NameBuffer.data(), Session.NameBuffer.size(), "%s",
+            std::string(RetrieveModularPropDescriptor(Session.ActiveOrdinal).Caption).c_str());
+        std::snprintf(Session.PathBuffer.data(), Session.PathBuffer.size(), "%s",
+            std::string(RetrieveModularPropDescriptor(Session.ActiveOrdinal).ContainerFilename).c_str());
+    }
+    const ModularPropDescriptor& Descriptor = RetrieveModularPropDescriptor(Session.ActiveOrdinal);
+
+    ImGui::Spacing();
+    ImGui::TextDisabled("Modular Props");
+    ImGui::Separator();
+    ImGui::TextWrapped("%s", std::string(Descriptor.Summary).c_str());
+
+    if (ImGui::BeginCombo("Prop###ModularPropSelect", std::string(Descriptor.Caption).c_str()))
+    {
+        for (const ModularPropDescriptor& Entry : QueryModularPropDescriptors())
+        {
+            const bool Selected = Entry.Ordinal == Session.ActiveOrdinal;
+            if (ImGui::Selectable(std::string(Entry.Caption).c_str(), Selected))
+            {
+                Session.ActiveOrdinal          = Entry.Ordinal;
+                Session.Instance               = ConstructDefaultModularPropInstance(Entry.Ordinal);
+                Session.InstanceReadyCondition = true;
+                std::snprintf(Session.NameBuffer.data(), Session.NameBuffer.size(), "%s",
+                    std::string(Entry.Caption).c_str());
+                std::snprintf(Session.PathBuffer.data(), Session.PathBuffer.size(), "%s",
+                    std::string(Entry.ContainerFilename).c_str());
+            }
+            if (Selected) ImGui::SetItemDefaultFocus();
+        }
+        ImGui::EndCombo();
+    }
+    if (ImGui::InputText("Name###ModularPropName", Session.NameBuffer.data(), Session.NameBuffer.size(),
+            ImGuiInputTextFlags_EnterReturnsTrue))
+    {
+        Session.Instance.Name = Session.NameBuffer.data();
+    }
+
+    std::string_view LastGroup = {};
+    for (const ModularParameterDescriptor& Parameter : Descriptor.Parameters)
+    {
+        if (!QueryModularParameterVisible(Parameter, Session.Instance)) continue;
+        if (Parameter.Group != LastGroup)
+        {
+            LastGroup = Parameter.Group;
+            ImGui::TextDisabled("%s", std::string(Parameter.Group).c_str());
+        }
+        const std::string Caption = std::string(Parameter.Label) + "###Modular_" + std::string(Parameter.Key);
+        switch (Parameter.Category)
+        {
+            case ModularParameterCategory::Scalar:
+            {
+                float Reading = static_cast<float>(QueryModularScalar(Session.Instance, Parameter.Key));
+                if (ImGui::SliderFloat(Caption.c_str(), &Reading,
+                        static_cast<float>(Parameter.Minimum), static_cast<float>(Parameter.Maximum), "%.3f m"))
+                {
+                    AssignModularScalar(Session.Instance, Parameter.Key, Reading);
+                }
+                break;
+            }
+            case ModularParameterCategory::Integer:
+            {
+                int Reading = QueryModularInteger(Session.Instance, Parameter.Key);
+                if (ImGui::SliderInt(Caption.c_str(), &Reading,
+                        static_cast<int>(Parameter.Minimum), static_cast<int>(Parameter.Maximum)))
+                {
+                    AssignModularInteger(Session.Instance, Parameter.Key, Reading);
+                }
+                break;
+            }
+            case ModularParameterCategory::Boolean:
+            {
+                bool Reading = QueryModularBoolean(Session.Instance, Parameter.Key);
+                if (ImGui::Checkbox(Caption.c_str(), &Reading))
+                {
+                    AssignModularBoolean(Session.Instance, Parameter.Key, Reading);
+                }
+                break;
+            }
+            case ModularParameterCategory::Choice:
+            {
+                const int Reading = QueryModularChoice(Session.Instance, Parameter.Key);
+                std::string Current = (Reading >= 0 && static_cast<std::size_t>(Reading) < Parameter.Choices.size())
+                    ? std::string(Parameter.Choices[static_cast<std::size_t>(Reading)]) : std::string{};
+                if (ImGui::BeginCombo(Caption.c_str(), Current.c_str()))
+                {
+                    for (std::size_t Index = 0; Index < Parameter.Choices.size(); ++Index)
+                    {
+                        const bool Selected = static_cast<int>(Index) == Reading;
+                        if (ImGui::Selectable(std::string(Parameter.Choices[Index]).c_str(), Selected))
+                        {
+                            AssignModularChoice(Session.Instance, Parameter.Key, static_cast<int>(Index));
+                        }
+                        if (Selected) ImGui::SetItemDefaultFocus();
+                    }
+                    ImGui::EndCombo();
+                }
+                break;
+            }
+        }
+    }
+
+    if (!Descriptor.ColourChannels.empty())
+    {
+        ImGui::TextDisabled("Colour Channels");
+        for (const ModularColourChannelDescriptor& Channel : Descriptor.ColourChannels)
+        {
+            double Rgb[3] = { 0.0, 0.0, 0.0 };
+            ParseModularColourHex(QueryModularColour(Session.Instance, Channel.Key), Rgb);
+            float Colour[3] = { static_cast<float>(Rgb[0]), static_cast<float>(Rgb[1]), static_cast<float>(Rgb[2]) };
+            const std::string Caption = std::string(Channel.Label) + "###ModularColour_" + std::string(Channel.Key);
+            if (ImGui::ColorEdit3(Caption.c_str(), Colour, ImGuiColorEditFlags_NoInputs))
+            {
+                AssignModularColour(Session.Instance, Channel.Key,
+                    EncodeModularColourHex(Colour[0], Colour[1], Colour[2]));
+            }
+        }
+    }
+
+    ImGui::InputText("Path###ModularPropPath", Session.PathBuffer.data(), Session.PathBuffer.size(),
+        ImGuiInputTextFlags_EnterReturnsTrue);
+    Session.Instance.Name = Session.NameBuffer.data();
+    if (ImGui::Button("Build Prop", ImVec2(110.0f, 28.0f)))
+    {
+        std::string Failure = {};
+        SketcherDocument Document = ConstructModularPropDocument(Session.Instance, Failure);
+        if (!Failure.empty())
+        {
+            Session.Feedback = Failure;
+            Announce(State, "Modular prop refused: " + Failure);
+        }
+        else
+        {
+            const std::size_t BodyCount = Document.Summary.Bodies.size();
+            AdoptDocument(State, std::move(Document), true);
+            Session.Feedback = std::string("Built ") + std::string(Descriptor.Caption) + " · " +
+                std::to_string(BodyCount) + " bodies";
+            Announce(State, Session.Feedback);
+        }
+    }
+    ImGui::SameLine();
+    if (ImGui::Button("Save .solidarc", ImVec2(120.0f, 28.0f)))
+    {
+        std::string Diagnostic = {};
+        SketcherDocument Document = ConstructModularPropDocument(Session.Instance, Diagnostic);
+        if (!Diagnostic.empty())
+        {
+            Session.Feedback = Diagnostic;
+        }
+        else if (SaveModularPropDocument(Document, Session.Instance, Session.PathBuffer.data(), Diagnostic))
+        {
+            Session.Feedback = "Saved " + std::string(Session.PathBuffer.data());
+        }
+        else
+        {
+            Session.Feedback = Diagnostic;
+        }
+        Announce(State, Session.Feedback);
+    }
+    if (ImGui::Button("Load .solidarc", ImVec2(110.0f, 28.0f)))
+    {
+        ModularPropInstance Loaded = {};
+        std::string Diagnostic = {};
+        if (LoadModularPropInstanceFromSolidArc(Session.PathBuffer.data(), Loaded, Diagnostic))
+        {
+            Session.Instance             = Loaded;
+            Session.ActiveOrdinal        = Loaded.Ordinal;
+            Session.InstanceReadyCondition = true;
+            std::snprintf(Session.NameBuffer.data(), Session.NameBuffer.size(), "%s", Loaded.Name.c_str());
+            Session.Feedback = "Loaded " + Loaded.Name;
+        }
+        else
+        {
+            Session.Feedback = Diagnostic;
+        }
+        Announce(State, Session.Feedback);
+    }
+    if (!Session.Feedback.empty()) ImGui::TextWrapped("%s", Session.Feedback.c_str());
+}
+
 void DrawSketcherConstructPanel(SketcherWorkspaceStatus& State)
 {
     ImGui::TextDisabled("Construct Solids");
@@ -23364,6 +23552,7 @@ void DrawSketcherConstructPanel(SketcherWorkspaceStatus& State)
     {
         State.DrawingSheet.ActiveCondition = !State.DrawingSheet.ActiveCondition;
     }
+    DrawModularPropsSection(State);
 }
 
 void DrawSketcherDrawingSheetPanel(SketcherWorkspaceStatus& State)
