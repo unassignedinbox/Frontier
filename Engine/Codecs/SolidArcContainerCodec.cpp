@@ -102,6 +102,11 @@ void CollectDocumentGeometryInputs(
     OutRuntime = SolidArcRuntimeDocument{};
     OutRuntime.DocumentTitle    = Container.DocumentTitle;
     OutRuntime.StableIdentifier = Container.StableIdentifier;
+    {
+        std::ostringstream HeaderStream {};
+        HeaderStream << toml::formatter{ Container.TomlHeader };
+        OutRuntime.AuthoringTomlText = HeaderStream.str();
+    }
 
     if (const toml::table* Summary = Container.TomlHeader["SolidArcCompiledSummary"].as_table())
     {
@@ -187,7 +192,8 @@ bool SolidArcContainerEncoder::EncodeDocumentToBytes(
     std::span<const std::string>                               OptionalBodyKeys,
     std::vector<std::byte>&                                    OutContainerBytes,
     GeometrySpace::Parametric::SolidArcFieldAuditMetrics*      OutAuditMetrics,
-    std::string&                                               OutDiagnostic)
+    std::string&                                               OutDiagnostic,
+    const SolidArcContainerEncodeOptions&                      Options)
 {
     OutContainerBytes.clear();
     OutDiagnostic.clear();
@@ -265,6 +271,31 @@ bool SolidArcContainerEncoder::EncodeDocumentToBytes(
     SummarySection.insert("SignAgreementPercent",    static_cast<double>(Compiled.Audit.SignAgreementPercent));
     SummarySection.insert("CompileMilliseconds",     Compiled.Audit.CompileMilliseconds);
     Container.TomlHeader.insert_or_assign("SolidArcCompiledSummary", std::move(SummarySection));
+
+    // Optional modular component section: parameter readings + colour channels of a procedural prop,
+    // so the saved .solidarc rebuilds the same component at the same settings when reopened.
+    if (!Options.ModularComponentTomlText.empty())
+    {
+        toml::table ParsedModularToml {};
+        try
+        {
+            ParsedModularToml = toml::parse(Options.ModularComponentTomlText);
+        }
+        catch (const toml::parse_error& Err)
+        {
+            OutDiagnostic = std::string("Failed to parse modular component TOML: ") + std::string(Err.description());
+            return false;
+        }
+        if (const toml::table* ModularSection = ParsedModularToml["ModularComponent"].as_table())
+        {
+            Container.TomlHeader.insert_or_assign("ModularComponent", *ModularSection);
+        }
+        else
+        {
+            OutDiagnostic = "Modular component TOML holds no [ModularComponent] section";
+            return false;
+        }
+    }
 
     // Section 1: Embedded .GeometrySpace (triangles/quads/n-gons + UVs + creased normals + BVH4 + ClusterPyramid)
     if (!Compiled.GeometryDocument.Network.Faces.empty())
@@ -367,10 +398,11 @@ bool SolidArcContainerEncoder::EncodeDocumentToFile(
     const GeometrySpace::Parametric::SolidArcCompileSettings&  CompileSettings,
     std::span<const std::string>                               OptionalBodyKeys,
     GeometrySpace::Parametric::SolidArcFieldAuditMetrics*      OutAuditMetrics,
-    std::string&                                               OutDiagnostic)
+    std::string&                                               OutDiagnostic,
+    const SolidArcContainerEncodeOptions&                      Options)
 {
     std::vector<std::byte> ContainerBytes;
-    if (!EncodeDocumentToBytes(Document, CompileSettings, OptionalBodyKeys, ContainerBytes, OutAuditMetrics, OutDiagnostic))
+    if (!EncodeDocumentToBytes(Document, CompileSettings, OptionalBodyKeys, ContainerBytes, OutAuditMetrics, OutDiagnostic, Options))
     {
         return false;
     }
@@ -428,7 +460,8 @@ bool SolidArcContainerDecoder::DecodeFromBytes(
         return false;
     }
 
-    OutRuntimeDocument.DocumentTitle = Parsed.Title;
+    OutRuntimeDocument.DocumentTitle    = Parsed.Title;
+    OutRuntimeDocument.AuthoringTomlText = std::string(RawView);
     if (!Options.ReplayLegacyTomlWhenUnbaked || Parsed.Tree.Steps.empty())
     {
         return true;

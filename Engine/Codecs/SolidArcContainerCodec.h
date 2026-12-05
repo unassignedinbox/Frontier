@@ -47,6 +47,7 @@ struct SolidArcRuntimeDocument
     DistanceFieldSpace::CompiledSurfaceField           SurfaceField           {};    // [-] - Embedded .DistanceField ('BSDF') exact CAD B-rep SDF
     DistanceFieldSpace::LocalSignedDistanceVolume      BakedVolume            {};    // [-] - Embedded .DistanceField ('VSDF') ready fp16 volume
     GeometrySpace::Parametric::SolidArcFieldAuditMetrics AuditMetrics         {};    // [-] - Verified accuracy & compile metrics
+    std::string                                        AuthoringTomlText       {};    // [-] - Serialised Tier 1 TOML header (carries [ModularComponent] when present)
     bool                                               GeometryPresent        = false; // [-] - True when EmbeddedGeometrySpace was decoded
     bool                                               CurvesPresent          = false; // [-] - True when EmbeddedParametricCurves was decoded
     bool                                               SurfaceFieldPresent    = false; // [-] - True when CompiledSurfaceDistanceField was decoded
@@ -56,6 +57,14 @@ struct SolidArcRuntimeDocument
 struct SolidArcContainerDecodeOptions
 {
     bool ReplayLegacyTomlWhenUnbaked = true; // [-] - Replay parametric steps if opening an older text-only .solidarc without Tier 2 sections
+};
+
+// Optional Tier 1 header sections carried beside the authoring TOML. The modular component text is a
+// complete TOML document holding one [ModularComponent] table (prop identifier, parameter readings,
+// colour channels) written by SolidArcModularProps so a saved .solidarc stays fully parametric.
+struct SolidArcContainerEncodeOptions
+{
+    std::string ModularComponentTomlText = {}; // [-] - TOML text holding [ModularComponent]; empty: no section written
 };
 
 //------------------------------------------------------------------------------------------------------------------------
@@ -71,7 +80,8 @@ public:
         std::span<const std::string>                               OptionalBodyKeys,
         std::vector<std::byte>&                                    OutContainerBytes,
         GeometrySpace::Parametric::SolidArcFieldAuditMetrics*      OutAuditMetrics,
-        std::string&                                               OutDiagnostic);
+        std::string&                                               OutDiagnostic,
+        const SolidArcContainerEncodeOptions&                      Options = {});
 
     [[nodiscard]] static bool EncodeDocumentToFile(
         const Workspaces::Sketcher::SketcherDocument&              Document,
@@ -79,7 +89,8 @@ public:
         const GeometrySpace::Parametric::SolidArcCompileSettings&  CompileSettings,
         std::span<const std::string>                               OptionalBodyKeys,
         GeometrySpace::Parametric::SolidArcFieldAuditMetrics*      OutAuditMetrics,
-        std::string&                                               OutDiagnostic);
+        std::string&                                               OutDiagnostic,
+        const SolidArcContainerEncodeOptions&                      Options = {});
 };
 
 class SolidArcContainerDecoder
