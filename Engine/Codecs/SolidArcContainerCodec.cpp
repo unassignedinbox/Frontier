@@ -104,7 +104,7 @@ void CollectDocumentGeometryInputs(
     OutRuntime.StableIdentifier = Container.StableIdentifier;
     {
         std::ostringstream HeaderStream {};
-        HeaderStream << toml::formatter{ Container.TomlHeader };
+        HeaderStream << Container.TomlHeader;
         OutRuntime.AuthoringTomlText = HeaderStream.str();
     }
 
