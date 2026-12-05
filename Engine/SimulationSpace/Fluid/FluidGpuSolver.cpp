@@ -1272,6 +1272,27 @@ bool FluidVulkanGpuExecutor::Initialize(
     const std::filesystem::path& compiledShaderDirectory)
 {
     Teardown();
+    // Full-resolution storage has ten RGBA16F images. Reject oversized grids
+    // before allocating either GPU images or the headless mirror.
+    constexpr uint32_t MaxAxisCells = 256u;
+    constexpr uint64_t MaxVolumeCells = 128ull * 128ull * 128ull;
+    for (uint32_t cells : gridCells)
+    {
+        if (cells > MaxAxisCells) return false;
+    }
+    const uint64_t volumeCells = static_cast<uint64_t>(std::max(4u, gridCells[0])) *
+        std::max(4u, gridCells[1]) * std::max(4u, gridCells[2]);
+    if (volumeCells > MaxVolumeCells || !std::isfinite(cellSizeMeters) || cellSizeMeters <= 0.0f ||
+        cellSizeMeters > 10000.0f)
+    {
+        return false;
+    }
+    for (float centre : centreMeters)
+    {
+        // Leave headroom for whole-cell shifts and neighbour indexing.
+        if (!std::isfinite(centre) || std::abs(static_cast<double>(centre) /
+            std::max(0.01, static_cast<double>(cellSizeMeters))) > 1073741824.0) return false;
+    }
     GridCells_      = { std::max(4u, gridCells[0]), std::max(4u, gridCells[1]), std::max(4u, gridCells[2]) };
     SunGridCells_   = { std::max(2u, (GridCells_[0] + 1u) / 2u), std::max(2u, (GridCells_[1] + 1u) / 2u), std::max(2u, (GridCells_[2] + 1u) / 2u) };
     CellSizeMeters_ = std::max(0.01f, cellSizeMeters);
@@ -1432,7 +1453,20 @@ void FluidVulkanGpuExecutor::ExecuteStep(
                 const float PairReach = (s.Shape == ReleaseSourceShapeOrdinal::SpherePair)
                     ? std::sqrt(s.Orientation[0] * s.Orientation[0] + s.Orientation[1] * s.Orientation[1] + s.Orientation[2] * s.Orientation[2])
                     : 0.0f;
-                pinnedSources[pinnedCount++] = { s.PositionMeters, std::max(0.25f, s.RadiusMeters + PairReach) };
+                const float Reach = s.RadiusMeters + PairReach;
+                const double TileSize = static_cast<double>(CellSizeMeters_) * 16.0;
+                if (std::isfinite(Reach) && std::isfinite(s.PositionMeters[0]) &&
+                    std::isfinite(s.PositionMeters[1]) && std::isfinite(s.PositionMeters[2]) &&
+                    std::abs(static_cast<double>(s.PositionMeters[0]) / TileSize) < 1.0e9 &&
+                    std::abs(static_cast<double>(s.PositionMeters[1]) / TileSize) < 1.0e9 &&
+                    std::abs(static_cast<double>(s.PositionMeters[2]) / TileSize) < 1.0e9)
+                {
+                    // Bookkeeping is bounded independently of an authored source's radius.
+                    // The actual injection still uses the original source parameters.
+                    pinnedSources[pinnedCount++] = {
+                        s.PositionMeters, std::min(std::max(0.25f, Reach), CellSizeMeters_ * 32.0f)
+                    };
+                }
             }
         }
     }
@@ -1457,7 +1491,13 @@ void FluidVulkanGpuExecutor::ExecuteStep(
     if (IdleEarlyOutEnabled_ && ActiveFluidTimerSec_ <= 0.0f)
     {
         Telemetry_.IdleSkippedTicks += 1ull;
-        ResidentClearPending_ = (Telemetry_.CompletedTicks != 0u);
+        if (!ResidentClearPending_ && Telemetry_.CompletedTicks != 0u)
+        {
+            // Sparse bookkeeping must not retain sources after the rolling volume expires.
+            WorldTileBank_.ResetTiles();
+            Telemetry_.ResidentSparseTiles = 0u;
+            ResidentClearPending_ = true;
+        }
         PendingShiftCells_  = { 0, 0, 0 };
         PendingShiftActive_ = false;
         return;
@@ -1659,7 +1699,8 @@ bool FluidVulkanGpuExecutor::InitializeGpuResources(const std::filesystem::path&
     Telemetry_.VorticityPipelineReady  = (ProgCurl_ != UINT32_MAX && ProgVorticity_ != UINT32_MAX);
     Telemetry_.TracerDebrisReady       = (ProgTracerUpdate_ != UINT32_MAX && ProgDebrisUpdate_ != UINT32_MAX);
 
-    if (ProgInject_ == UINT32_MAX || ProgAdvect_ == UINT32_MAX || ProgGradient_ == UINT32_MAX)
+    if (ProgInject_ == UINT32_MAX || ProgAdvect_ == UINT32_MAX || ProgGradient_ == UINT32_MAX ||
+        ProgShift_ == UINT32_MAX)
     {
         ReleaseGpuResources();
         return false;
@@ -1704,7 +1745,11 @@ bool FluidVulkanGpuExecutor::InitializeGpuResources(const std::filesystem::path&
         1u, 1u, VK_FORMAT_R32G32B32A32_SINT,
         VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT, VK_IMAGE_ASPECT_COLOR_BIT);
 
-    if (ImgVelocity_[0].ImageHandle == VK_NULL_HANDLE || ImgState_[0].ImageHandle == VK_NULL_HANDLE ||
+    if (ImgVelocity_[0].ImageHandle == VK_NULL_HANDLE || ImgVelocity_[1].ImageHandle == VK_NULL_HANDLE ||
+        ImgState_[0].ImageHandle == VK_NULL_HANDLE || ImgState_[1].ImageHandle == VK_NULL_HANDLE ||
+        ImgPressure_[0].ImageHandle == VK_NULL_HANDLE || ImgPressure_[1].ImageHandle == VK_NULL_HANDLE ||
+        ImgCurl_.ImageHandle == VK_NULL_HANDLE || ImgDivergence_.ImageHandle == VK_NULL_HANDLE ||
+        ImgScratchA_.ImageHandle == VK_NULL_HANDLE || ImgScratchB_.ImageHandle == VK_NULL_HANDLE ||
         ImgSunLight_.ImageHandle == VK_NULL_HANDLE ||
         ImgDummy2DFloat_.ImageHandle == VK_NULL_HANDLE || ImgDummy2DInt_.ImageHandle == VK_NULL_HANDLE)
     {

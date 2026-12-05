@@ -1,7 +1,7 @@
 /*============================================================================================================================================
                                                    FLUIDVOLUMECOMPOSITECOMPUTE.SLANG
 ============================================================================================================================================*/
-// Full-resolution linear-HDR bilinear composite of half-res FluidVolumeMarchCompute over WorldDisplayView.
+// Full-resolution linear-HDR composite of half-res FluidVolumeMarchCompute over WorldDisplayView.
 // Mirrors VehicleHmiPrototype's exact InvAcesFilm -> linear composite -> AcesFilm pipeline (zero double-tonemap!),
 // plus tarmac volumetric sun cast shadows & warm orange tyre-fire floor bounce from pre-integrated ImgSunLight.
 
@@ -92,7 +92,13 @@ void CompositeFluidVolumeEntry(uint3 tid : SV_DispatchThreadID)
     int2   px        = int2(tid.xy);
     float2 uv        = (float2(px) + 0.5) / float2(fullW, fullH);
     float4 worldSrgb = gWorldDisplay.Load(int3(px, 0));
-    float4 plume     = gPlumeMarch.SampleLevel(gLinearClamp, uv, 0.0);
+    // Each half-resolution march is clipped to the nearest opaque surface in
+    // its own 2x2 block. Bilinear mixing can import unoccluded smoke from an
+    // adjacent background block onto a foreground object; keep that guarantee
+    // by using the matching block whenever world depth is available.
+    float4 plume = (uParams.DimsFrameGBuf.w != 0u)
+        ? gPlumeMarch.Load(int3(px / 2, 0))
+        : gPlumeMarch.SampleLevel(gLinearClamp, uv, 0.0);
 
     float3 inScatter     = max(plume.rgb, float3(0.0, 0.0, 0.0));
     float  transmittance = clamp(plume.a, 0.0, 1.0);

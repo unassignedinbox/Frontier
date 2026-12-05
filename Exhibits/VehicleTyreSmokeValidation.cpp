@@ -75,6 +75,17 @@ Frontier::SimulationSpace::PhysicsSpace::WheelCornerReading MakeCorner(
     return w;
 }
 
+void VerifyFluidAllocationLimits()
+{
+    using namespace Frontier::SimulationSpace::Fluid;
+    FluidVulkanGpuExecutor Executor {};
+    Check(!Executor.Initialize({ 257u, 4u, 4u }, 0.32f, {}), "Oversized axis is rejected before allocation");
+    Check(!Executor.Initialize({ 256u, 256u, 256u }, 0.32f, {}), "Oversized volume is rejected before allocation");
+    Check(!Executor.Initialize({ UINT32_MAX, UINT32_MAX, UINT32_MAX }, 0.32f, {}), "Voxel product cannot overflow");
+    Check(!Executor.Initialize({ 16u, 16u, 16u }, 0.0f, {}), "Invalid cell size is rejected");
+    Check(Executor.Initialize({ 16u, 16u, 16u }, 0.32f, {}), "Valid volume can initialize after rejection");
+}
+
 void VerifyChassisObstructionCpu()
 {
     using namespace Frontier::SimulationSpace::Fluid;
@@ -228,6 +239,17 @@ void VerifyChassisObstructionCpu()
     SleepingSolver.ExecuteStep(SleepingVolume, Settings, SleepSources, {}, {}, 1.0f / 30.0f);
     Check(std::all_of(SleepingVolume.State.Cells.begin(), SleepingVolume.State.Cells.end(), [](const auto& Cell) { return Cell[0] == 0.0f; }),
           "The first wake solve clears expired smoke before injecting new heat");
+    for (uint32_t Cycle = 0u; Cycle < 3u; ++Cycle)
+    {
+        SleepSources[0].Density = 8.0f;
+        SleepingSolver.ExecuteStep(SleepingVolume, Settings, SleepSources, {}, {}, 1.0f / 30.0f);
+        Check(std::any_of(SleepingVolume.State.Cells.begin(), SleepingVolume.State.Cells.end(),
+              [](const auto& Cell) { return Cell[0] > 0.001f; }), "Fresh smoke is injected after wake");
+        for (uint32_t Tick = 0u; Tick < 20u; ++Tick) SleepingSolver.ExecuteStep(SleepingVolume, Settings, {}, {}, {}, 0.05f);
+        Check(!SleepingSolver.InspectTelemetry().HasActiveFluid &&
+              SleepingSolver.InspectTelemetry().ResidentSparseTiles == 0u,
+              "Expired smoke releases bookkeeping on every sleep cycle");
+    }
 
     const std::array<FluidColliderSphere, 1> Spheres { FluidColliderSphere{ { 0.0f, 1.0f, 0.0f }, 0.5f } };
     const auto SphereVolume = Coordinates.BuildVolumeUniforms(Settings.Boundary, Spheres);
@@ -1132,6 +1154,7 @@ int main(int ArgumentCount, char** Arguments)
               "A new presentation ordinal restores the one-step solver budget");
     }
 
+    VerifyFluidAllocationLimits();
     VerifyChassisObstructionCpu();
 
     if (ArgumentCount > 1 && std::string_view(Arguments[1]) == "--gpu")

@@ -1593,7 +1593,9 @@ bool SimulationViewportOverlayPass::CompositeOntoGpuViewport(
     BuildVulkanViewProjection(request.Camera, aspect, viewProj, invViewProj, camForward, focalPixels, hF);
 
     const bool hasWorldSource = (request.WorldSourceView != VK_NULL_HANDLE && BlitPipe_.Pipeline != VK_NULL_HANDLE);
-    const bool drawFluid = request.DrawFluidVolume && FluidPipelineReady_ &&
+    // The raster fallback has no world depth attachment; do not draw it over
+    // an opaque world image where it would incorrectly cover foreground geometry.
+    const bool drawFluid = !hasWorldSource && request.DrawFluidVolume && FluidPipelineReady_ &&
                            request.RenderFeed.FluidVolume.GpuResident &&
                            request.RenderFeed.FluidVolume.StateViewHandle != 0ull &&
                            request.RenderFeed.FluidVolume.PressureViewHandle != 0ull;
@@ -1614,6 +1616,8 @@ bool SimulationViewportOverlayPass::CompositeOntoGpuViewport(
         !drawDeform &&
         !drawParticles &&
         request.WorldSourceView != VK_NULL_HANDLE &&
+        (request.WorldGBufPosMatView != VK_NULL_HANDLE ||
+         (request.WorldGBufPositionBuffer != VK_NULL_HANDLE && request.WorldGBufNormalBuffer != VK_NULL_HANDLE)) &&
         request.HasPerspectiveCamera &&
         request.RenderFeed.FluidVolume.GpuResident &&
         request.RenderFeed.FluidVolume.StateViewHandle != 0ull &&
