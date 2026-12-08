@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>D-Day 3D — Omaha Beach, 6 June 1944</title>
+<link rel="stylesheet" href="css/demo3d.css">
+</head>
+<body>
+<div id="scene"></div>
+
+<div id="err"></div>
+
+<header id="hud-top">
+  <div>
+    <h1>D-Day <span>3D</span> · Omaha Beach</h1>
+    <div id="phase">05:30 — Dawn bombardment</div>
+  </div>
+  <div id="clock">05:30</div>
+  <a id="back2d" href="index.html">← 2D tactical game</a>
+</header>
+
+<div id="labels"></div>
+
+<div id="caption">
+  <div id="captionText">Battleships and destroyers open fire on the Atlantic Wall strongpoints…</div>
+</div>
+
+<div id="hud-bottom">
+  <div class="panel" id="transport">
+    <button id="btnPlay" title="Play / pause (Space)">⏸</button>
+    <button class="spd on" data-s="1">1×</button>
+    <button class="spd" data-s="2">2×</button>
+    <button class="spd" data-s="4">4×</button>
+    <button id="btnReplay" title="Restart the demo">↺ Replay</button>
+    <span class="sep"></span>
+    <button id="btnLabels" class="on" title="Toggle place labels">🏷 Labels</button>
+    <button id="btnMines" title="Toggle mine markers">💣 Mines</button>
+  </div>
+
+  <div class="panel" id="cameras">
+    <span class="plabel">Camera</span>
+    <button data-cam="overview" class="on">Overview</button>
+    <button data-cam="beach">Beach</button>
+    <button data-cam="wn62">WN-62</button>
+    <button data-cam="draw">D-3 Draw</button>
+    <button data-cam="aerial">Aerial</button>
+    <button data-cam="cinematic" id="btnCine">🎬 Cinematic</button>
+  </div>
+
+  <div class="panel" id="strikes">
+    <span class="plabel">Strike</span>
+    <button data-tgt="WN-62" class="wnsel on">WN-62</button>
+    <button data-tgt="WN-66" class="wnsel">WN-66</button>
+    <button data-tgt="WN-70" class="wnsel">WN-70</button>
+    <button data-tgt="WN-74" class="wnsel">WN-74</button>
+    <span class="sep"></span>
+    <button id="stkP47">✈ P-47 Strafe</button>
+    <button id="stkTyphoon">🚀 Typhoon</button>
+    <button id="stkB26">💣 B-26 Bombs</button>
+    <button id="stkNaval">⚓ Naval</button>
+    <button id="stkPara">🪂 Paratroops</button>
+  </div>
+</div>
+
+<div id="hint">Drag to orbit · wheel to zoom · right-drag to pan · click the ground with a strike armed… or just press a strike button. Cinematic mode flies the whole morning for you.</div>
+
+<script src="js/level.js"></script>
+<script type="module" src="js/demo3d.js"></script>
+</body>
+</html>

@@ -15,6 +15,17 @@ A playable, real-time simulation of the D-Day landings at **Omaha Beach,
    four draws, villages, bocage, minefields, Rommel's asparagus fields,
    scripted landing waves and a German armoured counter-attack.
 
+## 3D Demo (`demo3d.html`)
+
+A cinematic Three.js reconstruction of the same battle — sculpted Omaha
+terrain, 3D bunkers/obstacles/mines, DD Shermans swimming ashore, landing
+craft, P-47/Typhoon/B-26/C-47 aircraft passes, paratroop and glider drops,
+and the German armoured counter-attack. Orbit freely, jump to camera
+presets (Beach, WN-62, D-3 Draw, Aerial), or press **🎬 Cinematic** and let
+it fly the whole morning. Strike buttons call in air/naval fire on a chosen
+strongpoint (or click any patch of ground to target it). Three.js r160 is
+vendored at `js/vendor/three.module.min.js` — no CDN needed.
+
 ## Play
 
 Open `index.html` through any static server, e.g.:
@@ -44,7 +55,8 @@ before 12:00.
 | `css/style.css` | Field-map UI styling |
 | `js/assets.js` | **Asset library** — 40 sprite painters + stats/balance data |
 | `js/level.js` | **Level data** — terrain bands, strongpoints, obstacles, mines, waves, timeline |
-| `js/game.js` | Simulation engine — movement, combat, suppression, aircraft passes, naval fire, objectives, rendering |
+| `js/game.js` | 2D simulation engine
+| `demo3d.html` + `js/demo3d.js` | **3D demo** — Three.js scene, vehicles/aircraft builders, timeline, cinematic camera — movement, combat, suppression, aircraft passes, naval fire, objectives, rendering |
 | `docs/RESEARCH.md` | Historical research & sources |
 | `docs/ASSET_LIBRARY.md` | Asset catalog & design conventions |
 
