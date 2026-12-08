@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>D-Day — Omaha Beach, 6 June 1944 | Operation Neptune Simulation</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>D-Day <span>·</span> Omaha Beach</h1>
+    <div id="clock">05:30</div>
+    <div id="phase">Pre-H-Hour bombardment — 6 June 1944</div>
+    <div class="hsp"></div>
+    <button id="btnPause" class="speedbtn" title="Pause (Space)">⏸</button>
+    <button id="btnSpeed1" class="speedbtn on" title="Normal speed">1×</button>
+    <button id="btnSpeed2" class="speedbtn" title="Fast">2×</button>
+    <button id="btnSpeed4" class="speedbtn" title="Very fast">4×</button>
+    <button id="btnMines" title="Reveal buried mines (sandbox view)">👁 Reveal Mines</button>
+    <button id="btnAssets">📚 Asset Library</button>
+    <button id="btnHelp">? Briefing</button>
+    <button id="btnRestart" title="Restart the landing">↺ Restart</button>
+  </header>
+
+  <div id="main">
+    <aside id="sidebar">
+      <section>
+        <h2>Air &amp; Naval Support</h2>
+        <div id="abilities"></div>
+        <p style="font-size:11px;color:var(--dim);line-height:1.4">Click an ability (or press 1–7), then click the target on the beach. Aircraft fly a pass over the marker.</p>
+      </section>
+      <section>
+        <h2>Objectives</h2>
+        <ul id="objectives"></ul>
+      </section>
+      <section>
+        <h2>The Beachhead</h2>
+        <div id="casualties"></div>
+      </section>
+      <section>
+        <h2>How to command</h2>
+        <p style="font-size:12px;color:var(--dim);line-height:1.6">
+          Drag to box-select troops &amp; tanks.<br>
+          <b>Right-click</b> beach to order a move.<br>
+          Drag with <b>middle mouse / WASD</b> to pan.<br>
+          Mouse-wheel zooms. Click minimap to jump.
+        </p>
+      </section>
+    </aside>
+
+    <div id="viewport">
+      <canvas id="game"></canvas>
+      <div id="hint">05:30 — Naval bombardment. Call air support, then hold for H-Hour 06:30.</div>
+      <div id="logbox"><h3>Radio Log</h3><div id="log"></div></div>
+      <div id="rightbox">
+        <div id="selcard"><span class="nm">No unit selected</span><div class="role">Drag a box around Allied troops, or click one.</div></div>
+        <canvas id="minimap" width="476" height="276"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ BRIEFING ============ -->
+<div class="overlay open" id="briefing">
+  <div class="panel">
+    <h2>Operation Neptune — <span>Omaha Beach, 06:30, 6 June 1944</span></h2>
+    <p class="sub">A playable simulation of the westernmost American landing. Research &amp; sources: <code>docs/RESEARCH.md</code> · Every vehicle, aircraft, bunker, obstacle and mine is catalogued in the in-game Asset Library (<code>js/assets.js</code>).</p>
+    <div class="cols">
+      <div>
+        <p>You command the Allied assault on <b>Omaha</b> — 8 km of beach held by the veteran German <b>352nd Infantry Division</b> in strongpoints <b>WN-62 to WN-74</b>, behind a belt of Belgian gates, mined posts, hedgehogs, tetrahedra, wire and minefields.</p>
+        <ul>
+          <li><b>Destroy WN-62, WN-66 &amp; WN-70</b> on the bluffs.</li>
+          <li><b>Seize 2 of the 4 draws</b> (Vierville, Les Moulins, Ruquet, Colleville) so armour can leave the beach.</li>
+          <li><b>Hold the bluff-top road</b> before the clock reaches 12:00 — then the beachhead is secure.</li>
+        </ul>
+        <p>Bunkers are concrete monsters: bombs and naval shells <i>suppress</i> them, but only AVRE Petards, close assault, or sustained fire destroy them. When the barrage lifts, their crews man the guns again.</p>
+      </div>
+      <div>
+        <ul>
+          <li><kbd>Drag</kbd> box-select · <kbd>Right-click</kbd> move order</li>
+          <li><kbd>1</kbd>–<kbd>7</kbd> air/naval abilities, then click target</li>
+          <li><kbd>WASD</kbd> / middle-drag pan · wheel zoom · <kbd>Space</kbd> pause</li>
+          <li><kbd>M</kbd> reveal mines (sandbox) · <kbd>L</kbd> asset library</li>
+        </ul>
+        <p><b>Historian's notes:</b> DD Shermans swim in at 05:36 — at Omaha most sank in the real seas, so some of yours may too. Crab flails &amp; AVREs served mostly on British beaches; here they are attached support. Panthers (08:05) and a Tiger (09:40) counter-attack later in the morning — stop them with Fireflies, rockets and naval fire.</p>
+      </div>
+    </div>
+    <div class="center"><button class="bigbtn" id="btnStart">▶ Begin the bombardment — 05:30</button></div>
+    <p class="memorial">In memory of the 4,500 Allied dead of D-Day, and the German and French civilians caught in the battle. This simulation is an interactive history lesson, not a game of the numbers: at Omaha alone, 2,400 Americans were casualties on 6 June 1944 — and they still came ashore.</p>
+  </div>
+</div>
+
+<!-- ============ ASSET LIBRARY ============ -->
+<div class="overlay" id="assetOverlay">
+  <div class="panel">
+    <h2>Asset Library <span>· 40 vehicles, aircraft, bunkers, obstacles &amp; mines</span></h2>
+    <p class="sub">Every sprite below is drawn procedurally by <code>js/assets.js</code> and carries the exact combat stats the simulation uses. Press <kbd>L</kbd> or the header button to open/close.</p>
+    <div id="assetGrid"></div>
+    <div class="center"><button class="bigbtn" id="btnCloseAssets">Close library</button></div>
+  </div>
+</div>
+
+<script src="js/assets.js"></script>
+<script src="js/level.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
