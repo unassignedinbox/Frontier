@@ -1,0 +1,31 @@
+{
+  "meta": { "name": "Frontier — D-Day Asset Library", "version": "1.0", "date": "1944-06-06", "sector": "Omaha Beach — Easy Red / Dog Red" },
+  "allied_tanks": [
+    { "id": "ALL_SHERMAN", "name": "M4 Sherman", "sprite": "sherman.svg", "hp": 100, "speed": 55, "gunDamage": 22, "range": 260, "cooldown": 1.4, "role": "Workhorse medium tank", "history": "75mm M3 gun. The standard Allied tank of D-Day." },
+    { "id": "ALL_SHERMAN_DD", "name": "Sherman DD (Duplex Drive)", "sprite": "sherman_dd.svg", "hp": 90, "speed": 48, "swimSpeed": 38, "gunDamage": 20, "range": 250, "cooldown": 1.5, "role": "Amphibious swimming tank", "history": "Canvas flotation screen + propellers. 27 of 29 Omaha DDs sank when launched 3 miles out in 6ft waves." },
+    { "id": "ALL_SHERMAN_CRAB", "name": "Sherman Crab (Flail)", "sprite": "sherman_crab.svg", "hp": 110, "speed": 34, "gunDamage": 16, "range": 240, "cooldown": 1.6, "role": "Mine-clearing flail tank", "history": "Spinning cylinder of weighted chains detonates Tellermines ahead of the tank." },
+    { "id": "ALL_SHERMAN_RHINO", "name": "Sherman Rhino (Bulldozer)", "sprite": "sherman_rhino.svg", "hp": 120, "speed": 42, "gunDamage": 18, "range": 240, "cooldown": 1.5, "role": "Obstacle-crushing tank", "history": "Hedgehog prongs / dozer blade crush Czech hedgehogs and Belgian Gates." },
+    { "id": "ALL_CROCODILE", "name": "Churchill Crocodile", "sprite": "crocodile.svg", "hp": 130, "speed": 36, "gunDamage": 40, "range": 150, "cooldown": 0.9, "role": "Flamethrower tank", "history": "Churchill with flame projector + fuel trailer. Devastating vs bunkers and nests." }
+  ],
+  "allied_aircraft": [
+    { "id": "AIR_P47", "name": "P-47 Thunderbolt", "sprite": "p47.svg", "attack": "Strafe (8x .50cal line)", "damage": 8, "cooldown": 18, "role": "Close air support", "history": "The Jug. Radial engine shrugged off ground fire. Best vs soft targets." },
+    { "id": "AIR_SPITFIRE", "name": "Spitfire Mk IX", "sprite": "spitfire.svg", "attack": "Rocket/cannon (4 rockets)", "damage": 30, "cooldown": 12, "role": "Fast precision strike", "history": "55 Spitfire squadrons flew over Normandy 5-7 June. Fast, precise, fragile." },
+    { "id": "AIR_TYPHOON", "name": "Hawker Typhoon", "sprite": "typhoon.svg", "attack": "Rocket salvo (8 rockets)", "damage": 26, "cooldown": 22, "role": "Tank-busting", "history": "The Tiffie. 4x 20mm + 8x 60lb rockets. Bonus vs AT guns and bunkers." },
+    { "id": "AIR_B17", "name": "B-17 Flying Fortress", "sprite": "b17.svg", "attack": "Carpet bomb (12 bombs, spread)", "damage": 45, "cooldown": 45, "role": "Heavy bombing", "history": "659 B-17s in the first D-Day wave. Huge AoE, inaccurate — mind friendly fire." }
+  ],
+  "german_defences": [
+    { "id": "GER_WN_BUNKER", "name": "WN Bunker (Regelbau 612/669)", "sprite": "wn_bunker.svg", "hp": 320, "gunDamage": 26, "range": 340, "cooldown": 2.2, "role": "Objective strongpoint", "history": "Steel-reinforced concrete casemate with 75mm gun. Walls up to 13ft thick at Omaha." },
+    { "id": "GER_MG_NEST", "name": "MG Nest / Tobruk Pit", "sprite": "mg_nest.svg", "hp": 90, "gunDamage": 6, "range": 220, "cooldown": 0.5, "role": "Machine-gun position", "history": "Circular concrete pit for MG/mortar/turret. Hundreds on the bluff slopes." },
+    { "id": "GER_PAK40", "name": "Pak 40 AT Gun", "sprite": "pak40.svg", "hp": 110, "gunDamage": 34, "range": 380, "cooldown": 2.6, "role": "Anti-tank gun", "history": "75mm anti-tank gun. Priority target for Typhoon rockets." },
+    { "id": "GER_FLAK88", "name": "Flak 88", "sprite": "flak88.svg", "hp": 140, "gunDamage": 18, "range": 360, "cooldown": 1.8, "role": "Anti-air + anti-tank", "history": "88mm flak could shoot down aircraft and tanks. Kill it before calling strikes." },
+    { "id": "GER_MORTAR", "name": "Mortar / Artillery", "sprite": "mortar.svg", "hp": 80, "gunDamage": 20, "range": 999, "cooldown": 4.0, "role": "Indirect fire", "history": "60+ light artillery pieces at Omaha, preregistered on the beach and shelf." }
+  ],
+  "obstacles": [
+    { "id": "OBS_TELLERMINE", "name": "Tellermine 42", "sprite": "tellermine.svg", "damage": 55, "triggerRadius": 26, "role": "Hidden anti-tank mine", "history": "20lb mine, 11lb explosive, triggers at ~330lb. Blows tracks off a tank." },
+    { "id": "OBS_HEDGEHOG", "name": "Czech Hedgehog", "sprite": "hedgehog.svg", "hp": 40, "role": "Anti-tank obstacle", "history": "Three steel beams welded into a caltrop. Impales landing craft; no vehicle can cross." },
+    { "id": "OBS_BELGIAN_GATE", "name": "Belgian Gate (Element C)", "sprite": "belgian_gate.svg", "hp": 90, "role": "Steel barrier", "history": "3m x 2m steel grill on rollers. Also placed across draw exits." },
+    { "id": "OBS_MINED_STAKE", "name": "Mined Stake / Log Ramp", "sprite": "stake.svg", "hp": 30, "role": "Shallow-water mine trap", "history": "Angled logs capped with Teller mines to rip landing craft hulls." },
+    { "id": "OBS_WIRE", "name": "Concertina Wire", "sprite": "wire.svg", "hp": 20, "role": "Slowing obstacle", "history": "Loose concertina wire — harder to cross than taut wire. Cleared by flails." },
+    { "id": "OBS_AT_DITCH", "name": "Anti-tank Ditch + Wall", "sprite": "ditch.svg", "hp": 999, "role": "Draw blocker", "history": "2m deep ditch + 2.7m concrete wall at draws (e.g. WN-66, Les Moulins)." }
+  ]
+}

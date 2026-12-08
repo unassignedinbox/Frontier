@@ -1,0 +1,38 @@
+{
+  "name": "Omaha — Easy Red",
+  "date": "1944-06-06",
+  "hHour": "06:30",
+  "deadline": "12:00",
+  "world": { "w": 2600, "h": 1600 },
+  "bands": {
+    "sea": [1250, 1600],
+    "surf": [1050, 1250],
+    "sand": [750, 1050],
+    "shelf": [550, 750],
+    "bluffs": [350, 550],
+    "inland": [0, 350]
+  },
+  "draws": [
+    { "id": "D-1", "x": 350, "w": 140, "wn": "WN-62" },
+    { "id": "D-3", "x": 850, "w": 150, "wn": "WN-64" },
+    { "id": "E-1", "x": 1300, "w": 150, "wn": "WN-66" },
+    { "id": "E-3", "x": 1750, "w": 150, "wn": "WN-68" },
+    { "id": "F-1", "x": 2200, "w": 140, "wn": "WN-70" }
+  ],
+  "objectives": [
+    "Destroy all 5 WN bunkers",
+    "Get at least 2 tanks inland through the draws",
+    "Beat the 12:00 deadline"
+  ],
+  "starting_tanks": [
+    { "type": "ALL_SHERMAN_DD", "x": 900, "y": 1380 },
+    { "type": "ALL_SHERMAN_DD", "x": 1050, "y": 1400 },
+    { "type": "ALL_SHERMAN_CRAB", "x": 1250, "y": 1150 },
+    { "type": "ALL_SHERMAN_RHINO", "x": 1400, "y": 1150 },
+    { "type": "ALL_SHERMAN", "x": 1550, "y": 1150 },
+    { "type": "ALL_CROCODILE", "x": 1700, "y": 1150 }
+  ],
+  "reinforcements": [
+    { "type": "ALL_SHERMAN", "at": "LCT", "count": 2 }
+  ]
+}
