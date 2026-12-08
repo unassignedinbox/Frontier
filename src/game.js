@@ -256,6 +256,10 @@ export class Game {
 
   // ------------------------------------------------------------------ fire
   _onFire(src, target, kind) {
+    // the sim can resolve hundreds of rounds a second; draw a representative sample
+    this._fxBudget = (this._fxBudget ?? 0);
+    if (this._fxBudget >= 26) return;
+    this._fxBudget++;
     const from = new THREE.Vector3(src.x, (src.y ?? heightAt(src.x, src.z)) + (src.kind === 'squad' ? 1.2 : 1.5), src.z);
     const to = new THREE.Vector3(target.x, (target.y ?? heightAt(target.x, target.z)) + (target.kind === 'squad' ? 0.9 : 1.1), target.z);
     if (kind === 'mg' || kind === 'at' || kind === 'tank' || kind === 'auto') {
@@ -282,6 +286,7 @@ export class Game {
   effectsHit(kind) { return kind === 'mg' ? 4 : 8; }
 
   _onBlast(src, target, weapon) {
+    if ((this._blastBudget = (this._blastBudget ?? 0) + 1) > 8) return;
     const p = new THREE.Vector3(target.x, (target.y ?? heightAt(target.x, target.z)) + 0.4, target.z);
     this.effects.explosion(p, { size: weapon.kind === 'artillery' ? 1.6 : 0.9 });
     const d = this.rig.target.distanceTo(p);
@@ -591,6 +596,10 @@ export class Game {
       this.rig.orbitIdle(dt);
     } else {
       this.clock.update(dt);
+      // per-frame budget for the effects layer: the sim resolves every round,
+      // the renderer draws a representative sample of them
+      this._fxBudget = 0;
+      this._blastBudget = 0;
       this.battle.update(dt, this.speed);
       this.view.sync(this.battle, dt);
       this.view.updateAircraft(dt);

@@ -13,6 +13,27 @@ export class BattleAudio {
     this.noiseBuffer = null;
     this.activeLoops = new Set();
     this.volumes = { master: 0.7, weapons: 0.8, ambient: 0.6 };
+    // A busy beach fires hundreds of rounds a second. Without a voice budget the
+    // WebAudio graph is the first thing to die, so each weapon class gets a
+    // minimum interval between audible reports, and at most N voices at once.
+    this._lastVoice = new Map();
+    this._voices = 0;
+    this._maxVoices = 22;
+    this.cadence = { rifle: 0.045, mg: 0.075, cannon: 0.3, explosion: 0.12, artillery: 0.16 };
+  }
+
+  /** True when this weapon class may make a sound right now. */
+  _may(kind) {
+    if (!this.ctx || this.muted) return false;
+    if (this._voices >= this._maxVoices) return false;
+    const now = this.ctx.currentTime;
+    const last = this._lastVoice.get(kind) ?? -1;
+    if (now - last < (this.cadence[kind] ?? 0.05)) return false;
+    this._lastVoice.set(kind, now);
+    this._voices++;
+    // voices are short; release the slot on the next tick
+    window.setTimeout(() => { this._voices = Math.max(0, this._voices - 1); }, 260);
+    return true;
   }
 
   async init() {
@@ -129,12 +150,14 @@ export class BattleAudio {
 
   // ---------------------------------------------------------------- weapons
   rifle(pan = 0, dist = 1) {
+    if (!this._may('rifle')) return;
     const k = 1 / (1 + dist * 0.0018);
     this._burst({ dur: 0.1, freq: 1700 * k + 300, q: 0.9, gain: 0.28 * k, pan });
     this._burst({ dur: 0.22, freq: 240, gain: 0.14 * k, delay: 0.004, pan });
   }
 
   machineGun(pan = 0, dist = 1) {
+    if (!this._may('mg')) return;
     const k = 1 / (1 + dist * 0.0018);
     for (let i = 0; i < 6; i++) {
       this._burst({ dur: 0.06, freq: 1300 * k + 400, gain: 0.2 * k, delay: i * 0.058, pan: pan + (Math.random() - 0.5) * 0.1 });
@@ -142,6 +165,7 @@ export class BattleAudio {
   }
 
   crabMG42(pan = 0, dist = 1) {
+    if (!this._may('mg')) return;
     const k = 1 / (1 + dist * 0.0012);
     for (let i = 0; i < 14; i++) {
       this._burst({ dur: 0.035, freq: 2100 * k + 500, q: 2.4, gain: 0.16 * k, delay: i * 0.029, pan, type: 'bandpass' });
@@ -149,12 +173,14 @@ export class BattleAudio {
   }
 
   cannon(pan = 0, dist = 1) {
+    if (!this._may('cannon')) return;
     const k = 1 / (1 + dist * 0.0014);
     this._burst({ dur: 0.7, freq: 180, gain: 0.55 * k, pan });
     this._burst({ dur: 0.3, freq: 900, gain: 0.28 * k, delay: 0.01, pan });
   }
 
   artillery(pan = 0, dist = 1) {
+    if (!this._may('artillery')) return;
     const k = 1 / (1 + dist * 0.0007);
     this._burst({ dur: 1.4, freq: 90, q: 0.7, gain: 0.75 * k, pan });
     this._burst({ dur: 0.9, freq: 400, gain: 0.3 * k, delay: 0.02, pan });
@@ -162,6 +188,7 @@ export class BattleAudio {
   }
 
   explosion(pan = 0, dist = 1, size = 1) {
+    if (!this._may('explosion')) return;
     const k = size / (1 + dist * 0.0011);
     this._burst({ dur: 1.1 * size, freq: 120, q: 0.6, gain: 0.6 * k, pan });
     this._burst({ dur: 0.5 * size, freq: 700, gain: 0.25 * k, delay: 0.01, pan });
