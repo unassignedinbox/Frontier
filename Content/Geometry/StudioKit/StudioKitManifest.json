@@ -1,0 +1,2053 @@
+{
+  "Kit": "Frontier Studio Kit",
+  "Units": "metres",
+  "UpAxis": "Z",
+  "Generator": "Automation/StudioKit/BuildStudioKit.py",
+  "Finishes": {
+    "CameraShell": {
+      "Matcap": "GunmetalAnodized",
+      "BaseColour": [
+        0.15,
+        0.155,
+        0.166
+      ],
+      "Metallic": 1.0,
+      "Roughness": 0.46
+    },
+    "AnodizedBlack": {
+      "Matcap": "GunmetalAnodized",
+      "BaseColour": [
+        0.082,
+        0.085,
+        0.092
+      ],
+      "Metallic": 1.0,
+      "Roughness": 0.38
+    },
+    "SatinAluminium": {
+      "Matcap": "SatinAluminium",
+      "BaseColour": [
+        0.79,
+        0.805,
+        0.84
+      ],
+      "Metallic": 1.0,
+      "Roughness": 0.34
+    },
+    "BrushedSteel": {
+      "Matcap": "BrushedSteel",
+      "BaseColour": [
+        0.66,
+        0.672,
+        0.7
+      ],
+      "Metallic": 1.0,
+      "Roughness": 0.26
+    },
+    "PolishedChrome": {
+      "Matcap": "ClassAChrome",
+      "BaseColour": [
+        0.952,
+        0.958,
+        0.972
+      ],
+      "Metallic": 1.0,
+      "Roughness": 0.055
+    },
+    "TurnedBrass": {
+      "Matcap": "TurnedBrass",
+      "BaseColour": [
+        0.862,
+        0.682,
+        0.336
+      ],
+      "Metallic": 1.0,
+      "Roughness": 0.3
+    },
+    "CarbonFibre": {
+      "Matcap": "CarbonFibre",
+      "BaseColour": [
+        0.062,
+        0.064,
+        0.07
+      ],
+      "Metallic": 0.25,
+      "Roughness": 0.33
+    },
+    "MattPlastic": {
+      "Matcap": "GlossBlackPlastic",
+      "BaseColour": [
+        0.044,
+        0.045,
+        0.05
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.47
+    },
+    "GripRubber": {
+      "Matcap": "VulcanRubber",
+      "BaseColour": [
+        0.052,
+        0.052,
+        0.056
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.86
+    },
+    "LensGlass": {
+      "Matcap": "ClassAChrome",
+      "BaseColour": [
+        0.021,
+        0.038,
+        0.062
+      ],
+      "Metallic": 0.2,
+      "Roughness": 0.045
+    },
+    "FresnelGlass": {
+      "Matcap": "Ceramic",
+      "BaseColour": [
+        0.88,
+        0.905,
+        0.93
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.12,
+      "Opacity": 0.42,
+      "DoubleSided": true,
+      "Emissive": [
+        0.24,
+        0.222,
+        0.188
+      ]
+    },
+    "LampEmissive": {
+      "Matcap": "Ceramic",
+      "BaseColour": [
+        0.98,
+        0.962,
+        0.92
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.28,
+      "Emissive": [
+        1.0,
+        0.934,
+        0.796
+      ]
+    },
+    "DiffusionCloth": {
+      "Matcap": "RipstopNylon",
+      "BaseColour": [
+        0.918,
+        0.926,
+        0.94
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.92,
+      "DoubleSided": true,
+      "Emissive": [
+        0.12,
+        0.114,
+        0.1
+      ]
+    },
+    "SilverFabric": {
+      "Matcap": "WovenFabric",
+      "BaseColour": [
+        0.735,
+        0.748,
+        0.775
+      ],
+      "Metallic": 0.62,
+      "Roughness": 0.44,
+      "DoubleSided": true
+    },
+    "BlackFabric": {
+      "Matcap": "VelvetSuede",
+      "BaseColour": [
+        0.034,
+        0.034,
+        0.038
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.95,
+      "DoubleSided": true
+    },
+    "Plywood": {
+      "Matcap": "CadClay",
+      "BaseColour": [
+        0.576,
+        0.42,
+        0.238
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.72
+    },
+    "SignalRed": {
+      "Matcap": "RedPlastic",
+      "BaseColour": [
+        0.62,
+        0.062,
+        0.048
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.34
+    },
+    "AnodizedBlue": {
+      "Matcap": "SteelBlue",
+      "BaseColour": [
+        0.086,
+        0.228,
+        0.42
+      ],
+      "Metallic": 1.0,
+      "Roughness": 0.3
+    },
+    "MachinedAlloy": {
+      "Matcap": "CncAluminium",
+      "BaseColour": [
+        0.47,
+        0.482,
+        0.512
+      ],
+      "Metallic": 1.0,
+      "Roughness": 0.38
+    },
+    "ScreenPanel": {
+      "Matcap": "GlossBlackPlastic",
+      "BaseColour": [
+        0.058,
+        0.07,
+        0.09
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.09,
+      "Emissive": [
+        0.085,
+        0.12,
+        0.165
+      ]
+    },
+    "TrussAluminium": {
+      "Matcap": "CncAluminium",
+      "BaseColour": [
+        0.7,
+        0.712,
+        0.735
+      ],
+      "Metallic": 1.0,
+      "Roughness": 0.4
+    },
+    "CableJacket": {
+      "Matcap": "VulcanRubber",
+      "BaseColour": [
+        0.038,
+        0.038,
+        0.042
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.78
+    },
+    "LampCeramic": {
+      "Matcap": "Ceramic",
+      "BaseColour": [
+        0.902,
+        0.886,
+        0.848
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.52
+    },
+    "PowderCoatBlack": {
+      "Matcap": "SatinPlastic",
+      "BaseColour": [
+        0.055,
+        0.056,
+        0.06
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.68
+    },
+    "PowderCoatWhite": {
+      "Matcap": "Ceramic",
+      "BaseColour": [
+        0.902,
+        0.906,
+        0.912
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.64
+    },
+    "PowderCoatGrey": {
+      "Matcap": "SatinPlastic",
+      "BaseColour": [
+        0.368,
+        0.376,
+        0.39
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.66
+    },
+    "CobaltBlue": {
+      "Matcap": "BluePaint",
+      "BaseColour": [
+        0.098,
+        0.158,
+        0.572
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.58
+    },
+    "CobaltWebbing": {
+      "Matcap": "WovenFabric",
+      "BaseColour": [
+        0.118,
+        0.192,
+        0.65
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.86
+    },
+    "GalvanisedSteel": {
+      "Matcap": "BrushedSteel",
+      "BaseColour": [
+        0.6,
+        0.616,
+        0.64
+      ],
+      "Metallic": 1.0,
+      "Roughness": 0.54
+    },
+    "MillScaleSteel": {
+      "Matcap": "Gunmetal",
+      "BaseColour": [
+        0.188,
+        0.198,
+        0.216
+      ],
+      "Metallic": 0.88,
+      "Roughness": 0.56
+    },
+    "ArchitecturalBronze": {
+      "Matcap": "TurnedBrass",
+      "BaseColour": [
+        0.295,
+        0.214,
+        0.148
+      ],
+      "Metallic": 0.86,
+      "Roughness": 0.38
+    },
+    "FanWalnut": {
+      "Matcap": "CadClay",
+      "BaseColour": [
+        0.43,
+        0.252,
+        0.116
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.48
+    },
+    "WalnutTimber": {
+      "Matcap": "CadClay",
+      "BaseColour": [
+        0.32,
+        0.195,
+        0.114
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.64
+    },
+    "CreamEnamel": {
+      "Matcap": "Ceramic",
+      "BaseColour": [
+        0.948,
+        0.868,
+        0.752
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.3,
+      "Emissive": [
+        0.34,
+        0.26,
+        0.17
+      ]
+    },
+    "OpalDiffuser": {
+      "Matcap": "Ceramic",
+      "BaseColour": [
+        0.958,
+        0.952,
+        0.936
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.38,
+      "Emissive": [
+        0.96,
+        0.904,
+        0.79
+      ]
+    },
+    "AmberDiffuser": {
+      "Matcap": "Ceramic",
+      "BaseColour": [
+        0.99,
+        0.78,
+        0.42
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.24,
+      "Emissive": [
+        1.0,
+        0.58,
+        0.12
+      ]
+    },
+    "CoolDaylightDiffuser": {
+      "Matcap": "Ceramic",
+      "BaseColour": [
+        0.955,
+        0.975,
+        1.0
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.22,
+      "Emissive": [
+        0.86,
+        0.93,
+        1.0
+      ]
+    },
+    "CobPhosphor": {
+      "Matcap": "Ceramic",
+      "BaseColour": [
+        1.0,
+        0.82,
+        0.24
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.24,
+      "Emissive": [
+        1.0,
+        0.78,
+        0.18
+      ]
+    },
+    "PrismaticWing": {
+      "Matcap": "Ceramic",
+      "BaseColour": [
+        0.92,
+        0.958,
+        1.0
+      ],
+      "Metallic": 0.05,
+      "Roughness": 0.16,
+      "Opacity": 0.84,
+      "DoubleSided": true,
+      "Emissive": [
+        0.74,
+        0.84,
+        0.98
+      ]
+    },
+    "SignalRedLight": {
+      "Matcap": "Ceramic",
+      "BaseColour": [
+        1.0,
+        0.035,
+        0.025
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.25,
+      "Emissive": [
+        1.0,
+        0.01,
+        0.01
+      ]
+    },
+    "TrafficOrange": {
+      "Matcap": "RedPlastic",
+      "BaseColour": [
+        0.945,
+        0.268,
+        0.047
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.3
+    },
+    "FluoroLime": {
+      "Matcap": "SatinPlastic",
+      "BaseColour": [
+        0.545,
+        0.88,
+        0.09
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.4
+    },
+    "ConeRubber": {
+      "Matcap": "VulcanRubber",
+      "BaseColour": [
+        0.048,
+        0.048,
+        0.052
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.92
+    },
+    "ReflectiveTape": {
+      "Matcap": "Ceramic",
+      "BaseColour": [
+        0.905,
+        0.912,
+        0.918
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.52
+    },
+    "SignFace": {
+      "Matcap": "Ceramic",
+      "BaseColour": [
+        0.918,
+        0.922,
+        0.93
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.4
+    },
+    "ContainerIvory": {
+      "Matcap": "Ceramic",
+      "BaseColour": [
+        0.8,
+        0.79,
+        0.74
+      ],
+      "Metallic": 0.22,
+      "Roughness": 0.58
+    },
+    "ContainerSlate": {
+      "Matcap": "Gunmetal",
+      "BaseColour": [
+        0.17,
+        0.19,
+        0.2
+      ],
+      "Metallic": 0.35,
+      "Roughness": 0.58
+    },
+    "ContainerGlazing": {
+      "Matcap": "GlossBlackPlastic",
+      "BaseColour": [
+        0.09,
+        0.17,
+        0.2
+      ],
+      "Metallic": 0.15,
+      "Roughness": 0.15
+    },
+    "ContainerBlue": {
+      "Matcap": "BluePaint",
+      "BaseColour": [
+        0.055,
+        0.232,
+        0.418
+      ],
+      "Metallic": 0.25,
+      "Roughness": 0.6
+    },
+    "ContainerOxide": {
+      "Matcap": "RedPlastic",
+      "BaseColour": [
+        0.432,
+        0.148,
+        0.098
+      ],
+      "Metallic": 0.25,
+      "Roughness": 0.66
+    },
+    "ContainerGreen": {
+      "Matcap": "SatinPlastic",
+      "BaseColour": [
+        0.118,
+        0.268,
+        0.182
+      ],
+      "Metallic": 0.25,
+      "Roughness": 0.64
+    },
+    "ReeferSkin": {
+      "Matcap": "SatinAluminium",
+      "BaseColour": [
+        0.8,
+        0.812,
+        0.828
+      ],
+      "Metallic": 0.55,
+      "Roughness": 0.42
+    },
+    "WeatheredSteel": {
+      "Matcap": "Gunmetal",
+      "BaseColour": [
+        0.228,
+        0.216,
+        0.202
+      ],
+      "Metallic": 0.9,
+      "Roughness": 0.74
+    },
+    "RobotWhite": {
+      "Matcap": "Ceramic",
+      "BaseColour": [
+        0.872,
+        0.878,
+        0.886
+      ],
+      "Metallic": 0.1,
+      "Roughness": 0.42
+    },
+    "RobotYellow": {
+      "Matcap": "SatinPlastic",
+      "BaseColour": [
+        0.902,
+        0.648,
+        0.07
+      ],
+      "Metallic": 0.05,
+      "Roughness": 0.46
+    },
+    "RobotOrange": {
+      "Matcap": "SatinPlastic",
+      "BaseColour": [
+        0.88,
+        0.322,
+        0.055
+      ],
+      "Metallic": 0.05,
+      "Roughness": 0.46
+    },
+    "RobotGraphite": {
+      "Matcap": "GunmetalAnodized",
+      "BaseColour": [
+        0.112,
+        0.116,
+        0.124
+      ],
+      "Metallic": 0.8,
+      "Roughness": 0.44
+    },
+    "JointSeal": {
+      "Matcap": "VulcanRubber",
+      "BaseColour": [
+        0.072,
+        0.074,
+        0.08
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.88
+    },
+    "DressPack": {
+      "Matcap": "Rubber",
+      "BaseColour": [
+        0.102,
+        0.104,
+        0.112
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.8
+    },
+    "CopperElectrode": {
+      "Matcap": "Copper",
+      "BaseColour": [
+        0.722,
+        0.398,
+        0.212
+      ],
+      "Metallic": 1.0,
+      "Roughness": 0.28
+    },
+    "WashBristle": {
+      "Matcap": "RipstopNylon",
+      "BaseColour": [
+        0.238,
+        0.482,
+        0.742
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.94,
+      "DoubleSided": true
+    },
+    "HazardStripe": {
+      "Matcap": "SatinPlastic",
+      "BaseColour": [
+        0.082,
+        0.084,
+        0.09
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.58
+    },
+    "SensorGlass": {
+      "Matcap": "ClassAChrome",
+      "BaseColour": [
+        0.028,
+        0.046,
+        0.072
+      ],
+      "Metallic": 0.3,
+      "Roughness": 0.06
+    },
+    "CraneYellow": {
+      "Matcap": "SatinPlastic",
+      "BaseColour": [
+        0.936,
+        0.688,
+        0.062
+      ],
+      "Metallic": 0.05,
+      "Roughness": 0.52
+    },
+    "CraneOrange": {
+      "Matcap": "SatinPlastic",
+      "BaseColour": [
+        0.856,
+        0.386,
+        0.074
+      ],
+      "Metallic": 0.05,
+      "Roughness": 0.52
+    },
+    "WireRope": {
+      "Matcap": "Gunmetal",
+      "BaseColour": [
+        0.252,
+        0.258,
+        0.272
+      ],
+      "Metallic": 0.85,
+      "Roughness": 0.58
+    },
+    "ForgedSteel": {
+      "Matcap": "BrushedSteel",
+      "BaseColour": [
+        0.486,
+        0.494,
+        0.508
+      ],
+      "Metallic": 0.95,
+      "Roughness": 0.38
+    },
+    "WarningAmber": {
+      "Matcap": "Ceramic",
+      "BaseColour": [
+        0.952,
+        0.616,
+        0.118
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.28,
+      "Emissive": [
+        0.88,
+        0.46,
+        0.055
+      ]
+    },
+    "StatusLamp": {
+      "Matcap": "Ceramic",
+      "BaseColour": [
+        0.18,
+        0.88,
+        0.42
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.3,
+      "Emissive": [
+        0.12,
+        0.76,
+        0.32
+      ]
+    },
+    "PortalCyan": {
+      "Matcap": "Ceramic",
+      "BaseColour": [
+        0.32,
+        0.83,
+        0.93
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.3,
+      "Emissive": [
+        0.14,
+        0.72,
+        0.84
+      ]
+    },
+    "SeaBlueGloss": {
+      "Matcap": "BluePaint",
+      "BaseColour": [
+        0.052,
+        0.094,
+        0.166
+      ],
+      "Metallic": 0.1,
+      "Roughness": 0.34
+    },
+    "IntermediateBlue": {
+      "Matcap": "BluePaint",
+      "BaseColour": [
+        0.258,
+        0.356,
+        0.472
+      ],
+      "Metallic": 0.05,
+      "Roughness": 0.52
+    },
+    "InsigniaWhite": {
+      "Matcap": "Ceramic",
+      "BaseColour": [
+        0.858,
+        0.868,
+        0.872
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.52
+    },
+    "OliveDrab": {
+      "Matcap": "SatinPlastic",
+      "BaseColour": [
+        0.226,
+        0.216,
+        0.146
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.7
+    },
+    "DesertSand": {
+      "Matcap": "SatinPlastic",
+      "BaseColour": [
+        0.604,
+        0.532,
+        0.382
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.76
+    },
+    "DesertShadow": {
+      "Matcap": "SatinPlastic",
+      "BaseColour": [
+        0.432,
+        0.376,
+        0.268
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.78
+    },
+    "TrackSteel": {
+      "Matcap": "Gunmetal",
+      "BaseColour": [
+        0.085,
+        0.082,
+        0.079
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.88
+    },
+    "ShipOak": {
+      "Matcap": "CadClay",
+      "BaseColour": [
+        0.396,
+        0.286,
+        0.172
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.8
+    },
+    "DeckPlank": {
+      "Matcap": "CadClay",
+      "BaseColour": [
+        0.508,
+        0.408,
+        0.272
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.82
+    },
+    "ShipPitch": {
+      "Matcap": "SatinPlastic",
+      "BaseColour": [
+        0.092,
+        0.084,
+        0.078
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.86
+    },
+    "ShipCanvas": {
+      "Matcap": "SatinPlastic",
+      "BaseColour": [
+        0.684,
+        0.642,
+        0.548
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.88
+    },
+    "TarredRope": {
+      "Matcap": "CadClay",
+      "BaseColour": [
+        0.196,
+        0.164,
+        0.126
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.9
+    },
+    "ShipBronze": {
+      "Matcap": "TurnedBrass",
+      "BaseColour": [
+        0.392,
+        0.268,
+        0.124
+      ],
+      "Metallic": 0.5,
+      "Roughness": 0.5
+    },
+    "CradleTimber": {
+      "Matcap": "CadClay",
+      "BaseColour": [
+        0.3,
+        0.264,
+        0.212
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.88
+    },
+    "Terracotta": {
+      "Matcap": "Ceramic",
+      "BaseColour": [
+        0.552,
+        0.3,
+        0.196
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.74
+    },
+    "NeutralGrey": {
+      "Matcap": "SatinPlastic",
+      "BaseColour": [
+        0.418,
+        0.424,
+        0.432
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.66
+    },
+    "RafDarkGreen": {
+      "Matcap": "SatinPlastic",
+      "BaseColour": [
+        0.142,
+        0.186,
+        0.13
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.68
+    },
+    "RafOceanGrey": {
+      "Matcap": "SatinPlastic",
+      "BaseColour": [
+        0.326,
+        0.35,
+        0.366
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.64
+    },
+    "SkyUnderside": {
+      "Matcap": "SatinPlastic",
+      "BaseColour": [
+        0.652,
+        0.698,
+        0.616
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.62
+    },
+    "NaturalMetal": {
+      "Matcap": "SatinAluminium",
+      "BaseColour": [
+        0.742,
+        0.756,
+        0.782
+      ],
+      "Metallic": 1.0,
+      "Roughness": 0.3
+    },
+    "RoundelRed": {
+      "Matcap": "RedPlastic",
+      "BaseColour": [
+        0.518,
+        0.072,
+        0.074
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.46
+    },
+    "RoundelBlue": {
+      "Matcap": "BluePaint",
+      "BaseColour": [
+        0.078,
+        0.138,
+        0.358
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.46
+    },
+    "InsigniaYellow": {
+      "Matcap": "SatinPlastic",
+      "BaseColour": [
+        0.82,
+        0.618,
+        0.088
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.46
+    },
+    "PropBlade": {
+      "Matcap": "SatinPlastic",
+      "BaseColour": [
+        0.046,
+        0.048,
+        0.052
+      ],
+      "Metallic": 0.05,
+      "Roughness": 0.62
+    },
+    "PropTip": {
+      "Matcap": "SatinPlastic",
+      "BaseColour": [
+        0.862,
+        0.662,
+        0.06
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.5
+    },
+    "CanopyGlass": {
+      "Matcap": "ClassAChrome",
+      "BaseColour": [
+        0.715,
+        0.775,
+        0.8
+      ],
+      "Metallic": 0.1,
+      "Roughness": 0.06,
+      "Opacity": 0.34,
+      "DoubleSided": true
+    },
+    "TyreRubber": {
+      "Matcap": "VulcanRubber",
+      "BaseColour": [
+        0.05,
+        0.05,
+        0.054
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.9
+    },
+    "ExhaustMetal": {
+      "Matcap": "Gunmetal",
+      "BaseColour": [
+        0.262,
+        0.202,
+        0.158
+      ],
+      "Metallic": 0.9,
+      "Roughness": 0.62
+    },
+    "EngineAlloy": {
+      "Matcap": "CncAluminium",
+      "BaseColour": [
+        0.438,
+        0.45,
+        0.472
+      ],
+      "Metallic": 1.0,
+      "Roughness": 0.44
+    },
+    "CockpitGreen": {
+      "Matcap": "SatinPlastic",
+      "BaseColour": [
+        0.258,
+        0.33,
+        0.198
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.72
+    },
+    "GunBlue": {
+      "Matcap": "GunmetalAnodized",
+      "BaseColour": [
+        0.088,
+        0.094,
+        0.104
+      ],
+      "Metallic": 1.0,
+      "Roughness": 0.3
+    }
+  },
+  "Parts": [
+    {
+      "Name": "HeavyAssaultMech",
+      "Title": "HASF-HF-TITAN",
+      "Department": "Mechs",
+      "Description": "HASF-HF-TITAN heavy armoured assault humanoid frame \u00b7 MK 107 \u00b7 150 mm cannon \u00b7 S2 hybrid engine \u00b7 digitigrade legs \u00b7 shield-armed forearms \u00b7 drum-fed waist-trunnion gun",
+      "Summary": "Heavy assault frame: glacis torso, shield forearms, drum-fed 150 mm gun on a waist trunnion, twin missile pods, two clips (March, FireMission).",
+      "Notes": [
+        "Calibre drives the tube, the sleeve, the evacuator and the brake together.",
+        "Reach stretches the tube and its sleeve; the brake stays at the muzzle.",
+        "March holds the arms on the grips; the frame moves from the hips.",
+        "FireMission traverses, elevates, fires a three-round burst, and settles back to stowed."
+      ],
+      "Document": "Content/SolidArc/StudioKit/HeavyAssaultMech.solidarc",
+      "Mesh": "Content/Geometry/StudioKit/HeavyAssaultMech.glb",
+      "Wavefront": "Content/Geometry/StudioKit/HeavyAssaultMech.obj",
+      "Bodies": 375,
+      "Steps": 769,
+      "Modifiers": 2,
+      "Parameters": [
+        {
+          "Name": "Calibre",
+          "Value": 0.15,
+          "Low": 0.12,
+          "High": 0.203,
+          "Description": "nominal bore of the 150 mm cannon; sleeve, evacuator and brake follow"
+        },
+        {
+          "Name": "Reach",
+          "Value": 5.5,
+          "Low": 4.6,
+          "High": 6.4,
+          "Description": "barrel length from the receiver face to the brake"
+        },
+        {
+          "Name": "Drum",
+          "Value": 0.42,
+          "Low": 0.36,
+          "High": 0.58,
+          "Description": "waist drum radius; feed lug and sprocket follow"
+        }
+      ],
+      "Triangles": 45326,
+      "Vertices": 46572,
+      "Hover": 0.0,
+      "Links": [
+        {
+          "Name": "Waist",
+          "Parent": null,
+          "Kind": "Revolute",
+          "Origin": [
+            0.0,
+            0.0,
+            4.6
+          ],
+          "Axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "Limits": [
+            -80.0,
+            80.0
+          ],
+          "Note": "waist slew"
+        },
+        {
+          "Name": "Brace",
+          "Parent": "Waist",
+          "Kind": "Revolute",
+          "Origin": [
+            0.0,
+            0.0,
+            4.6
+          ],
+          "Axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "Limits": [
+            -10.0,
+            24.0
+          ],
+          "Note": "brace lean, the whole upper body pitches together"
+        },
+        {
+          "Name": "Neck",
+          "Parent": "Brace",
+          "Kind": "Revolute",
+          "Origin": [
+            0.0,
+            0.0,
+            6.1
+          ],
+          "Axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "Limits": [
+            -75.0,
+            75.0
+          ],
+          "Note": "head pan"
+        },
+        {
+          "Name": "Head",
+          "Parent": "Neck",
+          "Kind": "Revolute",
+          "Origin": [
+            0.0,
+            0.0,
+            6.28
+          ],
+          "Axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "Limits": [
+            -28.0,
+            35.0
+          ],
+          "Note": "head tilt"
+        },
+        {
+          "Name": "LeftShoulder",
+          "Parent": "Brace",
+          "Kind": "Revolute",
+          "Origin": [
+            0.12,
+            1.24,
+            5.52
+          ],
+          "Axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "Limits": [
+            -165.0,
+            125.0
+          ],
+          "Note": "shoulder pad axis"
+        },
+        {
+          "Name": "LeftShoulderRoll",
+          "Parent": "LeftShoulder",
+          "Kind": "Revolute",
+          "Origin": [
+            0.12,
+            1.24,
+            5.52
+          ],
+          "Axis": [
+            0.396155,
+            0.180071,
+            -0.900353
+          ],
+          "Limits": [
+            -160.0,
+            160.0
+          ],
+          "Note": "upper arm roll"
+        },
+        {
+          "Name": "LeftElbow",
+          "Parent": "LeftShoulderRoll",
+          "Kind": "Revolute",
+          "Origin": [
+            0.56,
+            1.44,
+            4.52
+          ],
+          "Axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "Limits": [
+            -18.0,
+            148.0
+          ],
+          "Note": "elbow"
+        },
+        {
+          "Name": "LeftWrist",
+          "Parent": "LeftElbow",
+          "Kind": "Revolute",
+          "Origin": [
+            0.72,
+            0.24,
+            3.94
+          ],
+          "Axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "Limits": [
+            -32.0,
+            32.0
+          ],
+          "Note": "wrist"
+        },
+        {
+          "Name": "RightShoulder",
+          "Parent": "Brace",
+          "Kind": "Revolute",
+          "Origin": [
+            0.12,
+            -1.24,
+            5.52
+          ],
+          "Axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "Limits": [
+            -165.0,
+            125.0
+          ],
+          "Note": "shoulder pad axis"
+        },
+        {
+          "Name": "RightShoulderRoll",
+          "Parent": "RightShoulder",
+          "Kind": "Revolute",
+          "Origin": [
+            0.12,
+            -1.24,
+            5.52
+          ],
+          "Axis": [
+            0.396155,
+            -0.180071,
+            -0.900353
+          ],
+          "Limits": [
+            -160.0,
+            160.0
+          ],
+          "Note": "upper arm roll"
+        },
+        {
+          "Name": "RightElbow",
+          "Parent": "RightShoulderRoll",
+          "Kind": "Revolute",
+          "Origin": [
+            0.56,
+            -1.44,
+            4.52
+          ],
+          "Axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "Limits": [
+            -18.0,
+            148.0
+          ],
+          "Note": "elbow"
+        },
+        {
+          "Name": "RightWrist",
+          "Parent": "RightElbow",
+          "Kind": "Revolute",
+          "Origin": [
+            0.72,
+            -0.24,
+            3.94
+          ],
+          "Axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "Limits": [
+            -32.0,
+            32.0
+          ],
+          "Note": "wrist"
+        },
+        {
+          "Name": "LeftHip",
+          "Parent": null,
+          "Kind": "Revolute",
+          "Origin": [
+            -0.12,
+            0.8,
+            4.28
+          ],
+          "Axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "Limits": [
+            -52.0,
+            72.0
+          ],
+          "Note": "hip pitch"
+        },
+        {
+          "Name": "LeftThighRoll",
+          "Parent": "LeftHip",
+          "Kind": "Revolute",
+          "Origin": [
+            -0.12,
+            0.8,
+            4.28
+          ],
+          "Axis": [
+            0.29769,
+            0.0,
+            -0.954662
+          ],
+          "Limits": [
+            -32.0,
+            32.0
+          ],
+          "Note": "thigh twist"
+        },
+        {
+          "Name": "LeftKnee",
+          "Parent": "LeftThighRoll",
+          "Kind": "Revolute",
+          "Origin": [
+            0.46,
+            0.8,
+            2.42
+          ],
+          "Axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "Limits": [
+            -6.0,
+            128.0
+          ],
+          "Note": "stifle"
+        },
+        {
+          "Name": "LeftAnkle",
+          "Parent": "LeftKnee",
+          "Kind": "Revolute",
+          "Origin": [
+            -0.22,
+            0.8,
+            0.36
+          ],
+          "Axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "Limits": [
+            -34.0,
+            44.0
+          ],
+          "Note": "ankle"
+        },
+        {
+          "Name": "RightHip",
+          "Parent": null,
+          "Kind": "Revolute",
+          "Origin": [
+            -0.12,
+            -0.8,
+            4.28
+          ],
+          "Axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "Limits": [
+            -52.0,
+            72.0
+          ],
+          "Note": "hip pitch"
+        },
+        {
+          "Name": "RightThighRoll",
+          "Parent": "RightHip",
+          "Kind": "Revolute",
+          "Origin": [
+            -0.12,
+            -0.8,
+            4.28
+          ],
+          "Axis": [
+            0.29769,
+            0.0,
+            -0.954662
+          ],
+          "Limits": [
+            -32.0,
+            32.0
+          ],
+          "Note": "thigh twist"
+        },
+        {
+          "Name": "RightKnee",
+          "Parent": "RightThighRoll",
+          "Kind": "Revolute",
+          "Origin": [
+            0.46,
+            -0.8,
+            2.42
+          ],
+          "Axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "Limits": [
+            -6.0,
+            128.0
+          ],
+          "Note": "stifle"
+        },
+        {
+          "Name": "RightAnkle",
+          "Parent": "RightKnee",
+          "Kind": "Revolute",
+          "Origin": [
+            -0.22,
+            -0.8,
+            0.36
+          ],
+          "Axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "Limits": [
+            -34.0,
+            44.0
+          ],
+          "Note": "ankle"
+        },
+        {
+          "Name": "GunTraverse",
+          "Parent": "Brace",
+          "Kind": "Revolute",
+          "Origin": [
+            0.1,
+            0.0,
+            4.9
+          ],
+          "Axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "Limits": [
+            -30.0,
+            30.0
+          ],
+          "Note": "gun traverse on the waist ring"
+        },
+        {
+          "Name": "GunElevation",
+          "Parent": "GunTraverse",
+          "Kind": "Revolute",
+          "Origin": [
+            0.1,
+            0.0,
+            4.9
+          ],
+          "Axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "Limits": [
+            -4.0,
+            18.0
+          ],
+          "Note": "gun elevation"
+        },
+        {
+          "Name": "GunRecoil",
+          "Parent": "GunElevation",
+          "Kind": "Prismatic",
+          "Origin": [
+            0.1,
+            0.0,
+            4.9
+          ],
+          "Axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "Limits": [
+            -0.16,
+            0.03
+          ],
+          "Note": "recoil stroke, 85 mm back into the cradle"
+        }
+      ],
+      "Clips": [
+        {
+          "Name": "March",
+          "Duration": 4.8,
+          "Loop": true,
+          "Note": "field advance, weapon locked up, sensor head level over the sight line",
+          "Tracks": {
+            "LeftHip": [
+              [
+                0.0,
+                -10.0
+              ],
+              [
+                2.4,
+                10.0
+              ],
+              [
+                4.8,
+                -10.0
+              ]
+            ],
+            "LeftKnee": [
+              [
+                0.0,
+                14.0
+              ],
+              [
+                0.8,
+                30.0
+              ],
+              [
+                1.6,
+                18.0
+              ],
+              [
+                2.4,
+                12.0
+              ],
+              [
+                3.6,
+                18.0
+              ],
+              [
+                4.8,
+                14.0
+              ]
+            ],
+            "LeftAnkle": [
+              [
+                0.0,
+                -6.0
+              ],
+              [
+                0.8,
+                -18.0
+              ],
+              [
+                1.6,
+                8.0
+              ],
+              [
+                2.4,
+                -6.0
+              ],
+              [
+                3.6,
+                -10.0
+              ],
+              [
+                4.8,
+                -6.0
+              ]
+            ],
+            "RightHip": [
+              [
+                0.0,
+                10.0
+              ],
+              [
+                2.4,
+                -10.0
+              ],
+              [
+                4.8,
+                10.0
+              ]
+            ],
+            "RightKnee": [
+              [
+                0.0,
+                12.0
+              ],
+              [
+                1.2,
+                18.0
+              ],
+              [
+                2.4,
+                14.0
+              ],
+              [
+                3.2,
+                30.0
+              ],
+              [
+                4.0,
+                18.0
+              ],
+              [
+                4.8,
+                12.0
+              ]
+            ],
+            "RightAnkle": [
+              [
+                0.0,
+                -6.0
+              ],
+              [
+                1.2,
+                -10.0
+              ],
+              [
+                2.4,
+                -6.0
+              ],
+              [
+                3.2,
+                -18.0
+              ],
+              [
+                4.0,
+                8.0
+              ],
+              [
+                4.8,
+                -6.0
+              ]
+            ],
+            "LeftThighRoll": [
+              [
+                0.0,
+                -2.0
+              ],
+              [
+                2.4,
+                2.0
+              ],
+              [
+                4.8,
+                -2.0
+              ]
+            ],
+            "RightThighRoll": [
+              [
+                0.0,
+                2.0
+              ],
+              [
+                2.4,
+                -2.0
+              ],
+              [
+                4.8,
+                2.0
+              ]
+            ],
+            "Waist": [
+              [
+                0.0,
+                3.0
+              ],
+              [
+                1.2,
+                0.0
+              ],
+              [
+                2.4,
+                -3.0
+              ],
+              [
+                3.6,
+                0.0
+              ],
+              [
+                4.8,
+                3.0
+              ]
+            ],
+            "Brace": [
+              [
+                0.0,
+                4.5
+              ],
+              [
+                1.2,
+                3.4
+              ],
+              [
+                2.4,
+                4.5
+              ],
+              [
+                3.6,
+                3.4
+              ],
+              [
+                4.8,
+                4.5
+              ]
+            ],
+            "Neck": [
+              [
+                0.0,
+                -2.0
+              ],
+              [
+                2.4,
+                2.0
+              ],
+              [
+                4.8,
+                -2.0
+              ]
+            ],
+            "Head": [
+              [
+                0.0,
+                2.0
+              ],
+              [
+                2.4,
+                4.0
+              ],
+              [
+                4.8,
+                2.0
+              ]
+            ]
+          }
+        },
+        {
+          "Name": "FireMission",
+          "Duration": 11.0,
+          "Loop": false,
+          "Note": "traverse on, settle on the line, three-round burst, recover",
+          "Tracks": {
+            "GunTraverse": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                1.6,
+                0.0
+              ],
+              [
+                2.4,
+                -19.0
+              ],
+              [
+                7.0,
+                -19.0
+              ],
+              [
+                8.2,
+                7.0
+              ],
+              [
+                9.3,
+                7.0
+              ],
+              [
+                11.0,
+                0.0
+              ]
+            ],
+            "GunElevation": [
+              [
+                0.0,
+                2.0
+              ],
+              [
+                1.7,
+                2.0
+              ],
+              [
+                2.5,
+                6.8
+              ],
+              [
+                6.9,
+                6.8
+              ],
+              [
+                8.3,
+                3.2
+              ],
+              [
+                11.0,
+                2.0
+              ]
+            ],
+            "GunRecoil": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                3.0,
+                0.0
+              ],
+              [
+                3.11,
+                -0.085
+              ],
+              [
+                3.3,
+                0.012
+              ],
+              [
+                3.5,
+                0.0
+              ],
+              [
+                3.9,
+                0.0
+              ],
+              [
+                4.01,
+                -0.085
+              ],
+              [
+                4.2,
+                0.012
+              ],
+              [
+                4.4,
+                0.0
+              ],
+              [
+                4.8,
+                0.0
+              ],
+              [
+                4.91,
+                -0.085
+              ],
+              [
+                5.1,
+                0.012
+              ],
+              [
+                5.3,
+                0.0
+              ],
+              [
+                11.0,
+                0.0
+              ]
+            ],
+            "Brace": [
+              [
+                0.0,
+                1.5
+              ],
+              [
+                1.8,
+                7.5
+              ],
+              [
+                6.9,
+                7.5
+              ],
+              [
+                8.5,
+                4.0
+              ],
+              [
+                11.0,
+                1.5
+              ]
+            ],
+            "Neck": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                1.8,
+                -14.0
+              ],
+              [
+                6.9,
+                -14.0
+              ],
+              [
+                8.4,
+                6.0
+              ],
+              [
+                11.0,
+                0.0
+              ]
+            ],
+            "Head": [
+              [
+                0.0,
+                4.0
+              ],
+              [
+                2.2,
+                8.0
+              ],
+              [
+                6.9,
+                8.0
+              ],
+              [
+                11.0,
+                4.0
+              ]
+            ]
+          }
+        }
+      ],
+      "Extent": [
+        8343.0,
+        4917.8,
+        7773.7
+      ],
+      "Rest": [
+        7765.3,
+        4878.0,
+        7650.0
+      ],
+      "Minimum": [
+        -2.0348,
+        -2.453,
+        0.0
+      ],
+      "Maximum": [
+        6.3082,
+        2.4648,
+        7.7737
+      ]
+    }
+  ]
+}
